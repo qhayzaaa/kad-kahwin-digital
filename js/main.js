@@ -1,0 +1,268 @@
+(() => {
+  'use strict';
+
+  const C = window.WEDDING;
+  const TZ = 'Asia/Kuala_Lumpur';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Isi teks dari config ---------- */
+  const start = new Date(`${C.date}T${C.startTime}:00+08:00`);
+  const end = new Date(`${C.date}T${C.endTime}:00+08:00`);
+  const [yy, mm, dd] = C.date.split('-');
+  const fmt = (opts, d = start, locale = C.locale) =>
+    new Intl.DateTimeFormat(locale, { timeZone: TZ, ...opts }).format(d);
+
+  const text = {
+    groom: C.groom,
+    bride: C.bride,
+    dateDots: `${dd} • ${mm} • ${yy}`,
+    dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }),
+    dayName: fmt({ weekday: 'long' }),
+    time: fmt({ hour: 'numeric', minute: '2-digit', hour12: true }),
+    eventTitle: C.eventTitle,
+    eventSubtitle: C.eventSubtitle,
+    venueName: C.venueName,
+    venueAddress: C.venueAddress,
+    rsvpDeadline: fmt({ day: 'numeric', month: 'long', year: 'numeric' },
+      new Date(`${C.rsvpDeadline}T00:00:00+08:00`), 'ms-MY'),
+  };
+  $$('[data-k]').forEach(el => {
+    const v = text[el.dataset.k];
+    if (v != null) el.textContent = v;
+  });
+  document.title = `${C.groom} & ${C.bride} · Jemputan Perkahwinan`;
+
+  /* ---------- Pautan peta, kalendar & nombor telefon ---------- */
+  const q = encodeURIComponent(C.mapsQuery || `${C.venueName}, ${C.venueAddress}`);
+  $('#mapsLink').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+  $('#wazeLink').href = `https://waze.com/ul?q=${q}&navigate=yes`;
+
+  const gcal = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  $('#calLink').href = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `Majlis Perkahwinan ${C.groom} & ${C.bride}`,
+    dates: `${gcal(start)}/${gcal(end)}`,
+    location: `${C.venueName}, ${C.venueAddress}`,
+    details: location.href.split('?')[0],
+  });
+
+  const contacts = $('#contacts');
+  C.contacts.forEach(({ name, phone }) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = `https://wa.me/${phone.replace(/\D/g, '')}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = phone;
+    li.append(a);
+    if (name) {
+      const small = document.createElement('small');
+      small.textContent = ` (${name})`;
+      li.append(small);
+    }
+    contacts.append(li);
+  });
+
+  /* ---------- Muzik ---------- */
+  const audio = $('#bgm');
+  const musicBtn = $('#musicBtn');
+  if (C.music) {
+    audio.src = C.music;
+    audio.addEventListener('error', () => { musicBtn.hidden = true; });
+  } else {
+    musicBtn.hidden = true;
+  }
+  const setPlaying = playing => {
+    musicBtn.classList.toggle('playing', playing);
+    musicBtn.setAttribute('aria-pressed', String(playing));
+  };
+  audio.addEventListener('play', () => setPlaying(true));
+  audio.addEventListener('pause', () => setPlaying(false));
+  musicBtn.addEventListener('click', () => {
+    if (audio.paused) audio.play().catch(() => {});
+    else audio.pause();
+  });
+
+  /* ---------- Buka sampul ---------- */
+  const envelope = $('#envelope');
+  envelope.addEventListener('click', () => {
+    if (envelope.classList.contains('is-open')) return;
+    envelope.classList.add('is-open');
+    if (C.music) audio.play().catch(() => {});
+    setTimeout(() => {
+      document.body.classList.remove('locked');
+      $('#names').scrollIntoView({ behavior: 'smooth' });
+    }, 1500);
+  });
+
+  /* ---------- Animasi muncul ---------- */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Zarah bercahaya (page 2) ---------- */
+  const particles = $('#names .particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.style.setProperty('--x', `${Math.random() * 100}%`);
+    p.style.setProperty('--s', `${3 + Math.random() * 5}px`);
+    p.style.setProperty('--t', `${9 + Math.random() * 9}s`);
+    p.style.setProperty('--dl', `${-Math.random() * 18}s`);
+    p.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`);
+    particles.append(p);
+  }
+
+  /* ---------- Kiraan detik ---------- */
+  const cd = Object.fromEntries($$('[data-cd]').map(el => [el.dataset.cd, el]));
+  const tick = () => {
+    let s = Math.max(0, Math.floor((start - Date.now()) / 1000));
+    if (!s) {
+      $('#countdown').hidden = true;
+      $('#countdownDone').hidden = false;
+      clearInterval(timer);
+      return;
+    }
+    cd.d.textContent = Math.floor(s / 86400); s %= 86400;
+    cd.h.textContent = Math.floor(s / 3600); s %= 3600;
+    cd.m.textContent = Math.floor(s / 60);
+    cd.s.textContent = s % 60;
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+
+  /* ---------- Simpanan data: Supabase, atau localStorage (mod demo) ---------- */
+  const store = (() => {
+    if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
+      const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
+      const check = ({ data, error }) => { if (error) throw error; return data; };
+      return {
+        addRsvp: row => sb.from('rsvp').insert(row).then(check),
+        addWish: row => sb.from('ucapan').insert(row).then(check),
+        listWishes: () => sb.from('ucapan')
+          .select('nama, mesej, created_at')
+          .order('created_at', { ascending: false })
+          .limit(100)
+          .then(check),
+      };
+    }
+
+    console.info('Mod demo: RSVP & ucapan disimpan dalam browser ini sahaja. Isi supabaseUrl & supabaseAnonKey dalam js/config.js.');
+    const read = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storan disekat */ } };
+    const add = (k, row) => write(k, [{ ...row, created_at: new Date().toISOString() }, ...read(k)]);
+    return {
+      addRsvp: async row => add('demo_rsvp', row),
+      addWish: async row => add('demo_ucapan', row),
+      listWishes: async () => read('demo_ucapan'),
+    };
+  })();
+
+  const say = (el, msg, isErr = false) => {
+    el.textContent = msg;
+    el.classList.toggle('err', isErr);
+  };
+
+  /* ---------- Borang RSVP ---------- */
+  const rsvpForm = $('#rsvpForm');
+  const paxField = $('#paxField');
+  const togglePax = () => { paxField.hidden = rsvpForm.hadir.value !== '1'; };
+  rsvpForm.addEventListener('change', togglePax);
+
+  rsvpForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('.form-msg', rsvpForm);
+    const btn = $('button', rsvpForm);
+    const data = new FormData(rsvpForm);
+    const nama = data.get('nama').trim();
+    if (!nama) return say(msg, 'Sila isi nama anda.', true);
+
+    const hadir = data.get('hadir') === '1';
+    const row = {
+      nama,
+      telefon: data.get('telefon').trim() || null,
+      hadir,
+      bilangan: hadir ? Number(data.get('bilangan')) : 0,
+    };
+
+    btn.disabled = true;
+    say(msg, 'Menghantar…');
+    try {
+      await store.addRsvp(row);
+      rsvpForm.reset();
+      togglePax();
+      say(msg, hadir ? 'Terima kasih! Kami nantikan kehadiran anda.' : 'Terima kasih atas makluman anda.');
+    } catch (err) {
+      console.error(err);
+      say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- Ucapan ---------- */
+  const wishList = $('#wishList');
+  const renderWish = ({ nama, mesej, created_at }) => {
+    const li = document.createElement('li');
+    li.className = 'wish';
+    const p = document.createElement('p');
+    p.textContent = mesej;
+    const footer = document.createElement('footer');
+    const time = document.createElement('time');
+    time.dateTime = created_at;
+    time.textContent = new Date(created_at).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
+    footer.append(`— ${nama} · `, time);
+    li.append(p, footer);
+    return li;
+  };
+  const loadWishes = async () => {
+    try {
+      const rows = await store.listWishes();
+      wishList.replaceChildren(...rows.map(renderWish));
+      $('#wishEmpty').hidden = rows.length > 0;
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  loadWishes();
+
+  const wishForm = $('#wishForm');
+  wishForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('.form-msg', wishForm);
+    const btn = $('button', wishForm);
+    const data = new FormData(wishForm);
+    const nama = data.get('nama').trim();
+    const mesej = data.get('mesej').trim();
+    if (!nama || !mesej) return say(msg, 'Sila isi nama dan ucapan.', true);
+
+    btn.disabled = true;
+    say(msg, 'Menghantar…');
+    try {
+      await store.addWish({ nama, mesej });
+      wishForm.reset();
+      say(msg, 'Terima kasih atas doa dan ucapan anda.');
+      await loadWishes();
+    } catch (err) {
+      console.error(err);
+      say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ---------- Pratonton satu page: index.html?p=details ---------- */
+  const only = new URLSearchParams(location.search).get('p');
+  if (only && document.getElementById(only)) {
+    document.body.classList.remove('locked');
+    $$('.page').forEach(s => { s.hidden = s.id !== only; });
+    $$('.reveal').forEach(el => el.classList.add('in'));
+  }
+})();

@@ -1,0 +1,72 @@
+# Kad Kahwin Digital
+
+Kad jemputan perkahwinan digital yang dibina dengan HTML, CSS dan JavaScript biasa. Projek ini tiada proses build, jadi boleh terus di-host.
+
+## Susunan page
+
+1. **Sampul**: Bismillah, ayat Surah An-Naba' 78:8 dan sampul surat dengan wax seal. Tetamu sentuh sampul untuk buka.
+2. **Nama**: nama pengantin atas kad lut sinar di dalam sampul, tarikh majlis dan zarah bercahaya.
+3. **Butiran majlis**: tarikh, masa, lokasi (Google Maps dan Waze) serta nombor untuk RSVP.
+4. **RSVP**: kiraan detik, butang simpan dalam kalendar dan borang kehadiran.
+5. **Ucapan**: borang dan senarai ucapan serta doa daripada tetamu.
+6. **Penghargaan**: Alhamdulillah dan Jazakallah Khair.
+
+## Struktur fail
+
+```
+index.html          semua page
+css/style.css       design
+js/config.js        ← UBAH MAKLUMAT MAJLIS DI SINI
+js/main.js          logik (buka sampul, muzik, RSVP, ucapan)
+assets/*.svg        hiasan (bunga, pampas, kain, bayang daun, cat air)
+assets/music.mp3    muzik latar (letak sendiri)
+supabase/schema.sql jadual database
+```
+
+## 1. Ubah maklumat
+
+Buka `js/config.js` dan tukar nama, tarikh, masa, lokasi, nombor telefon dan sebagainya.
+
+Untuk muzik latar, letak fail `music.mp3` dalam folder `assets/`. Kalau tak mahu muzik, tukar `music: ""`.
+
+## 2. Jalankan dalam VS Code
+
+1. Pasang extension **Live Server** (oleh Ritwick Dey).
+2. Klik kanan `index.html` dan pilih **Open with Live Server**.
+3. Tekan `F12`, kemudian `Ctrl+Shift+M` untuk lihat dalam saiz telefon.
+
+Untuk pratonton satu page sahaja, tambah `?p=` pada URL. Contohnya `index.html?p=names`. Nilai yang boleh guna ialah `cover`, `names`, `details`, `rsvp`, `wishes` dan `thanks`.
+
+Selagi Supabase belum disambung, RSVP dan ucapan disimpan dalam browser sahaja (mod demo).
+
+## 3. Sambung Supabase (database percuma)
+
+1. Daftar di https://supabase.com dan klik **New project**. Pilih region **Southeast Asia (Singapore)**.
+2. Pergi ke **SQL Editor**, klik **New query**, salin semua kandungan `supabase/schema.sql` dan tekan **Run**.
+3. Pergi ke **Project Settings** dan buka **API**. Salin dua nilai berikut:
+   - **Project URL** ke `supabaseUrl`
+   - **anon public key** ke `supabaseAnonKey`
+
+   Kedua-dua nilai ini dimasukkan dalam `js/config.js`.
+
+Anon key memang selamat diletak dalam kod frontend. Keselamatan dikawal oleh Row Level Security dalam `schema.sql`:
+
+- Tetamu hanya boleh **hantar** RSVP. Mereka tak boleh baca senarai RSVP.
+- Ucapan boleh dihantar dan dibaca oleh semua orang.
+
+**Jangan sekali-kali** letak `service_role` key dalam kod.
+
+Untuk tengok senarai RSVP, buka Supabase dan pergi ke **Table Editor**, kemudian pilih jadual `rsvp`. Senarai ini boleh dieksport ke CSV.
+
+> ⚠️ Projek Supabase percuma akan *pause* kalau tiada aktiviti selama 7 hari. Selagi tetamu masih buka kad, projek kekal aktif. Kalau terpause, log masuk ke dashboard dan klik **Restore**.
+
+## 4. Publish ke Vercel (hosting percuma)
+
+1. Push folder ini ke repo GitHub.
+2. Log masuk ke https://vercel.com dengan akaun GitHub, klik **Add New**, pilih **Project** dan import repo tersebut.
+3. Untuk Framework Preset, pilih **Other**. Tak perlu build command.
+4. Klik **Deploy**. Kad akan live di `nama-projek.vercel.app`.
+
+Setiap kali kau `git push`, Vercel akan kemas kini kad secara automatik.
+
+Pilihan lain: **Cloudflare Pages** atau **Netlify**. Untuk Netlify, kau boleh terus drag-and-drop folder ini di app.netlify.com/drop.

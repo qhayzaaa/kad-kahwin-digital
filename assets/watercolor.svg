@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500">
+  <defs>
+    <filter id="r" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .25 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9cf8f"/>
+      <stop offset=".35" stop-color="#b8904c"/>
+      <stop offset=".65" stop-color="#f3dea6"/>
+      <stop offset="1" stop-color="#a7803f"/>
+    </linearGradient>
+    <radialGradient id="w1" cx="0" cy="1" r="1.1">
+      <stop offset="0" stop-color="#c9a77a"/>
+      <stop offset="1" stop-color="#ead9c1"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#r)">
+    <path fill="#efe2cf" opacity=".9" d="M-20 40C40 80 30 160 70 210C110 260 60 320 110 370C150 410 230 430 320 520H-20Z"/>
+    <path fill="url(#w1)" opacity=".75" d="M-20 150C30 200 20 260 55 300C85 335 70 390 120 430C150 455 190 480 220 520H-20Z"/>
+    <path fill="#c09c6c" opacity=".5" d="M-20 290C25 330 20 380 50 420C70 450 95 480 115 520H-20Z"/>
+    <path fill="#000" filter="url(#grain)" d="M-20 40C40 80 30 160 70 210C110 260 60 320 110 370C150 410 230 430 320 520H-20Z"/>
+    <path fill="none" stroke="url(#gold)" stroke-width="2.8" d="M-20 40C40 80 30 160 70 210C110 260 60 320 110 370C150 410 230 430 320 520"/>
+    <path fill="none" stroke="url(#gold)" stroke-width="1.6" d="M-20 150C30 200 20 260 55 300C85 335 70 390 120 430C150 455 190 480 220 520"/>
+    <path fill="none" stroke="url(#gold)" stroke-width="1" opacity=".8" d="M-20 290C25 330 20 380 50 420C70 450 95 480 115 520"/>
+  </g>
+  <g fill="#d4b26c">
+    <circle cx="74" cy="196" r="1.2"/><circle cx="82" cy="232" r=".9"/><circle cx="96" cy="262" r="1.1"/>
+    <circle cx="88" cy="318" r=".8"/><circle cx="118" cy="352" r="1.3"/><circle cx="160" cy="398" r=".9"/>
+    <circle cx="198" cy="420" r="1.1"/><circle cx="240" cy="446" r=".8"/><circle cx="56" cy="160" r=".9"/>
+    <circle cx="44" cy="120" r="1.2"/><circle cx="62" cy="282" r=".7"/><circle cx="140" cy="414" r=".7"/>
+  </g>
+</svg>
