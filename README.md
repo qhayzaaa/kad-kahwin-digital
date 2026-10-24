@@ -70,3 +70,11 @@ Untuk tengok senarai RSVP, buka Supabase dan pergi ke **Table Editor**, kemudian
 Setiap kali kau `git push`, Vercel akan kemas kini kad secara automatik.
 
 Pilihan lain: **Cloudflare Pages** atau **Netlify**. Untuk Netlify, kau boleh terus drag-and-drop folder ini di app.netlify.com/drop.
+
+## Tema bunga & burung
+
+Tema kad menggunakan kertas krim dan hydrangea merah jambu, putih serta ungu berdasarkan gambar rujukan. Burung SVG mempunyai animasi sayap dan gerakan berlegar; kelopak gugur dan teks muncul perlahan. Tetapan `prefers-reduced-motion` pada peranti mematikan animasi hiasan.
+
+- `assets/hydrangea-paper.png`: latar bunga, disediakan dengan tool imagegen terbina dalam. Prompt: buang dua burung sahaja dan bina semula tekstur krim; kekalkan bunga hydrangea pastel di bawah dan sisi, ruang kosong di atas, tanpa teks atau elemen baharu.
+- `assets/hummingbird.svg`: burung berlapis dengan animasi sayap dalam SVG.
+- Pelarasan tema berada pada bahagian “Tema hydrangea” di hujung `css/style.css`.

@@ -6,6 +6,37 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  /* Hiasan berasingan: latar bunga, burung berkepak & kelopak gugur. */
+  $('.page').forEach(page => {
+    if (page.id === 'cover') return;
+    const scene = document.createElement('div');
+    scene.className = 'floral-scene';
+    scene.setAttribute('aria-hidden', 'true');
+    page.prepend(scene);
+    if (['names', 'thanks'].includes(page.id)) {
+      ['left', 'right'].forEach(side => {
+        const bird = document.createElement('span');
+        bird.className = `bird bird-${side}`;
+        bird.setAttribute('aria-hidden', 'true');
+        const img = document.createElement('img');
+        img.src = 'assets/hummingbird.svg';
+        img.alt = '';
+        bird.append(img);
+        page.append(bird);
+      });
+      const petals = document.createElement('div');
+      petals.className = 'petals';
+      petals.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 7; i++) {
+        const petal = document.createElement('i');
+        petal.className = 'petal';
+        petal.style.cssText = `--x:${8 + i * 14}%;--t:${13 + i * 1.3}s;--delay:${-i * 3.7}s`;
+        petals.append(petal);
+      }
+      page.append(petals);
+    }
+  });
+
   /* ---------- Isi teks dari config ---------- */
   const start = new Date(`${C.date}T${C.startTime}:00+08:00`);
   const end = new Date(`${C.date}T${C.endTime}:00+08:00`);
@@ -84,16 +115,25 @@
     else audio.pause();
   });
 
-  /* ---------- Buka sampul ---------- */
+  /* Buka surat: meterai terangkat, lipatan terbuka, jemputan muncul. */
   const envelope = $('#envelope');
+  const cover = $('#cover');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   envelope.addEventListener('click', () => {
     if (envelope.classList.contains('is-open')) return;
     envelope.classList.add('is-open');
+    envelope.setAttribute('aria-expanded', 'true');
+    envelope.disabled = true;
+    $('#letterStatus').textContent = 'Membuka kad jemputan…';
     if (C.music) audio.play().catch(() => {});
     setTimeout(() => {
       document.body.classList.remove('locked');
-      $('#names').scrollIntoView({ behavior: 'smooth' });
-    }, 1500);
+      cover.hidden = true;
+      const names = $('#names');
+      names.classList.add('letter-arrived');
+      names.scrollIntoView({ behavior: 'instant', block: 'start' });
+      $('#invitationTitle').focus({ preventScroll: true });
+    }, reducedMotion.matches ? 50 : 2200);
   });
 
   /* ---------- Animasi muncul ---------- */

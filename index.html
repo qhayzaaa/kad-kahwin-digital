@@ -7,7 +7,7 @@
   <meta name="description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
   <meta property="og:title" content="Jemputan Perkahwinan">
   <meta property="og:description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
-  <meta name="theme-color" content="#f3e8df">
+  <meta name="theme-color" content="#faf6ef">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -16,44 +16,24 @@
 <body class="locked">
 <main class="phone">
 
-  <!-- ===================== PAGE 1 · SAMPUL ===================== -->
-  <section class="page page-cover" id="cover">
-    <div class="leaf-shadow" aria-hidden="true"></div>
-    <img class="deco gyp-tl" src="assets/gypsophila.svg" alt="">
-    <img class="deco fabric-bl" src="assets/fabric.svg" alt="">
-    <img class="deco gyp-br" src="assets/gypsophila.svg" alt="">
-
-    <p class="bismillah gold-text" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <h2 class="verse">
-      <span class="verse-caps">And We Created</span>
-      <span class="verse-script">You in Pairs</span>
-    </h2>
-    <p class="verse-ref">Qur’an 78:8</p>
-
-    <button class="envelope" id="envelope" type="button" aria-label="Buka kad jemputan">
-      <span class="env-fold env-fold-l"></span>
-      <span class="env-fold env-fold-r"></span>
-      <span class="env-flap-bottom"></span>
-      <span class="env-string env-string-bottom"></span>
-      <img class="env-sprig" src="assets/gypsophila.svg" alt="">
-      <span class="env-flap-top"></span>
-      <span class="env-string env-string-top"></span>
-      <span class="wax-seal">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 35C20 27 20 17 20 6" fill="none" stroke="#f3dfae" stroke-width="1.3" stroke-linecap="round"/>
-          <g fill="#f0d9a3" stroke="#9c7a3d" stroke-width=".45">
-            <path d="M20 9C17 5 14 6 13 7C14 10 17 11 20 9Z"/>
-            <path d="M20 9C23 5 26 6 27 7C26 10 23 11 20 9Z"/>
-            <path d="M20 16C16 12 12 13 10.5 14.5C12 18 16 19 20 16Z"/>
-            <path d="M20 15C24 11 28 12 29.5 13.5C28 17 24 18 20 15Z"/>
-            <path d="M20 23C16 19 11 20 9.5 21.5C11 25 16 26 20 23Z"/>
-            <path d="M20 22C24 18 29 19 30.5 20.5C29 24 24 25 20 22Z"/>
-            <path d="M20 6C19 3 20 1.5 20 1.5C20 1.5 21 3 20 6Z"/>
-          </g>
-        </svg>
-      </span>
+  <!-- Halaman pembuka: sampul merah jambu berlapis -->
+  <section class="page page-letter" id="cover" aria-label="Pembuka kad jemputan">
+    <div class="letter-peek" aria-hidden="true">
+      <p class="kicker">Walimatulurus</p>
+      <p class="letter-peek-names"><span data-k="groom"></span><i>&amp;</i><span data-k="bride"></span></p>
+      <span class="letter-peek-rule"></span>
+      <p class="date-dots" data-k="dateDots"></p>
+    </div>
+    <button class="letter-opener" id="envelope" type="button" aria-label="Buka surat jemputan perkahwinan" aria-expanded="false" aria-controls="names">
+      <span class="letter-panel letter-panel-top" aria-hidden="true"></span>
+      <span class="letter-panel letter-panel-bottom" aria-hidden="true"></span>
+      <span class="letter-panel letter-panel-left" aria-hidden="true"></span>
+      <span class="letter-panel letter-panel-right" aria-hidden="true"></span>
+      <span class="letter-seal" aria-hidden="true"></span>
+      <span class="letter-heading" aria-hidden="true">Jemputan Perkahwinan</span>
+      <span class="letter-prompt"><span class="letter-prompt-title">Sepucuk undangan buatmu</span><span class="letter-prompt-action">Sentuh untuk membuka <span aria-hidden="true">↗</span></span></span>
     </button>
-    <p class="tap-hint">Sentuh untuk buka</p>
+    <p class="sr-only" id="letterStatus" role="status"></p>
   </section>
 
   <!-- ===================== PAGE 2 · NAMA ===================== -->
@@ -67,7 +47,7 @@
     <div class="open-env">
       <div class="oe-back"></div>
       <div class="oe-card reveal" style="--d:.35s">
-        <h1 class="names">
+        <h1 class="names" tabindex="-1" id="invitationTitle">
           <span class="name" data-k="groom"></span>
           <span class="amp">&amp;</span>
           <span class="name" data-k="bride"></span>

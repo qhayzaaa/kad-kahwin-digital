@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="none">
+  <defs>
+    <linearGradient id="sage" x1="60" y1="40" x2="108" y2="109" gradientUnits="userSpaceOnUse"><stop stop-color="#a3ad8b"/><stop offset=".5" stop-color="#6e7e61"/><stop offset="1" stop-color="#434e3d"/></linearGradient>
+    <linearGradient id="feather" x1="79" y1="72" x2="141" y2="12" gradientUnits="userSpaceOnUse"><stop stop-color="#858777"/><stop offset=".5" stop-color="#c3bcab"/><stop offset="1" stop-color="#e6dece"/></linearGradient>
+    <linearGradient id="chest" x1="65" y1="65" x2="89" y2="101" gradientUnits="userSpaceOnUse"><stop stop-color="#f1e6d4"/><stop offset="1" stop-color="#d3c4ab"/></linearGradient>
+  </defs>
+  <path d="m88 91 20 37-13-8-16-30" fill="#535747" stroke="#6f6b59"/>
+  <path d="m87 94 14 29M91 96l16 31" stroke="#c4bfaa" stroke-width="1.2"/>
+  <g class="wing wing-far"><path d="M78 75Q84 39 125 18Q116 50 87 83Z" fill="url(#feather)" stroke="#968e7e"/><path d="m83 73 34-45m-31 48 28-35m-25 38 22-25" stroke="#8a8374" stroke-width=".8"/></g>
+  <path d="M55 53C64 45 75 51 78 63 82 73 97 77 98 91 92 104 76 100 68 86 61 76 61 65 55 62Z" fill="url(#sage)" stroke="#78816a" stroke-width=".8"/>
+  <path d="M57 61C62 66 61 79 75 91L85 96C72 100 62 84 59 73Z" fill="url(#chest)"/>
+  <path d="M56 58Q63 57 68 64L65 76Q59 73 58 66Z" fill="#aa6269"/><path d="M58 61q5 2 6 9" stroke="#c99594" stroke-width="2"/>
+  <path d="M56 56 22 47 54 59Z" fill="#5e5b50"/>
+  <circle cx="60" cy="55" r="1.8" fill="#30362f"/><circle cx="59.5" cy="54.5" r=".5" fill="#fff8e9"/>
+  <g class="wing wing-near"><path d="M77 77C80 56 103 25 145 12 135 33 111 62 88 84Z" fill="url(#feather)" stroke="#8c8878" stroke-width="1.1"/><path d="m81 74 56-54m-53 57 50-47m-47 50 43-39m-40 41 35-29m-31 30 24-18M86 64l36-34" stroke="#8d8778" stroke-width="1"/><path d="M84 69q18-6 37-31" stroke="#eee5d5" stroke-width="1.5"/></g>
+  <path d="m74 85 8 6m-9-11 9 6m-10-12 9 6" stroke="#bac0a4" stroke-width=".8"/>
+  <style>.wing{transform-box:view-box;transform-origin:80px 78px;animation:beat .19s ease-in-out infinite alternate}.wing-far{animation-delay:-.095s;opacity:.7}@keyframes beat{from{transform:rotate(-8deg) scaleY(.8)}to{transform:rotate(12deg) scaleY(1.06)}}@media(prefers-reduced-motion:reduce){.wing{animation:none}}</style>
+</svg>
