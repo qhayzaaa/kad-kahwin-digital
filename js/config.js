@@ -39,6 +39,6 @@ window.WEDDING = {
 
   // Supabase — isi selepas buat projek (lihat README.md).
   // Selagi kosong, RSVP & ucapan disimpan dalam browser sahaja (mod demo).
-  supabaseUrl: "https://mcncpyqnwdnqgaywqvyo.supabase.co/rest/v1/",
+  supabaseUrl: "https://mcncpyqnwdnqgaywqvyo.supabase.co",
   supabaseAnonKey: "sb_publishable_wbb4lYu8ZYanI7CjD4cs9Q_huHY8cKU",
 };
