@@ -7,24 +7,18 @@
   <meta name="description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
   <meta property="og:title" content="Jemputan Perkahwinan">
   <meta property="og:description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
-  <meta name="theme-color" content="#faf6ef">
+  <meta name="theme-color" content="#8fa6b7">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="locked">
 <main class="phone">
 
-  <!-- Halaman pembuka: sampul merah jambu berlapis -->
+  <!-- Halaman pembuka: sampul krim dengan meterai merah -->
   <section class="page page-letter" id="cover" aria-label="Pembuka kad jemputan">
-    <div class="letter-peek" aria-hidden="true">
-      <p class="kicker">Walimatulurus</p>
-      <p class="letter-peek-names"><span data-k="groom"></span><i>&amp;</i><span data-k="bride"></span></p>
-      <span class="letter-peek-rule"></span>
-      <p class="date-dots" data-k="dateDots"></p>
-    </div>
-    <button class="letter-opener" id="envelope" type="button" aria-label="Buka surat jemputan perkahwinan" aria-expanded="false" aria-controls="names">
+<button class="letter-opener" id="envelope" type="button" aria-label="Buka surat jemputan perkahwinan" aria-expanded="false" aria-controls="names">
       <span class="letter-panel letter-panel-top" aria-hidden="true"></span>
       <span class="letter-panel letter-panel-bottom" aria-hidden="true"></span>
       <span class="letter-panel letter-panel-left" aria-hidden="true"></span>
@@ -65,7 +59,29 @@
     </div>
   </section>
 
-  <!-- ===================== PAGE 3 · BUTIRAN MAJLIS ===================== -->
+  <!-- ===================== PAGE 3 · JEMPUTAN KELUARGA ===================== -->
+  <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
+    <div class="family-stationery">
+      <article class="family-invitation">
+        <p class="bismillah gold-text reveal" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <h2 class="family-intro reveal" id="familyInvitationTitle">Dengan nama Allah yang<br>maha Pemurah &amp; maha Penyayang</h2>
+        <div class="family-parents reveal" style="--d:.1s">
+          <p data-k="fatherName"></p><span class="family-parent-and">&amp;</span><p data-k="motherName"></p>
+        </div>
+        <div class="family-couple reveal" style="--d:.2s">
+          <p data-k="bride"></p>
+          <span class="family-amp" aria-hidden="true">&amp;</span><span class="sr-only">dan</span>
+          <p data-k="groom"></p>
+        </div>
+        <p class="family-request reveal" style="--d:.3s">Dengan penuh rasa hormat dan berbesar hati<br>Dato / Datin / Tuan / Puan / Encik / Cik Sekeluarga</p>
+        <p class="family-request family-invite-line reveal" style="--d:.35s">ke majlis perkahwinan puteri kesayangan kami</p>
+        <div class="family-date reveal" style="--d:.4s"><span data-k="dayName"></span><span class="family-date-divider" aria-hidden="true"></span><span data-k="dateLong"></span></div>
+        <p class="family-venue reveal" style="--d:.45s"><span data-k="venueName"></span><span data-k="venueAddress"></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== PAGE 4 · BUTIRAN MAJLIS ===================== -->
   <section class="page page-paper" id="details">
     <div class="leaf-shadow" aria-hidden="true"></div>
     <img class="deco fabric-br" src="assets/fabric.svg" alt="">
@@ -93,7 +109,7 @@
           <p data-k="time"></p>
           <p>Onwards</p>
         </li>
-        <li>
+        <li id="venueInfo" tabindex="-1">
           <h3>Venue</h3>
           <p data-k="venueName"></p>
           <p data-k="venueAddress"></p>
@@ -102,7 +118,7 @@
             <a id="wazeLink" target="_blank" rel="noopener">Waze</a>
           </p>
         </li>
-        <li>
+        <li id="contactInfo" tabindex="-1">
           <h3>RSVP</h3>
           <ul class="contacts" id="contacts"></ul>
         </li>
@@ -119,7 +135,7 @@
   </section>
 
   <!-- ===================== RSVP ===================== -->
-  <section class="page page-paper" id="rsvp">
+  <section class="page page-paper" id="rsvp" tabindex="-1">
     <div class="leaf-shadow" aria-hidden="true"></div>
 
     <article class="paper-card reveal">
@@ -162,7 +178,7 @@
   </section>
 
   <!-- ===================== UCAPAN ===================== -->
-  <section class="page page-paper" id="wishes">
+  <section class="page page-paper" id="wishes" tabindex="-1">
     <div class="leaf-shadow" aria-hidden="true"></div>
 
     <article class="paper-card reveal">
@@ -209,9 +225,27 @@
     </div>
   </section>
 
-  <button class="music-btn" id="musicBtn" type="button" aria-label="Main / henti muzik" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 17.5a3 3 0 1 1-2-2.83V5.5l12-2.5v11.5a3 3 0 1 1-2-2.83V7.4l-8 1.67Z"/></svg>
-  </button>
+  <nav class="bottom-nav" aria-label="Menu kad jemputan">
+    <button class="nav-item nav-music" id="musicBtn" type="button" aria-label="Main / henti muzik" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg>
+      <span>Muzik</span><i class="music-dot" aria-hidden="true"></i>
+    </button>
+    <a class="nav-item" href="#calLink">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Kalendar</span>
+    </a>
+    <a class="nav-item" href="#venueInfo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lokasi</span>
+    </a>
+    <a class="nav-item" href="#contactInfo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/></svg><span>Hubungi</span>
+    </a>
+    <a class="nav-item" href="#wishes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V5a2 2 0 0 1 2-2h8a8 8 0 0 1 8 8Z"/><path d="M7 8h10M7 12h7"/></svg><span>Ucapan</span>
+    </a>
+    <a class="nav-item" href="#rsvp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v14H3Z"/><path d="m3 8 9 6 9-6M3 21l7-8m11 8-7-8"/></svg><span>RSVP</span>
+    </a>
+  </nav>
   <audio id="bgm" loop preload="none"></audio>
 </main>
 

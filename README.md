@@ -78,3 +78,11 @@ Tema kad menggunakan kertas krim dan hydrangea merah jambu, putih serta ungu ber
 - `assets/hydrangea-paper.png`: latar bunga, disediakan dengan tool imagegen terbina dalam. Prompt: buang dua burung sahaja dan bina semula tekstur krim; kekalkan bunga hydrangea pastel di bawah dan sisi, ruang kosong di atas, tanpa teks atau elemen baharu.
 - `assets/hummingbird.svg`: burung berlapis dengan animasi sayap dalam SVG.
 - Pelarasan tema berada pada bahagian “Tema hydrangea” di hujung `css/style.css`.
+
+Halaman pembuka terkini menggunakan `assets/letter-enter.jpg`. Selepas klik, animasi lipatan terus mendedahkan halaman nama sebenar tanpa kad statik perantara. Halaman ketiga (`?p=invitation`) memaparkan jemputan keluarga; ubah `fatherName` dan `motherName` dalam `js/config.js`.
+
+## Tema terkini: Dusty Blue & Ivory
+
+Palet: dusty blue `#8FA6B7`, ivory `#F7F4EC`, slate blue `#5F7285` dan emas `#C9AE7D`. Font tajuk: Bodoni Moda; tulisan bersambung: Italianno; isi: Cormorant Garamond. Corak penjuru di `assets/dusty-blue-florals.png`, bingkai di `assets/stationery-frame.svg`.
+
+Hiasan mawar dijana dengan tool imagegen terbina dalam berpandukan option 2.jpg. Prompt: corak bunga di penjuru kanan atas kad biru, mawar ivory dan dusty blue, eucalyptus sage, daun beige emas, watercolor vintage, bentuk L dengan latar telus, tanpa teks. Kandungan majlis kekal dalam js/config.js. Animasi scroll berulang apabila kandungan masuk semula ke skrin.

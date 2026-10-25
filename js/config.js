@@ -8,6 +8,10 @@ window.WEDDING = {
   groom: "Ayaan",
   bride: "Hiba",
 
+  // Nama ibu bapa pada halaman jemputan keluarga (page 3)
+  fatherName: "Nama Bapa",
+  motherName: "Nama Ibu",
+
   // Tarikh & masa majlis (format: YYYY-MM-DD dan HH:MM, waktu Malaysia)
   date: "2027-12-20",
   startTime: "15:30",

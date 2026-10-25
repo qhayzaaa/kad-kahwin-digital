@@ -972,3 +972,311 @@ body.locked { height: auto; overflow-y: auto; }
 @keyframes unfold-letter-right { to { transform: rotateY(105deg) translateX(20%); opacity: 0; } }
 @keyframes invitation-arrive { from { opacity: .65; transform: translateY(15px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .letter-panel, .letter-seal { will-change: auto; } }
+
+/* Buka terus ke kad beranimasi di sebalik lipatan sampul. */
+.letter-panel, .letter-seal { background-image: url('../assets/letter-enter.jpg'); }
+.letter-panel {
+  mask-image: radial-gradient(ellipse 17.5% 10.5% at 50% 51%, transparent 99%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 17.5% 10.5% at 50% 51%, transparent 99%, #000 100%);
+}
+.letter-seal { clip-path: ellipse(17.6% 10.6% at 50% 51%); }
+.letter-panel-top { clip-path: polygon(0 0, 100% 0, 50% 49%); }
+.letter-panel-bottom { clip-path: polygon(0 100%, 50% 53%, 100% 100%); }
+.letter-panel-left { clip-path: polygon(0 0, 50% 49%, 50% 53%, 0 100%); }
+.letter-panel-right { clip-path: polygon(100% 0, 100% 100%, 50% 53%, 50% 49%); }
+.letter-heading { color: #6d5747; }
+.letter-prompt { color: #654d3c; background: #fff8ed59; border-color: #fff9; }
+body.locked.opening { height: 100svh; overflow: hidden; }
+body.locked.opening #names { display: flex; }
+body.opening #cover {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: var(--w); height: 100svh; z-index: 100; background: transparent;
+  pointer-events: none;
+}
+.page-names.letter-arrived { animation: none; }
+.page-names.letter-arrived .reveal {
+  animation: invitation-bloom 1.4s cubic-bezier(.2,.65,.3,1) calc(.65s + var(--d, 0s)) both;
+}
+@keyframes invitation-bloom { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+.page-invitation { justify-content: center; padding: 58px 30px 210px; min-height: max(100svh, 850px); }
+.family-invitation { position: relative; width: 100%; max-width: 350px; text-align: center; }
+.family-invitation .bismillah { font-size: 26px; }
+.family-intro { font: 400 17px/1.5 var(--serif); margin-top: 38px; color: var(--ink); }
+.family-parents { margin-top: 18px; font: italic 500 26px/1.3 var(--serif); color: #667256; }
+.family-amp { display: block; font: 400 37px/1.35 var(--script); color: #a8777d; margin: 8px 0; }
+.family-request { margin-top: 24px; font: 400 17px/1.55 var(--serif); color: var(--ink); }
+.family-rule { display: flex; align-items: center; gap: 14px; margin: 26px auto 0; width: 88%; color: #9a8871; }
+.family-rule::before, .family-rule::after { content: ''; height: 1px; flex: 1; background: #b5bc9d; }
+.family-rule span { font-size: 24px; }
+.family-couple { margin-top: 16px; font: 400 clamp(35px, 11vw, 49px)/1.2 var(--script); color: #667256; overflow-wrap: anywhere; }
+.family-couple .family-amp { margin: 10px 0; font-size: 32px; }
+@media (max-width: 360px) { .page-invitation { padding-inline: 22px; } .family-request { font-size: 16px; } }
+
+/* Menu bawah: pintasan ke bahagian kad, dalam bingkai telefon. */
+.bottom-nav {
+  position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); z-index: 60; width: min(calc(100vw - 24px), 416px);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
+  padding: 8px 5px; border: 1px solid #fff3; border-radius: 18px;
+  background: linear-gradient(135deg, #6e293b, #531a2d);
+  box-shadow: 0 8px 30px #3c172d35, inset 0 1px 0 #ffffff18;
+  animation: menu-arrive .6s ease-out both;
+}
+body.locked .bottom-nav { display: none; }
+.nav-item {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; min-width: 0; min-height: 47px; padding: 5px 1px;
+  border: 0; border-radius: 10px; background: transparent; color: #fff3e5;
+  text-decoration: none; font: 400 10px/1.2 var(--serif); letter-spacing: .02em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background .2s, color .2s, transform .2s;
+}
+.nav-item svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.nav-item:hover, .nav-item:focus-visible { background: #fff2; color: #fff; }
+.nav-item:focus-visible { outline: 1px solid #f3d6bc; outline-offset: -2px; }
+.nav-item:active { transform: translateY(2px); }
+.music-dot { display: none; position: absolute; top: 3px; right: 10px; width: 5px; height: 5px; border-radius: 50%; background: #e3ce9d; }
+.nav-music.playing .music-dot { display: block; }
+.nav-music.playing svg { animation: music-note 2.4s ease-in-out infinite; }
+#calLink, #venueInfo, #contactInfo, #rsvp, #wishes { scroll-margin-top: 30px; }
+#venueInfo:focus, #contactInfo:focus, #rsvp:focus, #wishes:focus { outline: none; }
+@keyframes music-note { 50% { transform: rotate(-12deg); } }
+@keyframes menu-arrive { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@media (max-width: 350px) { .nav-item { font-size: 9px; } .bottom-nav { gap: 0; padding-inline: 3px; } }
+
+/* Dusty Blue & Ivory — palet dan stationery berdasarkan gambar rujukan. */
+:root {
+  --bg: #f7f4ec; --paper: #f7f4ec; --dusty: #8fa6b7; --slate: #5f7285;
+  --gold: #a18b64; --gold-d: #7d6947; --gold-l: #c9ae7d;
+  --ink: #465864; --ink-soft: #697a82; --line: #d7d1c0;
+  --olive: #7c8b83; --env: #8fa6b7; --env-2: #5f7285;
+  --caps: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --script: 'Italianno', 'Pinyon Script', cursive;
+}
+body { background: #d9dfe0; color: var(--ink); }
+.phone { background: var(--paper); box-shadow: 0 0 65px #384e5c26; }
+.page:not(.page-letter) { background: var(--paper); padding-bottom: 145px; }
+.page:not(.page-letter)::before {
+  content: ''; position: absolute; inset: 16px; z-index: -1; pointer-events: none;
+  background: url('../assets/stationery-frame.svg') center / 100% 100% no-repeat;
+}
+.floral-scene { background: none; z-index: 0; pointer-events: none; }
+.floral-scene::before, .floral-scene::after {
+  content: ''; position: absolute; width: 57%; aspect-ratio: 1; height: auto;
+  background: url('../assets/dusty-blue-florals.png') center / contain no-repeat;
+  opacity: .95; transition: opacity 1.5s ease, transform 1.8s cubic-bezier(.2,.6,.3,1);
+}
+.floral-scene::before { top: 7px; right: 7px; inset: 7px 7px auto auto; transform: translate(14px,-12px); }
+.floral-scene::after { bottom: 7px; left: 7px; transform: rotate(180deg) translate(14px,-12px); }
+.page.in-view .floral-scene::before { transform: none; }
+.page.in-view .floral-scene::after { transform: rotate(180deg); }
+.page:not(.in-view) .floral-scene::before, .page:not(.in-view) .floral-scene::after { opacity: .35; }
+.page .paper-card, .family-invitation, .thanks, .page-names .open-env, .page-names > .bismillah, .page-names > .together { position: relative; z-index: 1; }
+.gold-text { background: none; color: var(--gold-d); }
+.names .name, .family-couple, .couple { font-family: var(--script); color: var(--ink); }
+.family-parents { color: var(--slate); }
+.names .amp, .family-amp { color: var(--gold); }
+.verse-script { color: var(--slate); }
+.kicker, .small-caps { letter-spacing: .18em; }
+
+/* Kad biru: mawar di penjuru kanan atas dan kiri bawah. */
+#names, #thanks { background: linear-gradient(145deg, #94aabb, #829bad); color: #f7f4ec; }
+#names { padding: 72px 30px 150px; min-height: max(100svh, 800px); }
+#names .bismillah { color: #f7f4ec; font-size: 23px; }
+#names .together { color: #f7f4ec; font-size: 11px; letter-spacing: .16em; margin-top: 42px; }
+#names .open-env { margin-top: 44px; }
+#names .names .name { font-size: clamp(74px, 21vw, 96px); color: #fff9e9; line-height: 1; font-weight: 400; }
+#names .names .amp { color: #ead8b8; font: 400 34px/1.2 var(--serif); margin: 17px 0; }
+#names .date-dots, #names .tagline { color: #f7f4ec; }
+#names .oe-card .divider { margin-block: 28px; }
+#names .bird, #thanks .bird { opacity: .75; width: 67px; filter: grayscale(.5) drop-shadow(0 2px 2px #48617220); }
+#names .bird-left { left: 1%; bottom: 27%; }
+#names .bird-right { right: 0; bottom: 23%; }
+
+/* Jemputan keluarga dan butiran majlis di atas kertas ivory. */
+#invitation { padding: 90px 38px 150px; min-height: max(100svh, 900px); }
+.family-invitation .bismillah { font-size: 24px; }
+.family-intro { font-size: 18px; }
+.family-parents { font-size: 27px; }
+.family-request { font-size: 17px; }
+.family-couple { font-size: 49px; }
+.family-rule::before, .family-rule::after { background: var(--gold-l); }
+#invitation .floral-scene::before { width: 47%; opacity: .75; }
+#invitation .floral-scene::after { width: 47%; opacity: .75; }
+.page-paper { padding-top: 86px; }
+.paper-card {
+  width: 81%; padding: 40px 18px 38px; border: 0; border-radius: 0;
+  background: #f7f4ecd9; outline: none; box-shadow: none;
+}
+.bismillah-card { font-size: 22px; }
+.title-big { font-size: 44px; letter-spacing: .07em; font-weight: 400; }
+.title-sub { font-size: 18px; letter-spacing: .23em; }
+.title-mid { font: 400 36px/1.2 var(--caps); letter-spacing: .12em; }
+.timeline { padding-left: 24px; gap: 28px; }
+.timeline > li::before { left: -24px; width: 7px; height: 7px; background: var(--gold-l); }
+.timeline h3 { color: var(--slate); font-size: 14px; }
+.timeline p, .contacts { font-family: var(--serif); font-size: 16px; letter-spacing: .015em; text-transform: none; color: #465864; }
+.contacts small { font-size: 13px; color: #697a82; }
+.mini-links a { font-family: var(--serif); font-size: 13px; background: #e6eced; border-color: #c5d0d5; color: #465864; }
+
+/* RSVP: ivory, corak berpasangan menyerong seperti kad kecil rujukan. */
+#rsvp { background: #e8e0d2; }
+#rsvp .paper-card { background: #f7f4ec; width: 84%; padding: 45px 24px 38px; border: 1px solid #d8ceba; box-shadow: 0 18px 35px #5f728517; }
+#rsvp .floral-scene::before { right: auto; left: -5px; top: 5px; transform: scaleX(-1); width: 49%; }
+#rsvp .floral-scene::after { left: auto; right: -5px; transform: scaleY(-1); width: 49%; }
+#rsvp .paper-card::before, #wishes .paper-card::before {
+  content: ''; position: absolute; inset: 9px; border: 1px solid #c9ae7d80; pointer-events: none;
+}
+.countdown div { border-radius: 0; background: #edf0ee; border-color: #d0d9db; }
+.countdown b { color: var(--slate); }
+.field > span, .choice legend { color: #596c7b; font-family: var(--serif); font-weight: 600; font-size: 12px; }
+.field input, .field select, .field textarea { color: var(--ink); border-color: #c5cdd0; }
+.choice input:checked + span, .btn-gold { background: linear-gradient(120deg, #5f7285, #819bae); color: #fffdf5; }
+.btn-gold { font-family: var(--caps); letter-spacing: .12em; border-radius: 3px; }
+.choice span, .btn-line { border-radius: 3px; }
+.btn-line { border-color: #b6bfc2; color: #465864; font-family: var(--serif); font-size: 13px; letter-spacing: .03em; }
+.btn-line:hover { background: #e7edef; }
+#wishes { background: #f7f4ec; }
+#wishes .paper-card { width: 83%; background: #f7f4eced; padding: 42px 24px 35px; border: 1px solid #c9ae7d; }
+#wishes .floral-scene::before, #wishes .floral-scene::after { width: 48%; }
+.wish { background: linear-gradient(90deg, #e7eef0, transparent); border-left-color: #8fa6b7; }
+.wish p { color: #465864; }
+.wish footer, .wish time { color: #5f7285; }
+#thanks { padding: 110px 42px 160px; }
+#thanks .alhamdulillah { color: #f7f4ec; font-size: 65px; }
+#thanks .thanks-title { font-family: var(--script); text-transform: none; letter-spacing: 0; font-size: 50px; color: #fff9e9; }
+#thanks .thanks-text { color: #f7f4ec; font-size: 19px; }
+#thanks .couple { color: #fff9e9; font-size: 46px; }
+#thanks .divider { color: #e1d1ae; }
+
+/* Sampul biru bertekstur dengan meterai ivory, selaras dengan set kad. */
+.page-letter { background: #5f7285; }
+.letter-panel { background-image: none; mask-image: radial-gradient(ellipse 17.5% 10.5% at 50% 51%, transparent 99%, #000 100%); }
+.letter-panel-top { background: linear-gradient(155deg, #9bb0bf, #8099aa); }
+.letter-panel-left { background: linear-gradient(95deg, #859faf, #9bb0bf); }
+.letter-panel-right { background: linear-gradient(265deg, #7893a5, #9db1bf); }
+.letter-panel-bottom { background: linear-gradient(0deg, #7c97a9, #a4b6c2); }
+.letter-panel::after {
+  content: ''; position: absolute; inset: 18px; border: 1px solid #d9e1e150;
+  background: repeating-linear-gradient(35deg, #ffffff04 0 1px, transparent 1px 4px);
+}
+.letter-seal { background: none; }
+.letter-seal::before {
+  content: ''; position: absolute; top: 40.5%; left: 32.5%; width: 35%; height: 21%;
+  border-radius: 49% 52% 46% 51%; border: 1px solid #e2d8bb;
+  background: radial-gradient(ellipse at 36% 25%, #fffbed, #dfd5b8 75%, #bca77e);
+  box-shadow: inset 0 0 0 7px #fff8de88, inset 0 0 0 9px #c4b59588, 0 9px 15px #334c5f5e;
+}
+.letter-seal::after {
+  content: '❀'; position: absolute; top: 40.5%; left: 32.5%; width: 35%; height: 21%;
+  display: grid; place-items: center; color: #b5a17a; font: 62px var(--serif);
+  text-shadow: 1px 2px 0 #fffbed; line-height: 1;
+}
+.letter-heading { color: #f7f4ec; text-shadow: none; }
+.letter-prompt { background: #f7f4ec19; color: #fffaf0; border-color: #f7f4ec66; }
+.letter-prompt-title { font-family: var(--script); font-style: normal; font-size: 35px; }
+.letter-opener:hover .letter-prompt { background: #f7f4ec2b; }
+.letter-opener:focus-visible { outline-color: #f0e0bd; }
+
+.bottom-nav { background: linear-gradient(120deg, #667d90, #4c6275); border-color: #d4c09799; box-shadow: 0 8px 30px #3b516438, inset 0 1px 0 #f7f4ec25; }
+.nav-item { color: #f7f4ec; font-family: var(--serif); }
+.nav-item svg { color: #ebdfc5; }
+.nav-item:focus-visible { outline-color: #ebdfc5; }
+.music-dot { background: #ebdfc5; }
+.petal { background: linear-gradient(120deg, #d8e4e9, #9eb5c3); }
+.petal:nth-child(even) { background: linear-gradient(120deg, #fffaf0, #e4d9bc); }
+.reveal { transform: translateY(26px); transition: opacity 1s ease var(--d, 0s), transform 1.2s cubic-bezier(.2,.65,.3,1) var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+@media (max-width: 360px) {
+  #names { padding-inline: 26px; }
+  #names .names .name { font-size: 76px; }
+  #invitation { padding-inline: 30px; }
+  .family-couple { font-size: 43px; }
+  .paper-card, #rsvp .paper-card, #wishes .paper-card { padding-inline: 20px; }
+  .bismillah-card { font-size: 20px; }
+  .timeline p, .contacts { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .floral-scene::before, .floral-scene::after { transition: none; }
+}
+
+/* Halaman 3 — kad ivory dengan bunga berlapis dan burung beranimasi. */
+#invitation {
+  padding: 82px 29px 125px; min-height: 100svh;
+  background: linear-gradient(120deg, #e7e1d6, #f5f0e6 48%, #e4dfd4);
+}
+#invitation::before { display: none; }
+#invitation > .floral-scene { display: none; }
+.family-stationery { position: relative; width: 100%; max-width: 360px; margin: 0 auto; padding: 0 10px 18px; isolation: isolate; }
+.family-stationery::before, .family-stationery::after {
+  content: ''; position: absolute; width: 48%; aspect-ratio: 1;
+  background: url('../assets/dusty-blue-florals.png') center / contain no-repeat;
+  pointer-events: none; z-index: 2; opacity: .9;
+}
+.family-stationery::before { top: -40px; left: -35px; transform: scaleX(-1) rotate(-9deg); }
+.family-stationery::after { bottom: -16px; right: -32px; transform: scaleY(-1) rotate(-8deg); }
+#invitation .family-invitation {
+  position: relative; max-width: none; width: 100%; z-index: 1;
+  padding: 48px 30px 100px; transform: rotate(-4deg);
+  background: #f7f4ec; border: 1px solid #ded7c8; border-radius: 0;
+  box-shadow: 3px 7px 18px #40536229; overflow: hidden;
+}
+#invitation .family-invitation::before, #invitation .family-invitation::after {
+  content: ''; position: absolute; width: 54%; aspect-ratio: 1;
+  background: url('../assets/dusty-blue-florals.png') center / contain no-repeat;
+  pointer-events: none; z-index: -1; opacity: .85;
+}
+#invitation .family-invitation::before { top: -4px; right: -3px; }
+#invitation .family-invitation::after { left: -3px; bottom: -3px; transform: rotate(180deg); }
+#invitation .family-invitation .bismillah { font-size: 20px; line-height: 1.6; color: #64604f; }
+#invitation .family-intro {
+  font: 500 10px/1.7 var(--serif); text-transform: uppercase; letter-spacing: .11em;
+  color: #5e655e; margin-top: 18px;
+}
+#invitation .family-parents {
+  display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; justify-content: center;
+  margin-top: 13px; font: 500 11px/1.6 var(--serif); text-transform: uppercase;
+  color: #586267; letter-spacing: .08em;
+}
+.family-parent-and { font-style: italic; }
+#invitation .family-couple {
+  margin-top: 28px; font: 400 clamp(46px, 14vw, 64px)/.97 'Pinyon Script', cursive;
+  color: #56625f; overflow-wrap: anywhere;
+}
+#invitation .family-couple .family-amp { font: italic 21px/1.4 var(--serif); color: #8e8b76; margin: 10px 0; }
+#invitation .family-request {
+  font: 500 11px/1.8 var(--serif); text-transform: uppercase; letter-spacing: .075em;
+  color: #5a635f; margin-top: 24px;
+}
+#invitation .family-invite-line { margin-top: 12px; font-size: 10px; }
+.family-date {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-top: 25px; font: 500 13px/1.6 var(--serif); text-transform: uppercase;
+  color: #536069; letter-spacing: .055em;
+}
+.family-date-divider { height: 24px; width: 1px; background: #b8af99; }
+.family-venue { margin-top: 20px; font: 500 10px/1.8 var(--serif); text-transform: uppercase; letter-spacing: .09em; color: #5e665f; }
+.family-venue span { display: block; }
+@media (max-width: 360px) {
+  #invitation { padding: 65px 24px 125px; }
+  #invitation .family-invitation { padding-inline: 24px; }
+  #invitation .family-couple { font-size: 49px; }
+}
+
+/* Gerakan taman: bunga beralun, kelopak gugur dan burung berlegar. */
+#invitation .family-invitation::before { transform-origin: top right; animation: family-bloom-top 6s ease-in-out infinite alternate; }
+#invitation .family-invitation::after { transform-origin: bottom left; animation: family-bloom-bottom 7s ease-in-out infinite alternate; }
+#invitation .bird { width: 77px; height: 74px; z-index: 3; filter: grayscale(.35) drop-shadow(0 3px 3px #5f72851a); }
+#invitation .bird-left { left: 0; bottom: 19%; }
+#invitation .bird-right { right: -7px; top: 19%; bottom: auto; }
+#invitation .petals { z-index: 2; }
+#invitation:not(.in-view) .bird, #invitation:not(.in-view) .petal,
+#invitation:not(.in-view) .family-invitation::before,
+#invitation:not(.in-view) .family-invitation::after { animation-play-state: paused; }
+@keyframes family-bloom-top { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes family-bloom-bottom { from { transform: rotate(178deg); } to { transform: rotate(182deg); } }
+@media (max-width: 360px) { #invitation .bird { width: 64px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) {
+  #invitation .bird, #invitation .family-invitation::before, #invitation .family-invitation::after { animation: none; }
+}

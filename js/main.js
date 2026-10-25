@@ -7,13 +7,13 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* Hiasan berasingan: latar bunga, burung berkepak & kelopak gugur. */
-  $('.page').forEach(page => {
+  $$('.page').forEach(page => {
     if (page.id === 'cover') return;
     const scene = document.createElement('div');
     scene.className = 'floral-scene';
     scene.setAttribute('aria-hidden', 'true');
     page.prepend(scene);
-    if (['names', 'thanks'].includes(page.id)) {
+    if (['names', 'invitation', 'thanks'].includes(page.id)) {
       ['left', 'right'].forEach(side => {
         const bird = document.createElement('span');
         bird.className = `bird bird-${side}`;
@@ -47,6 +47,8 @@
   const text = {
     groom: C.groom,
     bride: C.bride,
+    fatherName: C.fatherName || "Nama Bapa",
+    motherName: C.motherName || "Nama Ibu",
     dateDots: `${dd} • ${mm} • ${yy}`,
     dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }),
     dayName: fmt({ weekday: 'long' }),
@@ -126,26 +128,38 @@
     envelope.disabled = true;
     $('#letterStatus').textContent = 'Membuka kad jemputan…';
     if (C.music) audio.play().catch(() => {});
+    // Reveal the real animated invitation beneath the unfolding cover.
+    // There is no intermediate still card or second click.
+    document.body.classList.add('opening');
+    const names = $('#names');
+    names.classList.add('letter-arrived');
+    names.scrollIntoView({ behavior: 'instant', block: 'start' });
     setTimeout(() => {
       document.body.classList.remove('locked');
+      document.body.classList.remove('opening');
       cover.hidden = true;
-      const names = $('#names');
-      names.classList.add('letter-arrived');
-      names.scrollIntoView({ behavior: 'instant', block: 'start' });
+      names.classList.remove('letter-arrived');
       $('#invitationTitle').focus({ preventScroll: true });
     }, reducedMotion.matches ? 50 : 2200);
   });
 
-  /* ---------- Animasi muncul ---------- */
+  /* Animasi berulang setiap kali kandungan masuk semula ke skrin. */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
+      if (reducedMotion.matches || e.isIntersecting) {
         e.target.classList.add('in');
-        io.unobserve(e.target);
+      } else if (e.intersectionRatio === 0) {
+        e.target.classList.remove('in');
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: [0, 0.12], rootMargin: '0px 0px -24px 0px' });
   $$('.reveal').forEach(el => io.observe(el));
+  const sceneryObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      e.target.classList.toggle('in-view', e.isIntersecting);
+    });
+  }, { threshold: 0.08 });
+  $$('.page').forEach(page => sceneryObserver.observe(page));
 
   /* ---------- Zarah bercahaya (page 2) ---------- */
   const particles = $('#names .particles');
