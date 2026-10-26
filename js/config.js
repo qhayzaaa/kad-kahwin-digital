@@ -5,16 +5,18 @@
  */
 window.WEDDING = {
   // Nama pengantin (dipapar di page 2 & page penghargaan)
-  groom: "Ayaan",
-  bride: "Hiba",
+  groom: "Mohamad Azim",
+  groomInitial: "A",
+  bride: "Rabia'tul Adawiyah",
+  brideInitial: "A",
 
   // Nama ibu bapa pada halaman jemputan keluarga (page 3)
   fatherName: "Nama Bapa",
   motherName: "Nama Ibu",
 
   // Tarikh & masa majlis (format: YYYY-MM-DD dan HH:MM, waktu Malaysia)
-  date: "2027-12-20",
-  startTime: "15:30",
+  date: "2025-05-10",
+  startTime: "16:30",
   endTime: "18:00",
 
   // Bahasa format tarikh: "en-GB" (20 December 2027) atau "ms-MY" (20 Disember 2027)
@@ -25,9 +27,9 @@ window.WEDDING = {
   eventSubtitle: "Ceremony",
 
   // Lokasi
-  venueName: "Masjid Putra",
-  venueAddress: "Presint 1, Putrajaya",
-  mapsQuery: "Masjid Putra, Putrajaya", // teks carian untuk Google Maps & Waze
+  venueName: "Villa di Bellezza",
+  venueAddress: "Tuscany, Italy",
+  mapsQuery: "Villa di Bellezza, Tuscany, Italy", // teks carian untuk Google Maps & Waze
 
   // Nombor untuk dihubungi (dibuka melalui WhatsApp)
   contacts: [

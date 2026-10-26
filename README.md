@@ -86,3 +86,23 @@ Halaman pembuka terkini menggunakan `assets/letter-enter.jpg`. Selepas klik, ani
 Palet: dusty blue `#8FA6B7`, ivory `#F7F4EC`, slate blue `#5F7285` dan emas `#C9AE7D`. Font tajuk: Bodoni Moda; tulisan bersambung: Italianno; isi: Cormorant Garamond. Corak penjuru di `assets/dusty-blue-florals.png`, bingkai di `assets/stationery-frame.svg`.
 
 Hiasan mawar dijana dengan tool imagegen terbina dalam berpandukan option 2.jpg. Prompt: corak bunga di penjuru kanan atas kad biru, mawar ivory dan dusty blue, eucalyptus sage, daun beige emas, watercolor vintage, bentuk L dengan latar telus, tanpa teks. Kandungan majlis kekal dalam js/config.js. Animasi scroll berulang apabila kandungan masuk semula ke skrin.
+
+## Tema semasa: Ivory & Sage Ranunculus
+
+Tema terkini mengikuti option 4.jpg: kertas ivory, sage olive, bunga ranunculus bertangkai, bingkai dua garisan dengan bucu atas potong dan bawah membulat. Nama menggunakan Cormorant Garamond uppercase; monogram menggunakan Bodoni Moda; penyambung dan nama lokasi menggunakan Pinyon Script. Semua kandungan majlis dan fungsi sedia ada dikekalkan.
+
+Aset: `assets/sage-ranunculus-border.png`, `assets/sage-card-frame.svg`, `assets/sage-wreath.svg`. Bunga dihasilkan menggunakan imagegen terbina dalam. Prompt: bina semula susunan ranunculus ivory dan pale sage dalam option 4.jpg, batang panjang di kiri kanan, kudup dan daun halus, bunga bawah tengah, ruang tengah kosong telus, tanpa teks atau bingkai. SVG bingkai dan ranting disediakan terus dalam kod.
+
+### Pembetulan nisbah bunga dan monogram
+
+Bunga kini menggunakan `assets/sage-ranunculus-extracted.png` dengan `background-size: contain` dan nisbah tetap, supaya tidak diregangkan mengikut panjang halaman. Prompt imagegen terbina dalam: asingkan bunga, tangkai dan daun daripada option 4.jpg, kekalkan susunan dan warna sumber, buang kertas, bingkai, tulisan serta monogram, jadikan latar telus. Hasil penjanaan menghampiri corak sumber dan bukan salinan piksel tepat.
+
+Monogram yang digunakan mengambil potongan terus daripada salinan gambar sumber `assets/sage-reference.jpg` melalui CSS. Huruf asal ditutup dan diganti dengan inisial pengantin; ranting asal dikekalkan. `sage-wreath-extracted.png` ialah alternatif yang dijana, bukan hiasan aktif.
+
+### Pembuka fotografik
+
+Halaman pertama menggunakan `assets/real-ivory-ribbon-cover.png`, foto rujukan yang diedit dengan imagegen terbina dalam. Prompt: buang semua tulisan sahaja, pulihkan tekstur kertas ivory, kekalkan kad berlapis, reben sage sebenar, meterai emas, bunga kering merah jambu, posisi objek dan pencahayaan foto. Nama serta tarikh diletakkan sebagai teks HTML. Lapisan foto untuk reben dan meterai dianimasikan secara berasingan; nisbah foto 2:3 dikekalkan.
+
+### Bismillah font khusus
+
+Bismillah menggunakan font outline `assets/fonts/basmala-reference.ttf`, dibina daripada bentuk kaligrafi yang diberikan pengguna. Font dipetakan pada aksara Unicode Basmala U+FDFD, dengan teks Arab penuh untuk pembaca skrin. Warna glyph `#878C68` sama seperti nama pengantin. Font turut dibenamkan dalam CSS supaya boleh dimuatkan tanpa rangkaian dan apabila kad dibuka melalui file://. Skrip binaan berada dalam `scripts/build_basmala_font.py`. Pratonton render disimpan di `tests/basmala-preview.png`.

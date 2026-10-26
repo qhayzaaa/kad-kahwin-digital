@@ -7,25 +7,27 @@
   <meta name="description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
   <meta property="og:title" content="Jemputan Perkahwinan">
   <meta property="og:description" content="Dengan penuh kesyukuran, kami menjemput anda ke majlis perkahwinan kami.">
-  <meta name="theme-color" content="#8fa6b7">
+  <meta name="theme-color" content="#f2efe6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="locked">
 <main class="phone">
 
-  <!-- Halaman pembuka: sampul krim dengan meterai merah -->
-  <section class="page page-letter" id="cover" aria-label="Pembuka kad jemputan">
-<button class="letter-opener" id="envelope" type="button" aria-label="Buka surat jemputan perkahwinan" aria-expanded="false" aria-controls="names">
-      <span class="letter-panel letter-panel-top" aria-hidden="true"></span>
-      <span class="letter-panel letter-panel-bottom" aria-hidden="true"></span>
-      <span class="letter-panel letter-panel-left" aria-hidden="true"></span>
-      <span class="letter-panel letter-panel-right" aria-hidden="true"></span>
-      <span class="letter-seal" aria-hidden="true"></span>
-      <span class="letter-heading" aria-hidden="true">Jemputan Perkahwinan</span>
-      <span class="letter-prompt"><span class="letter-prompt-title">Sepucuk undangan buatmu</span><span class="letter-prompt-action">Sentuh untuk membuka <span aria-hidden="true">↗</span></span></span>
+  <!-- Halaman pembuka: kad ivory berlapis, reben sage dan meterai emas. -->
+  <section class="page page-letter page-ribbon" id="cover" aria-label="Pembuka kad jemputan">
+    <button class="ribbon-opener" id="envelope" type="button" aria-label="Sentuh untuk membuka kad jemputan" aria-expanded="false" aria-controls="names">
+      <span class="ribbon-sheet">
+        <span class="cover-intro">Please join us for the<span>Wedding of</span></span>
+        <span class="cover-names"><span data-k="groom"></span><i>and</i><span data-k="bride"></span></span>
+        <span class="sage-ribbon sage-ribbon-left" aria-hidden="true"></span>
+        <span class="sage-ribbon sage-ribbon-right" aria-hidden="true"></span>
+        <span class="ribbon-wax" aria-hidden="true"></span>
+        <span class="cover-date" data-k="coverDate"></span>
+        <span class="cover-open-hint">Sentuh untuk membuka <span aria-hidden="true">↗</span></span>
+      </span>
     </button>
     <p class="sr-only" id="letterStatus" role="status"></p>
   </section>
@@ -35,26 +37,24 @@
     <div class="rays" aria-hidden="true"></div>
     <div class="particles" aria-hidden="true"></div>
 
-    <p class="bismillah bismillah-sm gold-text reveal" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-    <p class="together reveal" style="--d:.2s"><span>Together</span><span>with their families</span></p>
-
+    <p class="bismillah bismillah-sm gold-text reveal" lang="ar" dir="rtl"><span class="bismillah-ink" aria-hidden="true">﷽</span><span class="sr-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
+    <p class="together reveal" style="--d:.2s"><span>Together with their families</span></p>
+    <div class="botanical-monogram reveal" aria-hidden="true"><span data-k="brideInitial"></span><span data-k="groomInitial"></span></div>
     <div class="open-env">
-      <div class="oe-back"></div>
       <div class="oe-card reveal" style="--d:.35s">
         <h1 class="names" tabindex="-1" id="invitationTitle">
           <span class="name" data-k="groom"></span>
-          <span class="amp">&amp;</span>
+          <span class="amp">and</span>
           <span class="name" data-k="bride"></span>
         </h1>
-        <div class="divider" aria-hidden="true"><i class="diamond"></i></div>
       </div>
-      <img class="pampas" src="assets/pampas.svg" alt="">
-      <div class="oe-flap oe-flap-l"></div>
-      <div class="oe-flap oe-flap-r"></div>
-      <div class="oe-front"></div>
-      <div class="oe-text reveal" style="--d:.6s">
-        <p class="date-dots" data-k="dateDots"></p>
-        <p class="tagline">We’re getting<br>married</p>
+      <div class="oe-text reveal" style="--d:.5s">
+        <p class="reference-invitation">Cordially invite you to<br>celebrate their marriage</p>
+        <div class="divider reference-divider" aria-hidden="true"><span>❀</span></div>
+        <p class="reference-date"><span>Saturday, the tenth of May</span><span>Two thousand twenty five</span><span>At half past four o’clock</span></p>
+        <p class="reference-venue" data-k="venueName"></p>
+        <p class="reference-place" data-k="venueAddress"></p>
+        <p class="reference-reception">Reception to follow</p>
       </div>
     </div>
   </section>
@@ -63,7 +63,7 @@
   <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
     <div class="family-stationery">
       <article class="family-invitation">
-        <p class="bismillah gold-text reveal" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="bismillah gold-text reveal" lang="ar" dir="rtl"><span class="bismillah-ink" aria-hidden="true">﷽</span><span class="sr-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
         <h2 class="family-intro reveal" id="familyInvitationTitle">Dengan nama Allah yang<br>maha Pemurah &amp; maha Penyayang</h2>
         <div class="family-parents reveal" style="--d:.1s">
           <p data-k="fatherName"></p><span class="family-parent-and">&amp;</span><p data-k="motherName"></p>
@@ -87,7 +87,7 @@
     <img class="deco fabric-br" src="assets/fabric.svg" alt="">
 
     <article class="paper-card reveal">
-      <p class="bismillah bismillah-card gold-text" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="bismillah bismillah-card gold-text" lang="ar" dir="rtl"><span class="bismillah-ink" aria-hidden="true">﷽</span><span class="sr-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
       <div class="divider divider-short" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16"><g fill="currentColor"><ellipse cx="12" cy="6.5" rx="2.4" ry="4.3"/><ellipse cx="12" cy="17.5" rx="2.4" ry="4.3"/><ellipse cx="6.5" cy="12" rx="4.3" ry="2.4"/><ellipse cx="17.5" cy="12" rx="4.3" ry="2.4"/></g></svg>
       </div>

@@ -46,10 +46,13 @@
 
   const text = {
     groom: C.groom,
+    groomInitial: C.groomInitial || Array.from(C.groom.trim())[0],
+    brideInitial: C.brideInitial || Array.from(C.bride.trim())[0],
     bride: C.bride,
     fatherName: C.fatherName || "Nama Bapa",
     motherName: C.motherName || "Nama Ibu",
     dateDots: `${dd} • ${mm} • ${yy}`,
+    coverDate: fmt({ weekday: "long", day: "numeric", month: "long" }),
     dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }),
     dayName: fmt({ weekday: 'long' }),
     time: fmt({ hour: 'numeric', minute: '2-digit', hour12: true }),
