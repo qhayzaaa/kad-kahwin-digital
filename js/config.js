@@ -5,40 +5,40 @@
  */
 window.WEDDING = {
   // Nama pengantin (dipapar di page 2 & page penghargaan)
-  groom: "Mohamad Azim",
-  groomInitial: "A",
-  bride: "Rabia'tul Adawiyah",
-  brideInitial: "A",
+  groom: "Matthew Collins",
+  groomInitial: "M",
+  bride: "Emily James",
+  brideInitial: "E",
 
   // Nama ibu bapa pada halaman jemputan keluarga (page 3)
-  fatherName: "Nama Bapa",
-  motherName: "Nama Ibu",
+  fatherName: "Khairul Azwan Bin Mokhthar",
+  motherName: "Rawiyah Binti Rettuwey",
 
   // Tarikh & masa majlis (format: YYYY-MM-DD dan HH:MM, waktu Malaysia)
-  date: "2025-05-10",
-  startTime: "16:30",
-  endTime: "18:00",
+  date: "2025-05-24",
+  startTime: "11:00am",
+  endTime: "02:00pm",
 
   // Bahasa format tarikh: "en-GB" (20 December 2027) atau "ms-MY" (20 Disember 2027)
   locale: "en-GB",
 
   // Tajuk majlis (page 3)
-  eventTitle: "Nikkah",
-  eventSubtitle: "Ceremony",
+  eventTitle: "Ijab &",
+  eventSubtitle: "Qabul",
 
   // Lokasi
-  venueName: "Villa di Bellezza",
-  venueAddress: "Tuscany, Italy",
-  mapsQuery: "Villa di Bellezza, Tuscany, Italy", // teks carian untuk Google Maps & Waze
+  venueName: "Charleston",
+  venueAddress: "South Carolina",
+  mapsQuery: "Charleston, South Carolina", // teks carian untuk Google Maps & Waze
 
   // Nombor untuk dihubungi (dibuka melalui WhatsApp)
   contacts: [
-    { name: "Ayaan", phone: "+60 12-345 6789" },
-    { name: "Hiba", phone: "+60 13-654 0987" },
+    { name: "Khairul Azwan", phone: "+60 12-345 6789" },
+    { name: "Nur Diyana", phone: "+60 13-654 0987" },
   ],
 
   // Tarikh akhir RSVP
-  rsvpDeadline: "2027-12-01",
+  rsvpDeadline: "2026-12-31",
 
   // Muzik latar — letak fail mp3 dalam folder assets. Kosongkan ("") untuk matikan.
   music: "assets/music.mp3",

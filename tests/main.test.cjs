@@ -30,6 +30,11 @@ for (const reduced of [false, true]) {
     const dataNodes = [...html.matchAll(/data-k="([^"]+)"/g)].map(m => Object.assign(element(), {dataset: {k: m[1]}}));
     const countdown = ['d','h','m','s'].map(cd => Object.assign(element(), {dataset: {cd}}));
     const particles = element();
+    const fittedContent = element();
+    fittedContent.parentElement = nodes.details;
+    fittedContent.offsetHeight = 900;
+    nodes.details.clientHeight = 700;
+    const fitFrames = [];
     const sampleReveal = element();
     const observers = [];
     const body = element(); body.classList.add('locked');
@@ -38,6 +43,7 @@ for (const reduced of [false, true]) {
       querySelector(selector) { return selector === '#names .particles' ? particles : this.querySelectorAll(selector)[0] || null; },
       querySelectorAll(selector) {
         if (selector === '.page') return pages;
+        if (selector === '.page-content') return [fittedContent];
         if (selector === '[data-k]') return dataNodes;
         if (selector === '[data-cd]') return countdown;
         if (selector === '.reveal') return [sampleReveal];
@@ -47,7 +53,9 @@ for (const reduced of [false, true]) {
     };
     const timers = []; const errors = [];
     const context = vm.createContext({
-      document, window: {}, URLSearchParams, Intl,
+      document, window: {addEventListener() {}}, URLSearchParams, Intl,
+      getComputedStyle: () => ({paddingTop: "20px", paddingBottom: "100px"}),
+      requestAnimationFrame: fn => { fitFrames.push(fn); return fitFrames.length; }, cancelAnimationFrame() {},
       location: {href: 'file:///index.html', search: ''},
       matchMedia: () => ({matches: reduced}),
       IntersectionObserver: class { constructor(callback) { this.callback = callback; observers.push(this); } observe() {} unobserve() {} },
@@ -60,6 +68,8 @@ for (const reduced of [false, true]) {
     vm.runInContext(fs.readFileSync(path.join(root, 'js/main.js'), 'utf8'), context);
     await Promise.resolve();
     assert.equal(errors.length, 0);
+    fitFrames.at(-1)();
+    assert(Math.abs(Number(fittedContent.style.zoom) - 580 / 900) < .001);
     const revealObserver = observers[0];
     revealObserver.callback([{target: sampleReveal, isIntersecting: true, intersectionRatio: .5}]);
     assert.equal(sampleReveal.classList.contains('in'), true);
@@ -75,7 +85,7 @@ for (const reduced of [false, true]) {
     assert.equal(nodes.names.scrolled, true);
     assert.equal(nodes.names.classList.contains('letter-arrived'), true);
     assert.equal(timers.length, 1);
-    assert.equal(timers[0].delay, reduced ? 50 : 2200);
+    assert.equal(timers[0].delay, reduced ? 50 : 1500);
     assert.equal(nodes.envelope.attributes['aria-expanded'], 'true');
     timers[0].fn();
     assert.equal(nodes.cover.hidden, true);
@@ -91,7 +101,8 @@ test('family invitation is third and there is no intermediate still card', () =>
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(pageIds.slice(0, 4), ['cover', 'names', 'invitation', 'details']);
   assert(!html.includes('class="letter-peek"'));
-  assert(html.includes('data-k="fatherName"'));
-  assert(html.includes('data-k="motherName"'));
+  assert(html.includes('id="familyInvitationTitle"'));
+  assert(html.includes('For the wedding of'));
+  assert(html.includes('formal invitation to follow'));
   assert(fs.existsSync(path.join(root, 'assets/letter-enter.jpg')));
 });

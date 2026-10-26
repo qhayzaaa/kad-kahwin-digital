@@ -33,6 +33,21 @@ while edges:
     for i,p in enumerate(points):
         a,b=points[i-1],points[(i+1)%len(points)]
         if (p[0]-a[0])*(b[1]-p[1]) != (p[1]-a[1])*(b[0]-p[0]): clean.append(p)
+    # Fit longer segments before using TrueType quadratic controls. This
+    # removes bitmap staircase corners while preserving thin strokes/dots.
+    def simplify_open(seq, tolerance=.55):
+        if len(seq)<3: return seq
+        a,b=seq[0],seq[-1]
+        dx,dy=b[0]-a[0],b[1]-a[1]
+        length=(dx*dx+dy*dy)**.5
+        distances=[abs(dx*(a[1]-q[1])-(a[0]-q[0])*dy)/length if length else ((q[0]-a[0])**2+(q[1]-a[1])**2)**.5 for q in seq[1:-1]]
+        far=max(distances,default=0)
+        if far<=tolerance: return [a,b]
+        at=distances.index(far)+1
+        return simplify_open(seq[:at+1],tolerance)[:-1]+simplify_open(seq[at:],tolerance)
+    if len(clean)>8:
+        middle=len(clean)//2
+        clean=simplify_open(clean[:middle+1])[:-1]+simplify_open(clean[middle:]+[clean[0]])[:-1]
     if len(clean)>=3:
         contours.append([(round((x-x0)*scale)+30,round((y1-y)*scale)+75) for x,y in reversed(clean)])
 points=[p for c in contours for p in c]
@@ -41,7 +56,7 @@ bbox=(min(x for x,y in points),min(y for x,y in points),max(x for x,y in points)
 pack=lambda fmt,*v:s.pack('>'+fmt,*v)
 ends=[]; total=0
 for c in contours: total+=len(c); ends.append(total-1)
-glyph=pack('hhhhh',len(contours),*bbox)+pack('H'*len(ends),*ends)+pack('H',0)+bytes([1])*total
+glyph=pack('hhhhh',len(contours),*bbox)+pack('H'*len(ends),*ends)+pack('H',0)+bytes([0])*total
 for axis in (0,1):
     previous=0
     for p in points:

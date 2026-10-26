@@ -38,8 +38,20 @@
   });
 
   /* ---------- Isi teks dari config ---------- */
-  const start = new Date(`${C.date}T${C.startTime}:00+08:00`);
-  const end = new Date(`${C.date}T${C.endTime}:00+08:00`);
+  // Accept either 24-hour HH:MM or the am/pm form used in the settings.
+  const normalizeTime = value => {
+    const match = String(value).trim().match(/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i);
+    if (!match) throw new Error('Format masa tidak sah: ' + value);
+    let hour = Number(match[1]);
+    const minute = Number(match[2]);
+    if (minute > 59 || (match[3] ? hour < 1 || hour > 12 : hour > 23)) {
+      throw new Error('Masa di luar julat: ' + value);
+    }
+    if (match[3]) hour = hour % 12 + (match[3].toLowerCase() === 'pm' ? 12 : 0);
+    return String(hour).padStart(2, '0') + ':' + match[2];
+  };
+  const start = new Date(C.date + 'T' + normalizeTime(C.startTime) + ':00+08:00');
+  const end = new Date(C.date + 'T' + normalizeTime(C.endTime) + ':00+08:00');
   const [yy, mm, dd] = C.date.split('-');
   const fmt = (opts, d = start, locale = C.locale) =>
     new Intl.DateTimeFormat(locale, { timeZone: TZ, ...opts }).format(d);
@@ -52,6 +64,9 @@
     fatherName: C.fatherName || "Nama Bapa",
     motherName: C.motherName || "Nama Ibu",
     dateDots: `${dd} • ${mm} • ${yy}`,
+    coastMonth: fmt({ month: "long" }, start, "en-US"),
+    coastDay: dd.replace(/^0/, ""),
+    coastYear: yy,
     coverDate: fmt({ weekday: "long", day: "numeric", month: "long" }),
     dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }),
     dayName: fmt({ weekday: 'long' }),
@@ -137,13 +152,15 @@
     const names = $('#names');
     names.classList.add('letter-arrived');
     names.scrollIntoView({ behavior: 'instant', block: 'start' });
+    queueFit();
     setTimeout(() => {
       document.body.classList.remove('locked');
       document.body.classList.remove('opening');
       cover.hidden = true;
+      queueFit();
       names.classList.remove('letter-arrived');
       $('#invitationTitle').focus({ preventScroll: true });
-    }, reducedMotion.matches ? 50 : 2200);
+    }, reducedMotion.matches ? 50 : 1500);
   });
 
   /* Animasi berulang setiap kali kandungan masuk semula ke skrin. */
@@ -176,6 +193,34 @@
     p.style.setProperty('--dx', `${(Math.random() - 0.5) * 80}px`);
     particles.append(p);
   }
+
+  /* Fit each content group inside the phone frame; measure after fonts load. */
+  const fitPages = () => {
+    $$('.page-content').forEach(content => {
+      const page = content.parentElement;
+      if (!page.clientHeight) return;
+      content.style.zoom = '1';
+      const spacing = getComputedStyle(page);
+      const available = page.clientHeight - parseFloat(spacing.paddingTop) - parseFloat(spacing.paddingBottom);
+      const naturalHeight = content.offsetHeight;
+      if (naturalHeight > 0 && available > 0) {
+        content.style.zoom = String(Math.min(1, available / naturalHeight));
+      }
+    });
+  };
+  let fitFrame;
+  const queueFit = () => {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = requestAnimationFrame(fitPages);
+  };
+  window.addEventListener('resize', queueFit);
+  window.addEventListener('orientationchange', queueFit);
+  if (document.fonts) document.fonts.ready.then(queueFit);
+  if (window.ResizeObserver) {
+    const contentResize = new ResizeObserver(queueFit);
+    $$('.page-content').forEach(content => contentResize.observe(content));
+  }
+  queueFit();
 
   /* ---------- Kiraan detik ---------- */
   const cd = Object.fromEntries($$('[data-cd]').map(el => [el.dataset.cd, el]));
@@ -251,6 +296,7 @@
 
     btn.disabled = true;
     say(msg, 'Menghantar…');
+    queueFit();
     try {
       await store.addRsvp(row);
       rsvpForm.reset();
@@ -283,6 +329,7 @@
     try {
       const rows = await store.listWishes();
       wishList.replaceChildren(...rows.map(renderWish));
+      queueFit();
       $('#wishEmpty').hidden = rows.length > 0;
     } catch (err) {
       console.error(err);

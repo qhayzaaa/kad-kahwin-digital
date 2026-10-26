@@ -106,3 +106,9 @@ Halaman pertama menggunakan `assets/real-ivory-ribbon-cover.png`, foto rujukan y
 ### Bismillah font khusus
 
 Bismillah menggunakan font outline `assets/fonts/basmala-reference.ttf`, dibina daripada bentuk kaligrafi yang diberikan pengguna. Font dipetakan pada aksara Unicode Basmala U+FDFD, dengan teks Arab penuh untuk pembaca skrin. Warna glyph `#878C68` sama seperti nama pengantin. Font turut dibenamkan dalam CSS supaya boleh dimuatkan tanpa rangkaian dan apabila kad dibuka melalui file://. Skrip binaan berada dalam `scripts/build_basmala_font.py`. Pratonton render disimpan di `tests/basmala-preview.png`.
+
+## Tema pantai semasa
+
+Tema berdasarkan rujukan pantai yang diberikan pengguna: kertas ivory, navy, bingkai dua garisan biru, cangkerang, laut turquoise, pasir dan bunga pastel di bawah. Tajuk dan nama menggunakan Bodoni Moda; tulisan bersambung menggunakan Allura. Kandungan majlis, monogram AA, Bismillah font khusus, timeline satu lajur dan fungsi fit-to-page dikekalkan.
+
+Aset `assets/coastal-paper.png` dijana dengan imagegen terbina dalam. Prompt: asingkan kad bercetak sahaja daripada foto rujukan, luruskan kepada nisbah 2:3; buang semua tulisan dan ikon atas, kekalkan kertas ivory bertekstur, bingkai powder blue dan pantai berbunga di 24% bahagian bawah; tanpa kain atau meja luar. Ikon dan bingkai kod berada di `assets/coastal-shell.svg` dan `assets/coastal-frame.svg`.
