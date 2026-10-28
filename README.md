@@ -112,3 +112,26 @@ Bismillah menggunakan font outline `assets/fonts/basmala-reference.ttf`, dibina 
 Tema berdasarkan rujukan pantai yang diberikan pengguna: kertas ivory, navy, bingkai dua garisan biru, cangkerang, laut turquoise, pasir dan bunga pastel di bawah. Tajuk dan nama menggunakan Bodoni Moda; tulisan bersambung menggunakan Allura. Kandungan majlis, monogram AA, Bismillah font khusus, timeline satu lajur dan fungsi fit-to-page dikekalkan.
 
 Aset `assets/coastal-paper.png` dijana dengan imagegen terbina dalam. Prompt: asingkan kad bercetak sahaja daripada foto rujukan, luruskan kepada nisbah 2:3; buang semua tulisan dan ikon atas, kekalkan kertas ivory bertekstur, bingkai powder blue dan pantai berbunga di 24% bahagian bawah; tanpa kain atau meja luar. Ikon dan bingkai kod berada di `assets/coastal-shell.svg` dan `assets/coastal-frame.svg`.
+
+### Halaman ketiga: boho pantai
+
+Halaman ketiga (`#names`) sahaja menggunakan `assets/boho-beach-third-page.png`. Semua teks jemputan keluarga dikekalkan. Latar dihasilkan melalui imagegen terbina dalam dengan prompt: buang tulisan asal daripada foto yang dibekalkan; kekalkan kad gerbang ivory, daun palma kering dan orkid di kiri atas, pokok kelapa di kanan bawah, laut dan pasir serta tekstur dan bayang asal. Nisbah aset dikekalkan dan kandungan diletakkan di ruang kosong tengah.
+
+## Reka bentuk pantai halaman 4–7
+
+Keempat-empat latar disediakan dengan imagegen terbina dalam. Semua kandungan, timeline butiran, borang, fungsi menu dan pelarasan saiz telefon dikekalkan. Nisbah imej diambil daripada dimensi fail sebenar.
+
+- Halaman 4: `assets/coastal-details.png` — prompt: helaian ivory pantai 2:3 dengan bingkai powder blue dua garisan, rumput pantai tinggi dan ranting coral halus di sisi luar, laut turquoise dan ombak putih di 19% bahagian bawah; tengah kosong untuk timeline, tanpa teks, tiada shell atau bunga pink padat.
+- Halaman 5: `assets/coastal-rsvp-shells.png` — prompt: buang semua tulisan daripada gambar shell pengguna; kekalkan bentuk, lokasi dan warna cangkerang serta tapak sulaiman di kiri atas dan tepi atas, latar ivory, air turquoise dan pasir watercolor, ranting palma ivory kanan bawah. Panel ivory nipis meningkatkan kebolehbacaan borang.
+- Halaman 6: `assets/coastal-wishes.png` — prompt: stationery ivory pantai 2:3 dengan bingkai biru tiga garisan, bunga ivory dan blush hanya di kiri atas dan kanan bawah, golden grasses pada penjuru, kabus biru pucat dan garis ombak turquoise nipis di bawah 15%; ruang tengah kosong 80%, tanpa teks, arch, shell atau reben.
+- Halaman 7: `assets/coastal-thanks.png` — prompt: stationery ivory pantai 2:3 dengan bingkai cameo bujur powder blue, laut turquoise waktu senja ivory-peach di 20% bawah, ombak lembut, shell ivory kecil di pasir, rumput emas dan bunga putih jarang di penjuru bawah; tengah kosong 75%, tanpa langit gelap/oren kuat, teks atau bingkai segi empat.
+
+### Halaman 6 — pasir dengan cangkerang penuh
+
+Latar aktif `assets/coastal-wishes-sand-shells.png` diedit melalui imagegen terbina dalam. Prompt: gantikan seluruh air dan buih laut dengan pasir ivory yang sepadan; kekalkan cangkerang, batu karang putih, serpihan kaca laut dan ranting halus daripada sumber; susun cangkerang penuh di kanan atas, kanan bawah serta sedikit kiri bawah; tengah 65% lapang untuk borang; tiada laut, teks atau bingkai. Paparan menggunakan contain tanpa zoom/crop 330%.
+
+### Kapal kecil halaman terakhir
+
+`assets/coastal-sailboat.png` dihasilkan dengan imagegen terbina dalam. Prompt: kapal layar kecil dari sisi menghadap kanan, layar ivory, tiang kayu halus, badan driftwood dengan garis navy, gaya cat air halus untuk kad pantai, sedikit buih tepat di bawah kapal, tanpa laut/langit/teks/orang, latar telus. Kapal ditambah pada lapisan laut halaman `#thanks` sahaja dan berbuai perlahan; animasi dihentikan untuk prefers-reduced-motion.
+
+Soft pink orchid variant: assets/boho-beach-soft-pink.png. Imagegen edit of boho-beach-third-page.png: recolor only the two orchid petals pastel blush pink, retaining the ivory arch, dried foliage, palm, beach and blank text area. Applied to the family invitation page (original page 3).

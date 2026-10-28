@@ -13,61 +13,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Allura&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="locked">
+<body>
+  <svg class="visual-filters" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs><filter id="sea-sharpen" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feConvolveMatrix order="3" kernelMatrix="0 -.22 0 -.22 1.88 -.22 0 -.22 0" preserveAlpha="true" edgeMode="duplicate"/>
+    </filter></defs>
+  </svg>
 <main class="phone">
 
-  <!-- Halaman pembuka: kad ivory berlapis, reben sage dan meterai emas. -->
-  <section class="page page-letter page-ribbon" id="cover" aria-label="Pembuka kad jemputan">
-    <button class="ribbon-opener" id="envelope" type="button" aria-label="Sentuh untuk membuka kad jemputan" aria-expanded="false" aria-controls="names">
-      <span class="ribbon-sheet"><span class="save-date-layout">
-          <span class="save-date-shell" aria-hidden="true"></span>
-          <span class="save-date-heading" ><span>Save</span><i>the</i><span>Date</span></span>
-          <span class="save-date-kicker">For the wedding of</span>
-          <span class="save-date-names"><span data-k="bride"></span><i>and</i><span data-k="groom"></span></span>
-          <span class="save-date-calendar"><span class="save-date-city" data-k="venueName"></span><span class="save-date-stamp"><span data-k="coastMonth"></span><b data-k="coastDay"></b><span data-k="coastYear"></span></span><span class="save-date-region" data-k="venueAddress"></span></span>
-          <span class="save-date-footer">formal invitation to follow</span>
-        </span>
-      </span>
-    </button>
-    <p class="sr-only" id="letterStatus" role="status"></p>
-  </section>
-
-  <!-- ===================== PAGE 2 · NAMA ===================== -->
-  <section class="page page-names" id="names">
-    <div class="page-content">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="particles" aria-hidden="true"></div>
-
-    <p class="bismillah bismillah-sm gold-text reveal" lang="ar" dir="rtl"><span class="bismillah-ink" aria-hidden="true">﷽</span><span class="sr-only">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
-    <p class="together reveal" style="--d:.2s"><span>Together with their families</span></p>
-    <div class="botanical-monogram reveal" aria-hidden="true"><span data-k="brideInitial"></span><span data-k="groomInitial"></span></div>
-    <div class="open-env">
-      <div class="oe-card reveal" style="--d:.35s">
-        <h1 class="names" tabindex="-1" id="invitationTitle">
-          <span class="name" data-k="bride"></span>
-          <span class="amp">and</span>
-          <span class="name" data-k="groom"></span>
-        </h1>
-      </div>
-      <div class="oe-text reveal" style="--d:.5s">
-        <p class="reference-invitation">Cordially invite you to<br>celebrate their marriage</p>
-        <div class="divider reference-divider" aria-hidden="true"><span>❀</span></div>
-        <p class="reference-date"><span data-k="dayName"></span><span data-k="dateLong"></span><span data-k="time"></span></p>
-        <p class="reference-venue" data-k="venueName"></p>
-        <p class="reference-place" data-k="venueAddress"></p>
-        <p class="reference-reception">Reception to follow</p>
-      </div>
-    </div>
-      </div>
-  </section>
-
-  <!-- ===================== PAGE 3 · JEMPUTAN KELUARGA ===================== -->
+<!-- ===================== PAGE 1 · SAVE THE DATE ===================== -->
   <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
     <div class="page-content">
     <div class="family-stationery">
       <article class="family-invitation"><span class="save-date-layout">
           <span class="save-date-shell" aria-hidden="true"></span>
-          <span class="save-date-heading" id="familyInvitationTitle" role="heading" aria-level="2"><span>Save</span><i>the</i><span>Date</span></span>
+          <span class="save-date-heading" id="familyInvitationTitle" tabindex="-1" role="heading" aria-level="2"><span>Save</span><i>the</i><span>Date</span></span>
           <span class="save-date-kicker">For the wedding of</span>
           <span class="save-date-names"><span data-k="bride"></span><i>and</i><span data-k="groom"></span></span>
           <span class="save-date-calendar"><span class="save-date-city" data-k="venueName"></span><span class="save-date-stamp"><span data-k="coastMonth"></span><b data-k="coastDay"></b><span data-k="coastYear"></span></span><span class="save-date-region" data-k="venueAddress"></span></span>
@@ -76,6 +36,27 @@
       </article>
     </div>
       </div>
+  </section>
+
+  <!-- ===================== PAGE 3 · JEMPUTAN KELUARGA ===================== -->
+  <section class="page page-names" id="names" aria-labelledby="invitationTitle">
+    <div class="page-content">
+      <div class="particles" aria-hidden="true"></div>
+      <article class="family-welcome">
+        <p class="welcome-salam reveal" lang="ar" dir="rtl">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+        <div class="welcome-parents reveal" style="--d:.15s">
+          <p data-k="fatherName"></p>
+          <span class="welcome-and" aria-hidden="true">&amp;</span><span class="sr-only">dan</span>
+          <p data-k="motherName"></p>
+        </div>
+        <p class="welcome-message reveal" style="--d:.3s">Dengan penuh kesyukuran, kami ingin menjemput tuan/puan ke majlis perkahwinan puteri kami yang di kasihi</p>
+        <h1 class="welcome-couple reveal" id="invitationTitle" tabindex="-1" style="--d:.45s">
+          <span data-k="bride"></span>
+          <span class="welcome-connector">dengan pilihan hatinya</span>
+          <span data-k="groom"></span>
+        </h1>
+      </article>
+    </div>
   </section>
 
   <!-- ===================== PAGE 4 · BUTIRAN MAJLIS ===================== -->
@@ -250,7 +231,8 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5v14H3Z"/><path d="m3 8 9 6 9-6M3 21l7-8m11 8-7-8"/></svg><span>RSVP</span>
     </a>
   </nav>
-  <audio id="bgm" loop preload="none"></audio>
+  <button id="musicPrompt" class="music-prompt" type="button" hidden aria-label="Mainkan lagu kad jemputan">♫ Mainkan lagu</button>
+  <audio id="bgm" loop autoplay preload="auto"></audio>
 </main>
 
 <noscript><p style="text-align:center;padding:24px">Sila aktifkan JavaScript untuk melihat kad jemputan ini.</p></noscript>

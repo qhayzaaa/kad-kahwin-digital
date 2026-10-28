@@ -7,8 +7,8 @@ const root = path.join(__dirname, '..');
 
 // Run the complete page script, so an early startup error cannot hide behind
 // a passing test of the click handler in isolation.
-for (const reduced of [false, true]) {
-  test(`page startup and open letter (reduced motion: ${reduced})`, async () => {
+for (const reduced of [false, true]) for (const blocked of [false, true]) {
+  test(`page startup and music (reduced motion: ${reduced}, autoplay blocked: ${blocked})`, async () => {
     function element(id = '') {
       const values = new Set();
       return {
@@ -26,7 +26,7 @@ for (const reduced of [false, true]) {
     }
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const nodes = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], element(m[1])]));
-    const pages = ['cover', 'names', 'invitation', 'details', 'rsvp', 'wishes', 'thanks'].map(id => nodes[id]);
+    const pages = ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks'].map(id => nodes[id]);
     const dataNodes = [...html.matchAll(/data-k="([^"]+)"/g)].map(m => Object.assign(element(), {dataset: {k: m[1]}}));
     const countdown = ['d','h','m','s'].map(cd => Object.assign(element(), {dataset: {cd}}));
     const particles = element();
@@ -37,7 +37,7 @@ for (const reduced of [false, true]) {
     const fitFrames = [];
     const sampleReveal = element();
     const observers = [];
-    const body = element(); body.classList.add('locked');
+    const body = element();
     const document = {
       body, createElement: () => element(), getElementById: id => nodes[id],
       querySelector(selector) { return selector === '#names .particles' ? particles : this.querySelectorAll(selector)[0] || null; },
@@ -51,58 +51,90 @@ for (const reduced of [false, true]) {
         return [];
       },
     };
-    const timers = []; const errors = [];
+    const timers = []; const errors = []; const windowEvents = {};
     const context = vm.createContext({
-      document, window: {addEventListener() {}}, URLSearchParams, Intl,
+      document, window: {addEventListener(type, callback) { windowEvents[type] = callback; }, removeEventListener() {}}, URLSearchParams, Intl,
       getComputedStyle: () => ({paddingTop: "20px", paddingBottom: "100px"}),
       requestAnimationFrame: fn => { fitFrames.push(fn); return fitFrames.length; }, cancelAnimationFrame() {},
       location: {href: 'file:///index.html', search: ''},
       matchMedia: () => ({matches: reduced}),
       IntersectionObserver: class { constructor(callback) { this.callback = callback; observers.push(this); } observe() {} unobserve() {} },
       localStorage: {getItem: () => null},
-      setTimeout: (fn, delay) => timers.push({fn, delay}), setInterval: () => 1, clearInterval() {},
+      setTimeout: (fn, delay) => timers.push({fn, delay}), setInterval: () => 1, clearInterval() {}, clearTimeout() {},
       console: {info() {}, error: error => errors.push(error)},
     });
     vm.runInContext(fs.readFileSync(path.join(root, 'js/config.js'), 'utf8'), context);
-    nodes.bgm.play = () => Promise.resolve();
+    let playCalls = 0;
+    nodes.bgm.play = () => {
+      playCalls++;
+      return blocked && playCalls === 1
+        ? Promise.reject(Object.assign(new Error('Gesture required'), {name: 'NotAllowedError'}))
+        : Promise.resolve();
+    };
     vm.runInContext(fs.readFileSync(path.join(root, 'js/main.js'), 'utf8'), context);
     await Promise.resolve();
+    await Promise.resolve();
     assert.equal(errors.length, 0);
+    assert.equal(playCalls, 1);
+    assert.equal(nodes.bgm.autoplay, true);
+    assert.equal(nodes.bgm.preload, "auto");
+    assert.equal(nodes.musicPrompt.hidden, !blocked);
+    if (blocked) {
+      nodes.musicPrompt.listeners.click();
+      await Promise.resolve();
+      await Promise.resolve();
+      assert.equal(playCalls, 2);
+      assert.equal(nodes.musicPrompt.hidden, true);
+      assert.equal(nodes.musicBtn.attributes['aria-pressed'], 'true');
+      windowEvents.click({});
+      assert.equal(playCalls, 2);
+    }
     fitFrames.at(-1)();
     assert(Math.abs(Number(fittedContent.style.zoom) - 580 / 900) < .001);
     const revealObserver = observers[0];
     revealObserver.callback([{target: sampleReveal, isIntersecting: true, intersectionRatio: .5}]);
     assert.equal(sampleReveal.classList.contains('in'), true);
     revealObserver.callback([{target: sampleReveal, isIntersecting: false, intersectionRatio: 0}]);
-    assert.equal(sampleReveal.classList.contains('in'), reduced);
+    assert.equal(sampleReveal.classList.contains('in'), true);
     revealObserver.callback([{target: sampleReveal, isIntersecting: true, intersectionRatio: .5}]);
     assert.equal(sampleReveal.classList.contains('in'), true);
-    assert.equal(typeof nodes.envelope.listeners.click, 'function');
+    const scenery = observers[1];
+    scenery.callback([{target: nodes.invitation, isIntersecting: true}]);
+    assert.equal(nodes.invitation.classList.contains('text-entered'), true);
+    scenery.callback([{target: nodes.invitation, isIntersecting: false}]);
+    assert.equal(nodes.invitation.classList.contains('text-entered'), true);
+    assert.equal(nodes.invitation.classList.contains('in-view'), false);
+    assert.equal(nodes.envelope, undefined);
+    assert.equal(nodes.cover, undefined);
     assert(dataNodes.some(n => n.textContent === context.window.WEDDING.groom));
     assert(nodes.names.children.some(n => n.className === 'floral-scene'));
-    nodes.envelope.listeners.click(); nodes.envelope.listeners.click();
-    assert.equal(body.classList.contains('opening'), true);
-    assert.equal(nodes.names.scrolled, true);
-    assert.equal(nodes.names.classList.contains('letter-arrived'), true);
-    assert.equal(timers.length, 1);
-    assert.equal(timers[0].delay, reduced ? 50 : 1500);
-    assert.equal(nodes.envelope.attributes['aria-expanded'], 'true');
-    timers[0].fn();
-    assert.equal(nodes.cover.hidden, true);
-    assert.equal(body.classList.contains('opening'), false);
     assert.equal(body.classList.contains('locked'), false);
-    assert.equal(nodes.names.scrolled, true);
-    assert.equal(nodes.invitationTitle.focused, true);
+    assert.equal(timers.length, 0);
+    assert.equal(body.classList.contains('navigation-visible'), false);
+    windowEvents.scroll();
+    assert.equal(body.classList.contains('navigation-visible'), true);
+    assert.equal(timers.at(-1).delay, 2200);
+    timers.at(-1).fn();
+    assert.equal(body.classList.contains('navigation-visible'), false);
+    for (const page of pages) {
+      assert(!page.children.some(child => String(child.className).startsWith('bird ')));
+    }
   });
 }
 
-test('family invitation is third and there is no intermediate still card', () => {
+test('save the date starts the card directly, followed by family welcome', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(pageIds.slice(0, 4), ['cover', 'names', 'invitation', 'details']);
+  assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks']);
   assert(!html.includes('class="letter-peek"'));
+  assert(html.includes('<body>'));
+  assert(!html.includes('id="cover"'));
+  assert(!html.includes('id="envelope"'));
+  assert(html.indexOf('class="visual-filters"') > html.indexOf('<body'));
+  assert(!html.includes('$1'));
   assert(html.includes('id="familyInvitationTitle"'));
   assert(html.includes('For the wedding of'));
   assert(html.includes('formal invitation to follow'));
   assert(fs.existsSync(path.join(root, 'assets/letter-enter.jpg')));
 });
+

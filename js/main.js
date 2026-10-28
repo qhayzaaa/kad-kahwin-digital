@@ -6,24 +6,26 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* Hiasan berasingan: latar bunga, burung berkepak & kelopak gugur. */
+  /* Hiasan berasingan: ombak, bunga & kelopak gugur. */
   $$('.page').forEach(page => {
-    if (page.id === 'cover') return;
     const scene = document.createElement('div');
     scene.className = 'floral-scene';
     scene.setAttribute('aria-hidden', 'true');
+    ['waves', 'flowers-left', 'flowers-right', 'clouds'].forEach(part => {
+      const layer = document.createElement('span');
+      layer.className = 'coastal-layer coastal-' + part;
+      scene.append(layer);
+    });
+    if (page.id === 'thanks') {
+      const boat = document.createElement('img');
+      boat.className = 'coastal-boat';
+      boat.src = 'assets/coastal-sailboat.png';
+      boat.alt = '';
+      boat.draggable = false;
+      scene.append(boat);
+    }
     page.prepend(scene);
     if (['names', 'invitation', 'thanks'].includes(page.id)) {
-      ['left', 'right'].forEach(side => {
-        const bird = document.createElement('span');
-        bird.className = `bird bird-${side}`;
-        bird.setAttribute('aria-hidden', 'true');
-        const img = document.createElement('img');
-        img.src = 'assets/hummingbird.svg';
-        img.alt = '';
-        bird.append(img);
-        page.append(bird);
-      });
       const petals = document.createElement('div');
       petals.className = 'petals';
       petals.setAttribute('aria-hidden', 'true');
@@ -118,58 +120,116 @@
   /* ---------- Muzik ---------- */
   const audio = $('#bgm');
   const musicBtn = $('#musicBtn');
-  if (C.music) {
-    audio.src = C.music;
-    audio.addEventListener('error', () => { musicBtn.hidden = true; });
-  } else {
-    musicBtn.hidden = true;
-  }
+  const musicPrompt = $('#musicPrompt');
+  let musicPending = Boolean(C.music);
+  const startEvents = ['click', 'pointerup', 'touchend', 'keydown'];
   const setPlaying = playing => {
     musicBtn.classList.toggle('playing', playing);
     musicBtn.setAttribute('aria-pressed', String(playing));
   };
-  audio.addEventListener('play', () => setPlaying(true));
+  const removeStartListeners = () => {
+    startEvents.forEach(type => window.removeEventListener(type, retryMusic, true));
+  };
+  const requestMusic = () => {
+    // play() mesti dipanggil terus dalam sentuhan pengguna, sebelum sebarang await.
+    return audio.play().then(() => {
+      musicPending = false;
+      musicPrompt.hidden = true;
+      setPlaying(true);
+      removeStartListeners();
+    }).catch(error => {
+      if (musicPending) {
+        musicPrompt.hidden = false;
+        musicPrompt.textContent = error.name === 'NotSupportedError'
+          ? 'Lagu tidak dapat dimuatkan. Cuba semula'
+          : '♫ Mainkan lagu';
+      }
+    });
+  };
+  function retryMusic(event) {
+    if (!musicPending) return;
+    if (event.target && event.target.closest && event.target.closest('#musicBtn, #musicPrompt')) return;
+    requestMusic();
+  }
+  audio.addEventListener('play', () => {
+    musicPending = false;
+    musicPrompt.hidden = true;
+    setPlaying(true);
+    removeStartListeners();
+  });
   audio.addEventListener('pause', () => setPlaying(false));
   musicBtn.addEventListener('click', () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
+    if (audio.paused) {
+      musicPending = true;
+      requestMusic();
+    } else {
+      musicPending = false;
+      audio.pause();
+    }
   });
+  musicPrompt.addEventListener('click', () => {
+    musicPending = true;
+    requestMusic();
+  });
+  if (C.music) {
+    audio.src = C.music;
+    audio.autoplay = true;
+    audio.preload = 'auto';
+    audio.addEventListener('error', () => {
+      if (musicPending) {
+        musicPrompt.textContent = 'Lagu tidak dapat dimuatkan. Cuba semula';
+        musicPrompt.hidden = false;
+      }
+    });
+    startEvents.forEach(type => window.addEventListener(type, retryMusic, {capture: true, passive: true}));
+    requestMusic();
+  } else {
+    musicBtn.hidden = true;
+    musicPrompt.hidden = true;
+  }
 
-  /* Buka surat: meterai terangkat, lipatan terbuka, jemputan muncul. */
-  const envelope = $('#envelope');
-  const cover = $('#cover');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  envelope.addEventListener('click', () => {
-    if (envelope.classList.contains('is-open')) return;
-    envelope.classList.add('is-open');
-    envelope.setAttribute('aria-expanded', 'true');
-    envelope.disabled = true;
-    $('#letterStatus').textContent = 'Membuka kad jemputan…';
-    if (C.music) audio.play().catch(() => {});
-    // Reveal the real animated invitation beneath the unfolding cover.
-    // There is no intermediate still card or second click.
-    document.body.classList.add('opening');
-    const names = $('#names');
-    names.classList.add('letter-arrived');
-    names.scrollIntoView({ behavior: 'instant', block: 'start' });
-    queueFit();
-    setTimeout(() => {
-      document.body.classList.remove('locked');
-      document.body.classList.remove('opening');
-      cover.hidden = true;
-      queueFit();
-      names.classList.remove('letter-arrived');
-      $('#invitationTitle').focus({ preventScroll: true });
-    }, reducedMotion.matches ? 50 : 1500);
-  });
 
-  /* Animasi berulang setiap kali kandungan masuk semula ke skrin. */
+  /* Menu muncul semasa scroll dan hilang selepas pengguna berhenti. */
+  let navigationTimer;
+  const showNavigation = () => {
+    if (document.body.classList.contains('locked') || document.body.classList.contains('opening')) return;
+    document.body.classList.add('navigation-visible');
+    clearTimeout(navigationTimer);
+    navigationTimer = setTimeout(() => {
+      document.body.classList.remove('navigation-visible');
+    }, 2200);
+  };
+  window.addEventListener('scroll', showNavigation, { passive: true, capture: true });
+  const bottomNav = document.querySelector('.bottom-nav');
+  if (bottomNav) {
+    bottomNav.addEventListener('pointerdown', showNavigation);
+    bottomNav.addEventListener('focusin', showNavigation);
+  }
+
+  /* Teks muncul berperingkat sekali sahaja pada lawatan pertama setiap halaman. */
+  const textCandidates = $$('.page .page-content :is(h1,h2,h3,p,span,i,b,small,a,button,legend,label)');
+  const textSet = new Set(textCandidates.filter(el =>
+    [...el.childNodes].some(node => node.nodeType === 3 && node.textContent.trim())
+  ));
+  const pageDelays = new Map();
+  textSet.forEach(el => {
+    let parent = el.parentElement;
+    while (parent && !parent.classList.contains('page-content')) {
+      if (textSet.has(parent)) return;
+      parent = parent.parentElement;
+    }
+    const page = el.closest('.page');
+    const index = pageDelays.get(page) || 0;
+    el.classList.add('text-reveal');
+    el.style.setProperty('--text-delay', Math.min(index * 55, 650) + 'ms');
+    pageDelays.set(page, index + 1);
+  });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (reducedMotion.matches || e.isIntersecting) {
         e.target.classList.add('in');
-      } else if (e.intersectionRatio === 0) {
-        e.target.classList.remove('in');
+        io.unobserve(e.target);
       }
     });
   }, { threshold: [0, 0.12], rootMargin: '0px 0px -24px 0px' });
@@ -177,6 +237,7 @@
   const sceneryObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       e.target.classList.toggle('in-view', e.isIntersecting);
+      if (e.isIntersecting) e.target.classList.add('text-entered');
     });
   }, { threshold: 0.08 });
   $$('.page').forEach(page => sceneryObserver.observe(page));
