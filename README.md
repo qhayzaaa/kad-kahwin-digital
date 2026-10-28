@@ -135,3 +135,7 @@ Latar aktif `assets/coastal-wishes-sand-shells.png` diedit melalui imagegen terb
 `assets/coastal-sailboat.png` dihasilkan dengan imagegen terbina dalam. Prompt: kapal layar kecil dari sisi menghadap kanan, layar ivory, tiang kayu halus, badan driftwood dengan garis navy, gaya cat air halus untuk kad pantai, sedikit buih tepat di bawah kapal, tanpa laut/langit/teks/orang, latar telus. Kapal ditambah pada lapisan laut halaman `#thanks` sahaja dan berbuai perlahan; animasi dihentikan untuk prefers-reduced-motion.
 
 Soft pink orchid variant: assets/boho-beach-soft-pink.png. Imagegen edit of boho-beach-third-page.png: recolor only the two orchid petals pastel blush pink, retaining the ivory arch, dried foliage, palm, beach and blank text area. Applied to the family invitation page (original page 3).
+
+InshaAllah calligraphy: assets/fonts/inshaallah-reference.ttf is a vector-outline phrase font traced from the user-supplied calligraphy reference (no bitmap table). Rebuild via scripts/build_inshaallah_font.py source.png destination.ttf. CSS displays the custom U+E001 glyph while the real Arabic title stays in the DOM for selection and accessibility. This preserves the supplied lettering instead of substituting a different Arabic typeface.
+
+Page-two Bismillah: assets/fonts/bismillah-page-two-reference.ttf uses the supplied a14d6e79 calligraphy as vector contours (U+E002). Built with scripts/build_bismillah_page_two_font.py. No bitmap is embedded; the real Arabic remains in the paragraph for copying and accessibility.

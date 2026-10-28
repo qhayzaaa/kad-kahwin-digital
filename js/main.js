@@ -261,11 +261,14 @@
       const page = content.parentElement;
       if (!page.clientHeight) return;
       content.style.zoom = '1';
+      content.style.width = '100%';
       const spacing = getComputedStyle(page);
       const available = page.clientHeight - parseFloat(spacing.paddingTop) - parseFloat(spacing.paddingBottom);
       const naturalHeight = content.offsetHeight;
       if (naturalHeight > 0 && available > 0) {
-        content.style.zoom = String(Math.min(1, available / naturalHeight));
+        const scale = Math.min(1, available / naturalHeight);
+        content.style.zoom = String(scale);
+
       }
     });
   };
@@ -276,6 +279,8 @@
   };
   window.addEventListener('resize', queueFit);
   window.addEventListener('orientationchange', queueFit);
+  window.addEventListener('load', queueFit);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', queueFit);
   if (document.fonts) document.fonts.ready.then(queueFit);
   if (window.ResizeObserver) {
     const contentResize = new ResizeObserver(queueFit);

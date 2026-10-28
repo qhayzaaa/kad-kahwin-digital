@@ -2024,3 +2024,135 @@ body.navigation-visible .bottom-nav, .bottom-nav:focus-within {
 .music-prompt[hidden] { display: none; }
 .music-prompt:focus-visible { outline: 2px solid #214c66; outline-offset: 3px; }
 
+/* Angin pantai: bunga/pampas dan pokok kelapa berayun pada pangkal masing-masing. */
+#names .floral-scene { overflow: hidden; }
+#names .coastal-flowers-left {
+  clip-path: polygon(0 0, 81% 0, 69% 25%, 0 55%);
+  transform-origin: 4% 48%;
+  mask-image: radial-gradient(ellipse 65% 46% at 14% 9%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 46% at 14% 9%, #000 55%, transparent 100%);
+  animation: tropical-flowers-breeze 6.8s ease-in-out infinite;
+}
+#names .coastal-flowers-right {
+  clip-path: polygon(72% 49%, 100% 49%, 100% 91%, 76% 91%);
+  transform-origin: 96% 89%;
+  mask-image: radial-gradient(ellipse 23% 25% at 89% 69%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 23% 25% at 89% 69%, #000 55%, transparent 100%);
+  animation: coconut-sea-breeze 8.4s ease-in-out -1.6s infinite;
+}
+@keyframes tropical-flowers-breeze {
+  0%, 100% { transform: rotate(-.35deg) skewX(-.15deg); }
+  35% { transform: rotate(.8deg) skewX(.35deg); }
+  65% { transform: rotate(.15deg) skewX(.1deg); }
+}
+@keyframes coconut-sea-breeze {
+  0%, 100% { transform: rotate(-.5deg) skewX(-.2deg); }
+  40% { transform: rotate(1deg) skewX(.5deg); }
+  70% { transform: rotate(.1deg) skewX(.1deg); }
+}
+#names:not(.in-view) .coastal-layer { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  #names .coastal-flowers-left, #names .coastal-flowers-right { animation: none; }
+}
+
+/* Susun atur telefon: bingkai mengikut ruang sebenar, bukan saiz telefon tertentu. */
+:root {
+  --coastal-card-width: min(calc(var(--w) - 16px), calc((100svh - 16px) * 2 / 3));
+}
+html, body { width: 100%; min-width: 0; }
+.phone { max-width: 100%; }
+.page .page-content, .family-stationery, .paper-card, .form, .field {
+  min-width: 0; max-width: 100%;
+}
+/* Kandungan kekal selebar ruang kad selepas saiz tulisan disesuaikan. */
+.page .page-content { max-width: none; }
+.page-content :is(input, select, textarea, button) { max-width: 100%; }
+.save-date-layout, .save-date-names, .welcome-couple, .thanks { overflow-wrap: anywhere; }
+.save-date-footer { white-space: normal; text-wrap: balance; }
+.save-date-calendar { grid-template-columns: minmax(0, 1fr) minmax(56px, 24%) minmax(0, 1fr); }
+#invitation .save-date-calendar { grid-template-columns: minmax(0, 1fr) minmax(56px, 24%) minmax(0, 1fr); }
+.save-date-city, .save-date-region { min-width: 0; overflow-wrap: anywhere; }
+#rsvpForm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; }
+.wishes { overscroll-behavior: contain; overflow-x: hidden; }
+.wish, .wish p { overflow-wrap: anywhere; }
+.bottom-nav { max-width: calc(100% - 16px); }
+
+@media (max-width: 440px), (max-height: 740px) {
+  #names .welcome-salam { margin-bottom: 16px; font-size: 21px; }
+  #names .welcome-message { margin-top: 15px; font-size: 15px; line-height: 1.45; }
+  #names .welcome-couple { margin-top: 17px; font-size: 21px; }
+  #names .welcome-couple .welcome-connector { margin: 10px 0; }
+  #names .welcome-parents { font-size: 15px; line-height: 1.45; }
+  .save-date-shell { margin-bottom: 10px; }
+  .save-date-heading { font-size: 38px; }
+  .save-date-kicker, .save-date-names { margin-top: 12px; }
+  .save-date-names { font-size: 20px; }
+  .save-date-calendar { margin-top: 16px; }
+  .save-date-footer { font-size: 21px; margin-top: 15px; }
+  #rsvp .paper-card, #wishes .paper-card { padding: 13px 10px; }
+  .form { gap: 8px; margin-top: 10px; }
+  .note { margin-top: 8px; line-height: 1.35; }
+  #wishes .wishes { max-height: 110px; margin-top: 10px; }
+  #thanks .thanks-title { font-size: 36px; }
+  #thanks .thanks-text { font-size: 16px; }
+  #thanks .couple { font-size: 22px; }
+  #thanks .divider { margin-block: 8px; }
+}
+
+/* Semasa menaip, kekalkan teks input 16px dan benarkan scroll ke semua medan. */
+.page:has(:is(input, textarea, select):focus) {
+  overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain;
+  scroll-padding-block: 24px 100px;
+}
+.page:has(:is(input, textarea, select):focus) .page-content { zoom: 1 !important; width: 100% !important; }
+.page:has(:is(input, textarea, select):focus) :is(input, textarea, select) { font-size: 16px; }
+
+
+
+/* Bentuk khat rujukan sebagai outline TrueType; tiada bitmap dalam font. */
+@font-face {
+  font-family: 'InshaAllah Reference';
+  src: url('data:font/ttf;base64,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') format('truetype');
+  font-weight: 400; font-style: normal; font-display: block;
+}
+/* Teks Arab sebenar kekal boleh disalin; glyph khas memaparkan bentuk rujukan. */
+#details .arabic-event-title {
+  font-size: 0; line-height: 1; letter-spacing: 0; text-transform: none;
+  direction: ltr; white-space: nowrap; margin-top: 2px;
+}
+#details .arabic-event-title::before {
+  content: '\e001'; display: inline-block;
+  font: 400 clamp(46px, 12vw, 56px)/1.15 'InshaAllah Reference';
+  color: #163e5c; letter-spacing: 0; font-synthesis: none;
+}
+/* Naikkan tulisan halaman butiran majlis satu saiz kecil. */
+#details .arabic-event-title::before { font-size: clamp(48px, calc(12vw + 2px), 58px); }
+#details .timeline h3 { font-size: 15px; }
+#details .timeline p, #details .contacts { font-size: 16px; }
+#details .contacts small { font-size: 13px; }
+#details .mini-links a { font-size: 12px; }
+#details .love { font-size: 30px; }
+#details .small-caps { font-size: 10px; }
+/* Kurangkan sedikit ruang kosong supaya tulisan lebih besar masih muat. */
+#details .timeline { gap: 16px; margin-block: 18px; }
+#details .divider { margin-block: 9px; }
+
+/* Bismillah halaman 2: bentuk khat daripada rujukan pengguna, font outline sebenar. */
+@font-face {
+  font-family: 'Bismillah PageTwo Reference';
+  src: url('data:font/ttf;base64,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7v/n/+H/8//tAAAADQArABMADQAlAB8AIAAGADIABgAgACsCWAAHACUALP/5/+j+fP/tAAAADQAGABkAAAANABIAAP/n//r/8/wA//P/+gAMAEUABv/h/bv/7QAAACUAAP/oAAAAHwAMADkAAP/tAkX/9AAAAAwAAAATAAYAEwAMAAD/9P/a//QABgATABMAJQAA/+cAAP/tAAf/4P8AAAwAJgAZAB8ADQAA/+f/4P/6/+H/5//a//oAEwANBzr/7f/a/+3/7v/g/+H/+gATAEsAJQAg9/4AGAAyAA3/8//0/+3/7f/V/+0AAAATBWX/7f/t/+gAAAAMAEUAGQAlABkAAP/u/+b/7v/z/x//vP/tAAAABgAZADj+ZAAG//T/8//hAAAADAP1/+f/7QAAABkABgAT+2P/+gAGAAz/+gBLAAb/wgAM//oQHQAM//r/7v/g//oADPHF//MAAAATAAAALAAMABMAAP/a//T/+vkwAAYAAAANAAD/+QAA//QAyAAA//oAAP/6AAAA5//uAAYALAAAAB//8wATAAD/zv/hAAAAHwATAAAAEgAHACUAAP/nAAAAE//6ABkAE//zABMAagBRAEUAAP/t/9X/7f/n/6L/+v/t//oADP/n//oABgANAAD/5wAAABkAAP/tAAD/4f/n/+3/+v/5//QAAAAMAAcADAANAAAAGQAZAAYAGQATAAb/2v+p//r/zv+vABgABwAMAAcADAATAAD/5wAA/+cAAP/U//oAEwBXABkAJgAA//P/1P/VAAD/8//t//QAMgASAQf/+gATAEoAWAAmAD4AAP/t/5D/5/44AAwAEwAAAB8ADAAy/+7/4P/uAAD/5//5/+j/+f/b/9QAAAATAAAAEwAGABkAGQAZAAYAMgBFABIAIAAAAB8ALAATAAAAEv/0ABIAIAAGABkAAAAZABMADP/h/+f/+v/5/+7/4P/o/+D/2//5ABP/+v+P/9v/+v/t/+H/5//6/+0AAAFF/+3/5wAAAB8AAP/h//r/5//zAAAADQAfAB8AB//m/6n/2//z/9v/7QAAABkAGQAr//QAAAATAAD/7f/6ABkAHwAT//n/9AAAAEUAAAAZABIABwAGABMABgAMAA0AAP/h/+f/8wAG/or/7QAAABMAEgAgAAAADAATAAD/7f/tASb/yAAAADgAHwBxAH0ADP/6/4P/zgFLAA0AAP/n/8j/8/8GAD8AGAAH/+3/5//6/+3/9P/t/rsAMgASAEUAGQAs/+3/7f/O/9X/1P/U//r/7f/0AAAAJf/VAAwADAAgAB//+v/z//T/7f/6/9r/+gANAsL/7f/6/+3/7QAAAB8ABwATAAwAHwAA/+3/9P/6ABIABwAf//r/7f/6//P/9AAA/+f/+f/uABkAGf1wAAb/+v/a//r/5wAA/+cAAAAsAAYAHwDC/8f/9AAM/+H/7QAAAA0AJf/hAB8AawATADgAJQAA/9v/8//I/+3/5//n//QAEgBYADIAE//5/8L/4f+1/+0ABgAfAEwAAP/mATkAAP/U/9v/rv/o/5X/+gAfAEsADQA4AGQAgwATABMABv/n//T/8//6/9r/2//tAAD/5//6/+f/+f/0//oAGQAAABMABgAZAAYADQAMAAwAAAAg/2r/1AAAABMAJf/6ADL/+v/z/+f/lv/U/6L/4f/0AGQAZABkAAb/yP/z/+H/7QATACUAAP/0//T/4P/6/+f/8//0//oADAA/ABMADACK//P/4f/t/+H/7f+c/+H/u//t//T/+v/t/9r/+v/tAD8AfQA+ADgAIABEABP+GQASAAcAGQAGAAwAGv/z//r/8//6/+f/8//hAAAADf/OAAD/5wAA/+f/+v/m/+gAAAAyAAYAHwATABkAAAAfABMAAAAG/+0ABv/u/+f/8wJl/+cAAP/n//MAAAAgABgABwAZABIAAP/uAAD/7f8+AAD/7f/u/+3/+gAf/5wAGQATAAz/+v/U//oBZAAZ//r/4f/g/9UABv4x//T/4f/5/9UAAAAfAAYAIAAY/5AAGQATAAwAAP/U//QAff/z//T/9P/H//oADQAMAAwAAAANADL/iQAA//oAAAATAAD/+QAAALD/8wAA//oAAAATAAAAAAEAAAABAABDhSezXw889QADA+gAAAAAAAAAAAAAAAAAAAAAAB4ASxVCA50AAAAIAAIAAQAAAAAAAQAAA+gAAAAAFWAAAAAAFWAAAQAAAAAAAAAAAAAAAAAAAAIB9AAAFWAAAAAAAAAAAAAMAAAMFAABAAAAAgJXACMAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABgBOAAMAAQQJAAEANgAAAAMAAQQJAAIADgA2AAMAAQQJAAMARgBEAAMAAQQJAAQARgCKAAMAAQQJAAUAFgDQAAMAAQQJAAYAQgDmAEIAaQBzAG0AaQBsAGwAYQBoACAAUABhAGcAZQBUAHcAbwAgAFIAZQBmAGUAcgBlAG4AYwBlAFIAZQBnAHUAbABhAHIAQgBpAHMAbQBpAGwAbABhAGgAUABhAGcAZQBUAHcAbwBSAGUAZgBlAHIAZQBuAGMAZQAtAFIAZQBnAHUAbABhAHIALQAxAEIAaQBzAG0AaQBsAGwAYQBoACAAUABhAGcAZQBUAHcAbwAgAFIAZQBmAGUAcgBlAG4AYwBlACAAUgBlAGcAdQBsAGEAcgBWAGUAcgBzAGkAbwBuACAAMQAuADAAQgBpAHMAbQBpAGwAbABhAGgAUABhAGcAZQBUAHcAbwBSAGUAZgBlAHIAZQBuAGMAZQAtAFIAZQBnAHUAbABhAHIAAAADAAAAAAAA/7UAMgAAAAAAAAAAAAAAAAAAAAAAAAAA') format('truetype');
+  font-weight: 400; font-style: normal; font-display: block;
+}
+#names .welcome-bismillah {
+  font-size: 0; line-height: 1; direction: ltr;
+  letter-spacing: 0; margin-bottom: 24px;
+}
+#names .welcome-bismillah::before {
+  content: '\e002'; display: inline-block;
+  font: 400 clamp(28px, 8.6vw, 38px)/1.2 'Bismillah PageTwo Reference';
+  font-synthesis: none; letter-spacing: 0; color: #214c66;
+}
+@media (max-width: 440px), (max-height: 740px) {
+  #names .welcome-bismillah { margin-bottom: 16px; }
+}

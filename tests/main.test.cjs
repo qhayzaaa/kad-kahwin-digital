@@ -137,4 +137,3 @@ test('save the date starts the card directly, followed by family welcome', () =>
   assert(html.includes('formal invitation to follow'));
   assert(fs.existsSync(path.join(root, 'assets/letter-enter.jpg')));
 });
-

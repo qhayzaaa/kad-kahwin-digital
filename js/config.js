@@ -5,17 +5,17 @@
  */
 window.WEDDING = {
   // Nama pengantin (dipapar di page 2 & page penghargaan)
-  groom: "Matthew Collins",
+  groom: "Mohamad Azim",
   groomInitial: "M",
-  bride: "Emily James",
-  brideInitial: "E",
+  bride: "Rabia'tul Adawiyah",
+  brideInitial: "R",
 
   // Nama ibu bapa pada halaman jemputan keluarga (page 3)
   fatherName: "Khairul Azwan Bin Mokhthar",
   motherName: "Rawiyah Binti Rettuwey",
 
   // Tarikh & masa majlis (format: YYYY-MM-DD dan HH:MM, waktu Malaysia)
-  date: "2025-05-24",
+  date: "2027-01-23",
   startTime: "11:00am",
   endTime: "02:00pm",
 
@@ -23,13 +23,13 @@ window.WEDDING = {
   locale: "en-GB",
 
   // Tajuk majlis (page 3)
-  eventTitle: "Ijab &",
-  eventSubtitle: "Qabul",
+  eventTitle: "إِنْ شَاءَ اللَّهُ",
+  eventSubtitle: "IJAB & QABUL",
 
   // Lokasi
-  venueName: "Charleston",
-  venueAddress: "South Carolina",
-  mapsQuery: "Charleston, South Carolina", // teks carian untuk Google Maps & Waze
+  venueName: "Rumah Abang Jamil",
+  venueAddress: "Pantai Balok, Kuantan, Pahang",
+  mapsQuery: "Rumah Abang Jamil, Pantai Balok Kuantan", // teks carian untuk Google Maps & Waze
 
   // Nombor untuk dihubungi (dibuka melalui WhatsApp)
   contacts: [
