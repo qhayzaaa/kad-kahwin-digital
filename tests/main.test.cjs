@@ -127,7 +127,8 @@ test('save the date starts the card directly, followed by family welcome', () =>
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks']);
   assert(!html.includes('class="letter-peek"'));
-  assert(html.includes('<body>'));
+  assert(html.includes('<body class="ivory-invitation">'));
+  assert(html.includes('css/ivory-embossed.css'));
   assert(!html.includes('id="cover"'));
   assert(!html.includes('id="envelope"'));
   assert(html.indexOf('class="visual-filters"') > html.indexOf('<body'));

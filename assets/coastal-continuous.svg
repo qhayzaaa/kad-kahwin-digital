@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="4800" viewBox="0 0 440 4800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sand" x2="1" y2="0"><stop stop-color="#f4efe2"/><stop offset="1" stop-color="#fff9ed"/></linearGradient>
+    <linearGradient id="water" x2="1" y2="0"><stop stop-color="#a1d0cf"/><stop offset=".65" stop-color="#c5e3db"/><stop offset="1" stop-color="#e2ede1"/></linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".08"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  </defs>
+  <g filter="url(#grain)">
+    <path fill="url(#sand)" d="M0 0H440V4800H0Z"/>
+    <path id="shore" fill="url(#water)" d="M0 0H148C265 220 70 390 160 650S270 1000 132 1240S46 1570 166 1810S253 2180 129 2410S50 2770 161 3020S270 3360 128 3620S54 3960 165 4210S244 4590 145 4800H0Z"/>
+    <path fill="none" stroke="#fffef6" stroke-width="4" opacity=".8" d="M148 0C265 220 70 390 160 650S270 1000 132 1240S46 1570 166 1810S253 2180 129 2410S50 2770 161 3020S270 3360 128 3620S54 3960 165 4210S244 4590 145 4800"/>
+    <path fill="none" stroke="#fffef6" stroke-width="1.4" opacity=".65" transform="translate(-28 0)" d="M148 0C265 220 70 390 160 650S270 1000 132 1240S46 1570 166 1810S253 2180 129 2410S50 2770 161 3020S270 3360 128 3620S54 3960 165 4210S244 4590 145 4800"/>
+    <path fill="none" stroke="#fffef6" stroke-width="2" opacity=".4" transform="translate(-55 0)" d="M148 0C265 220 70 390 160 650S270 1000 132 1240S46 1570 166 1810S253 2180 129 2410S50 2770 161 3020S270 3360 128 3620S54 3960 165 4210S244 4590 145 4800"/>
+  </g>
+</svg>

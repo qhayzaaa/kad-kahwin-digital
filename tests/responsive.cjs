@@ -28,6 +28,21 @@ const {pathToFileURL} = require('node:url');
         await page.waitForTimeout(350);
         await page.screenshot({path:path.join(__dirname,`responsive-${width}.png`)});
       }
+      if(width===390) {
+        await page.locator('#names').scrollIntoViewIfNeeded();
+        await page.waitForTimeout(350);
+        await page.screenshot({path:path.join(__dirname,'coastal-family.png')});
+        await page.evaluate(()=>scrollTo(0,innerHeight * .6));
+        await page.waitForTimeout(350);
+        await page.screenshot({path:path.join(__dirname,'coastal-transition.png')});
+      }
+      if(width===390) {
+        for(const id of ['invitation','names','details','rsvp','wishes','thanks']) {
+          await page.locator('#'+id).scrollIntoViewIfNeeded();
+          await page.waitForTimeout(250);
+          await page.screenshot({path:path.join(__dirname,'ivory-'+id+'-390.png')});
+        }
+      }
       await page.locator('#rsvp input[name="nama"]').focus();
       const inputReadable=await page.locator('#rsvp input[name="nama"]').evaluate(el=>getComputedStyle(el).fontSize==='16px');
       results.push({width,height,...metrics,inputReadable});

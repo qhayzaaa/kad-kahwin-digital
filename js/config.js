@@ -28,7 +28,7 @@ window.WEDDING = {
 
   // Lokasi
   venueName: "Rumah Abang Jamil",
-  venueAddress: "Pantai Balok, Kuantan, Pahang",
+  venueAddress: "Pantai Balok, Kuantan",
   mapsQuery: "Rumah Abang Jamil, Pantai Balok Kuantan", // teks carian untuk Google Maps & Waze
 
   // Nombor untuk dihubungi (dibuka melalui WhatsApp)

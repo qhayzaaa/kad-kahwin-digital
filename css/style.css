@@ -2156,3 +2156,101 @@ html, body { width: 100%; min-width: 0; }
 @media (max-width: 440px), (max-height: 740px) {
   #names .welcome-bismillah { margin-bottom: 16px; }
 }
+
+/* RSVP: rujukan putih dan pokok kelapa olive di penjuru menyerong. */
+#rsvp {
+  --suite-art: url('../assets/rsvp-olive-palms.png');
+  --suite-card-height: calc(var(--coastal-card-width) * 1484 / 1060);
+  --ink: #6f725b; --ink-soft: #898b70; --line: #d8d9c9;
+  --gold: #8c9072; --gold-d: #74795d;
+  background: #eeeee7;
+  padding-top: calc((100svh - var(--suite-card-height)) / 2 + var(--suite-card-height) * .17);
+  padding-bottom: calc((100svh - var(--suite-card-height)) / 2 + var(--suite-card-height) * .12);
+}
+#rsvp .floral-scene {
+  background-image: var(--suite-art); background-size: contain;
+  background-position: center; filter: none;
+  box-shadow: 0 5px 20px #53583b12;
+}
+#rsvp .paper-card {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  width: 100%; padding: 4px 2px 8px;
+}
+#rsvp .rsvp-palm-mark { color: #756d4e; margin: 0 auto 8px; }
+#rsvp .kicker {
+  font: 400 16px/1.4 'Cormorant Garamond', Georgia, serif;
+  color: #7b7c65; letter-spacing: .025em; text-transform: none;
+}
+#rsvp .title-mid {
+  font: 400 40px/1.3 'Bodoni Moda', Georgia, serif;
+  letter-spacing: .2em; padding-left: .2em; color: #858b68;
+}
+#rsvp .divider { color: #b4b79e; margin-block: 9px; }
+#rsvp .divider::before, #rsvp .divider::after { background: #d5d6c6; }
+#rsvp .countdown div { background: #f5f5ec; border-color: #d8dac9; }
+#rsvp .countdown b, #rsvp .countdown span, #rsvp .small-caps,
+#rsvp .field > span, #rsvp .choice legend { color: #777d5d; }
+#rsvp .field input, #rsvp .field select { color: #656b50; border-color: #c8ccb6; }
+#rsvp .choice span { border-color: #ccd0ba; color: #7c8164; background: #ffffffb3; }
+#rsvp .choice input:checked + span, #rsvp .btn-gold {
+  background: #858c68; color: #fffef8; border-color: #858c68;
+}
+#rsvp .btn-line { background: transparent; border-color: #c8ccb6; color: #7c8164; }
+#rsvp .btn-line:hover { background: #f2f3e8; }
+#rsvp .btn-gold { letter-spacing: .16em; border-radius: 2px; }
+#rsvp .form-msg { color: #65704b; }
+#rsvp .note {
+  font: 400 18px/1.4 'Allura', 'Cormorant Garamond', cursive;
+  color: #7f795e; margin-top: 14px;
+}
+#rsvp .coastal-waves, #rsvp .coastal-clouds { display: none; }
+#rsvp .coastal-layer { background-image: var(--suite-art); background-size: 100% 100%; background-position: center; }
+#rsvp .coastal-flowers-right {
+  display: block; clip-path: inset(0 0 65% 59%); transform-origin: 100% 27%;
+}
+#rsvp .coastal-flowers-left {
+  display: block; clip-path: inset(72% 56% 0 0); transform-origin: 0 100%;
+}
+@media (max-width: 350px), (max-height: 660px) {
+  #rsvp .title-mid { font-size: 35px; }
+  #rsvp .rsvp-palm-mark { width: 23px; height: 26px; margin-bottom: 5px; }
+  #rsvp .kicker { font-size: 15px; }
+  #rsvp .note { font-size: 17px; margin-top: 10px; }
+}
+/* Ucapan tetamu: enam sapuan watercolor biru dengan hiasan laut seperti rujukan. */
+#wishes .wishes {
+  gap: 10px; padding: 2px 0; margin-top: 14px;
+  max-height: min(200px, 24svh);
+}
+#wishes .wish {
+  --banner-position: 0%;
+  position: relative; isolation: isolate; min-height: 94px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 17px 20% 16px;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+#wishes .wish::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background-image: url('../assets/guest-wish-ocean-banners.png');
+  background-repeat: no-repeat; background-size: 100% 600%;
+  background-position: center var(--banner-position);
+  pointer-events: none;
+}
+#wishes .wish:nth-child(6n + 2) { --banner-position: 20%; }
+#wishes .wish:nth-child(6n + 3) { --banner-position: 40%; }
+#wishes .wish:nth-child(6n + 4) { --banner-position: 60%; }
+#wishes .wish:nth-child(6n + 5) { --banner-position: 80%; }
+#wishes .wish:nth-child(6n) { --banner-position: 100%; }
+#wishes .wish p {
+  font: italic 400 16px/1.45 'Cormorant Garamond', Georgia, serif;
+  color: #234d6a; overflow-wrap: anywhere;
+}
+#wishes .wish footer, #wishes .wish time {
+  color: #365e76; font-size: 9px; letter-spacing: .06em;
+  line-height: 1.5; overflow-wrap: anywhere;
+}
+#wishes .wish footer { margin-top: 6px; }
+@media (max-width: 350px) {
+  #wishes .wish { padding-inline: 19%; min-height: 90px; }
+  #wishes .wish p { font-size: 15px; }
+}

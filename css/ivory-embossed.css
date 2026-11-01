@@ -1,0 +1,154 @@
+/* White embossed floral design, matched to the supplied 29-second reference video. */
+body.ivory-invitation {
+  --w: min(100vw, 440px, calc(100svh * .78));
+  --serif: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --caps: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --script: 'Pinyon Script', 'Allura', 'Monotype Corsiva', cursive;
+  --ink: #7d7063; --ink-soft: #938578;
+  --gold: #a48e72; --gold-d: #7d7063; --line: #cfc6bc;
+  background: #eae9e5; color: var(--ink); font-family: var(--serif);
+}
+.ivory-invitation .phone { width: var(--w); background: #f6f6f4; box-shadow: 0 0 40px #453a3012; }
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) {
+  height: 100svh; min-height: 0; max-height: 100svh; width: 100%;
+  margin: 0; padding: 15svh 18% 18svh; background: #f6f6f4;
+  justify-content: center; overflow: hidden;
+  --suite-card-height: 100svh; --boho-card-height: 100svh;
+}
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) .floral-scene {
+  inset: 0; width: 100%; height: 100%; aspect-ratio: auto;
+  background: url('../assets/ivory-embossed-open-frame.png') center / cover no-repeat;
+  transform: none; opacity: 1; filter: none; box-shadow: none;
+  mask-image: none; -webkit-mask-image: none; animation: none;
+}
+body.ivory-invitation :is(#invitation, #thanks) .floral-scene {
+  background-image: url('../assets/ivory-embossed-frame.png');
+}
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) .floral-scene::before,
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) .floral-scene::after,
+.ivory-invitation :is(.coastal-layer, .coastal-boat, .petals, .particles, .leaf-shadow, .deco, .rsvp-palm-mark) { display: none !important; }
+.ivory-invitation .page-content { position: relative; z-index: 2; min-width: 0; }
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) :is(.paper-card, .family-invitation, .family-welcome, .thanks) {
+  width: 100%; max-width: 100%; padding: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) :is(.kicker, .small-caps, .gold-text, .title-mid, .title-big, .welcome-message, .welcome-parents, .welcome-couple, .welcome-connector, .welcome-and, .thanks-title, .thanks-text, .couple, .note, .countdown, .field, .choice, .form-msg, .contacts, .love, .alhamdulillah) { color: var(--ink); }
+body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) :is(.title-mid, .title-big, .kicker, .small-caps, .welcome-parents, .welcome-couple, .couple) { font-family: var(--serif); font-weight: 400; }
+.ivory-invitation .kicker { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.ivory-invitation .divider { color: #a08c75; margin-block: 13px; }
+.ivory-invitation .divider::before, .ivory-invitation .divider::after { background: linear-gradient(90deg, transparent, #bcae9d, transparent); }
+.ivory-invitation .divider .diamond { background: transparent; border-color: #a08c75; }
+
+/* The same delicate crest / spaced serif / handwritten connector hierarchy as the video. */
+.ivory-invitation .embossed-monogram { display: flex; flex-direction: column; align-items: center; color: #a88957; margin: 0 auto 23px; }
+.ivory-invitation .embossed-monogram > span { font: 400 17px/1.2 var(--serif); letter-spacing: .17em; color: #7d7063; }
+.ivory-invitation .embossed-monogram i { font: 400 9px/1 var(--serif); margin-inline: 5px; }
+.ivory-invitation #invitation { padding-top: 16svh; padding-bottom: 20svh; }
+.ivory-invitation #invitation .save-date-layout { color: var(--ink); padding: 0; }
+.ivory-invitation #invitation .save-date-shell { display: none; }
+.ivory-invitation #invitation .save-date-heading {
+  display: flex; flex-direction: row; justify-content: center; align-items: baseline; gap: 5px;
+  font: 400 13px/1.5 var(--serif); letter-spacing: .16em; padding: 0;
+}
+.ivory-invitation #invitation .save-date-heading i { font: 400 21px/1 var(--script); margin: 0; padding: 0; }
+.ivory-invitation #invitation .save-date-heading i::before,
+.ivory-invitation #invitation .save-date-heading i::after,
+.ivory-invitation #invitation .save-date-names i::before,
+.ivory-invitation #invitation .save-date-names i::after { display: none; }
+.ivory-invitation #invitation .save-date-kicker { margin-top: 9px; font: 400 10px/1.6 var(--serif); letter-spacing: .14em; }
+.ivory-invitation #invitation .save-date-names { margin-top: 30px; font: 400 29px/1.5 var(--serif); letter-spacing: .13em; }
+.ivory-invitation #invitation .save-date-names > span { text-wrap: balance; overflow-wrap: normal; }
+.ivory-invitation #invitation .save-date-names i { margin: 7px auto; font: 400 32px/1.1 var(--script); }
+.ivory-invitation #invitation .save-date-calendar { display: flex; flex-direction: column; gap: 2px; margin-top: 29px; }
+.ivory-invitation #invitation .save-date-stamp { order: 0; flex-direction: row; gap: 6px; border: 0; font: 400 11px/1.6 var(--serif); letter-spacing: .13em; }
+.ivory-invitation #invitation .save-date-stamp b { font: inherit; }
+.ivory-invitation #invitation :is(.save-date-city, .save-date-region) { order: 1; font: 400 10px/1.5 var(--serif); letter-spacing: .1em; border: 0; padding: 0; margin: 0; }
+.ivory-invitation #invitation .save-date-footer { font: 400 19px/1.5 var(--script); margin-top: 22px; white-space: normal; }
+
+/* Parent invitation: matching the open central frame in the second scene. */
+.ivory-invitation #names { padding-top: 15svh; padding-bottom: 15svh; }
+.ivory-invitation #names .welcome-bismillah { font-size: 0; line-height: 1; margin-bottom: 20px; }
+.ivory-invitation #names .welcome-bismillah::before { font-size: clamp(26px, 7.8vw, 34px); color: var(--ink); }
+.ivory-invitation #names .welcome-parents { font-size: 16px; line-height: 1.6; letter-spacing: .08em; }
+.ivory-invitation #names .welcome-and { margin: 3px 0; font: 400 22px/1 var(--serif); }
+.ivory-invitation #names .welcome-message { margin-top: 23px; font: italic 500 17px/1.5 var(--serif); }
+.ivory-invitation #names .welcome-couple { margin-top: 26px; font-size: 24px; line-height: 1.4; letter-spacing: .08em; }
+.ivory-invitation #names .welcome-couple .welcome-connector { margin: 10px 0; font: 400 25px/1.1 var(--script); text-transform: none; letter-spacing: 0; }
+
+/* Existing details and links, with the reference's understated brown typography. */
+.ivory-invitation #details { padding: 11svh 17% 12svh; }
+.ivory-invitation #details .kicker { font-size: 10px; }
+.ivory-invitation #details .arabic-event-title { font-size: 0; }
+.ivory-invitation #details .arabic-event-title::before { font-size: 46px; color: var(--ink); }
+.ivory-invitation #details .timeline { grid-template-columns: 1fr; gap: 13px; margin: 15px auto; padding-left: 20px; }
+.ivory-invitation #details .timeline::before { left: 3px; background: #c4b7a7; }
+.ivory-invitation #details .timeline > li::before { left: -20px; width: 6px; height: 6px; background: #a8947b; }
+.ivory-invitation #details .timeline h3 { font: 400 12px/1.3 var(--serif); letter-spacing: .16em; color: var(--ink); }
+.ivory-invitation #details .timeline p, .ivory-invitation #details .contacts { font: 400 15px/1.4 var(--serif); color: var(--ink); }
+.ivory-invitation #details .contacts small { color: var(--ink-soft); font-size: 12px; }
+.ivory-invitation #details .mini-links { gap: 6px; }
+.ivory-invitation #details .mini-links a { padding: 6px 8px; color: var(--ink); background: #ffffff8c; border-color: #c6b8a8; font-size: 11px; }
+.ivory-invitation #details .love { font: 400 28px/1.2 var(--script); }
+.ivory-invitation #details .small-caps { font-size: 9px; letter-spacing: .1em; }
+
+/* Functional RSVP / guestbook restyled as part of the same printed suite. */
+.ivory-invitation :is(#rsvp, #wishes) { padding: 12svh 17% 13svh; }
+.ivory-invitation :is(#rsvp, #wishes) .title-mid { font: 400 34px/1.3 var(--serif); letter-spacing: .17em; }
+.ivory-invitation :is(#rsvp, #wishes) .kicker { font: 400 11px/1.5 var(--serif); text-transform: uppercase; letter-spacing: .1em; }
+.ivory-invitation :is(#rsvp, #wishes) .form { gap: 10px; margin-top: 15px; }
+.ivory-invitation :is(#rsvp, #wishes) :is(.field > span, .choice legend) { color: var(--ink); font: 400 10px/1.4 var(--serif); letter-spacing: .13em; }
+.ivory-invitation :is(#rsvp, #wishes) :is(input, select, textarea) { font-family: var(--serif); font-size: 16px; color: var(--ink); border-color: #c8bdae; }
+.ivory-invitation :is(#rsvp, #wishes) :is(input, select, textarea):focus { border-color: #8c7560; }
+.ivory-invitation :is(#rsvp, #wishes) .choice span { background: #ffffff70; color: #8d7b68; border: 1px solid #c8bdae; border-radius: 2px; font: 400 15px/1.3 var(--serif); }
+.ivory-invitation :is(#rsvp, #wishes) .choice input:checked + span { color: #fffdf8; background: #8c7964; border-color: #8c7964; }
+.ivory-invitation :is(#rsvp, #wishes) .btn-gold { color: #fffdf8; background: #8c7964; border-radius: 2px; letter-spacing: .17em; font: 400 12px/1.4 var(--serif); padding: 11px; }
+.ivory-invitation :is(#rsvp, #wishes) .btn-line { color: var(--ink); background: transparent; border: 1px solid #c8bdae; font-family: var(--serif); font-size: 11px; }
+.ivory-invitation #rsvp .countdown { margin: 10px 0; gap: 5px; }
+.ivory-invitation #rsvp .countdown div { background: #fffefa85; border-color: #ddd5cc; padding-block: 7px; }
+.ivory-invitation #rsvp .countdown b { font: 400 24px/1.2 var(--serif); color: var(--ink); }
+.ivory-invitation #rsvp .countdown span { color: var(--ink-soft); font: 400 9px/1.4 var(--serif); }
+.ivory-invitation :is(#rsvp, #wishes) .note { font: italic 400 14px/1.4 var(--serif); color: var(--ink-soft); margin-top: 11px; }
+.ivory-invitation #wishes .wishes { max-height: min(180px, 22svh); gap: 8px; margin-top: 12px; }
+.ivory-invitation #wishes .wish { padding: 12px 14px; min-height: 0; background: #ffffff85; border: 1px solid #d9d1c7; }
+.ivory-invitation #wishes .wish::before { display: none; }
+.ivory-invitation #wishes .wish p { color: var(--ink); font: italic 400 16px/1.4 var(--serif); }
+.ivory-invitation #wishes .wish footer, .ivory-invitation #wishes .wish time { color: var(--ink-soft); font: 400 9px/1.5 var(--serif); letter-spacing: .07em; }
+
+/* Prayer / closing scene uses the full embossed frame from the actual video. */
+.ivory-invitation #thanks { padding: 17svh 21% 19svh; }
+.ivory-invitation #thanks .alhamdulillah { font-size: 38px; line-height: 1.5; }
+.ivory-invitation #thanks .thanks-title { font: 400 41px/1.1 var(--script); }
+.ivory-invitation #thanks .thanks-text { font: italic 500 17px/1.5 var(--serif); }
+.ivory-invitation #thanks .couple { font: 400 22px/1.4 var(--serif); letter-spacing: .06em; }
+.ivory-invitation #thanks .divider { margin-block: 11px; }
+
+/* Slow, staggered text reveals reproduce the pace of the video. */
+.ivory-invitation .reveal { transform: translateY(8px); transition: opacity 1.2s ease var(--d, 0s), transform 1.4s ease var(--d, 0s); }
+.ivory-invitation .reveal.in { opacity: 1; transform: none; }
+.ivory-invitation .page.text-entered .text-reveal { animation: embossed-text-arrival 1.3s ease var(--text-delay, 0ms) both; }
+@keyframes embossed-text-arrival { from { opacity: 0; top: 7px; } to { opacity: 1; top: 0; } }
+.ivory-invitation .bottom-nav { background: #80715feF; border-color: #d7cab8; box-shadow: 0 5px 22px #62513a26; border-radius: 15px; }
+.ivory-invitation .nav-item { color: #fffcf6; font-family: var(--serif); }
+.ivory-invitation .nav-item svg { color: #fffcf6; }
+.ivory-invitation .nav-music.playing .music-dot { background: #efd8a6; }
+.ivory-invitation .music-prompt { background: #fffdf8f2; color: var(--ink); border-color: #d3c6b5; font-family: var(--serif); }
+@media (max-width: 350px), (max-height: 650px) {
+  .ivory-invitation #invitation .embossed-monogram { margin-bottom: 15px; }
+  .ivory-invitation #invitation .save-date-names { font-size: 26px; margin-top: 22px; }
+  .ivory-invitation #invitation .save-date-calendar { margin-top: 20px; }
+  .ivory-invitation #names .welcome-message { margin-top: 16px; font-size: 16px; }
+  .ivory-invitation #names .welcome-couple { font-size: 22px; margin-top: 19px; }
+  .ivory-invitation :is(#rsvp, #wishes) .form { gap: 8px; }
+}
+@media (max-height: 450px) {
+  body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) { padding-top: 9svh; padding-bottom: 10svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivory-invitation .reveal, .ivory-invitation .reveal.in { opacity: 1; transform: none; transition: none; }
+  .ivory-invitation .page.text-entered .text-reveal { animation: none; }
+}
+/* Kekalkan akses kepada semua medan apabila papan kekunci telefon dibuka. */
+body.ivory-invitation :is(#rsvp, #wishes):has(:is(input, textarea, select):focus) {
+  overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain;
+  scroll-padding-block: 24px 100px;
+}

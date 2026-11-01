@@ -6,37 +6,12 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* Hiasan berasingan: ombak, bunga & kelopak gugur. */
+  /* Bingkai bunga timbul; teks dan borang kekal sebagai kandungan sebenar. */
   $$('.page').forEach(page => {
     const scene = document.createElement('div');
     scene.className = 'floral-scene';
     scene.setAttribute('aria-hidden', 'true');
-    ['waves', 'flowers-left', 'flowers-right', 'clouds'].forEach(part => {
-      const layer = document.createElement('span');
-      layer.className = 'coastal-layer coastal-' + part;
-      scene.append(layer);
-    });
-    if (page.id === 'thanks') {
-      const boat = document.createElement('img');
-      boat.className = 'coastal-boat';
-      boat.src = 'assets/coastal-sailboat.png';
-      boat.alt = '';
-      boat.draggable = false;
-      scene.append(boat);
-    }
     page.prepend(scene);
-    if (['names', 'invitation', 'thanks'].includes(page.id)) {
-      const petals = document.createElement('div');
-      petals.className = 'petals';
-      petals.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 7; i++) {
-        const petal = document.createElement('i');
-        petal.className = 'petal';
-        petal.style.cssText = `--x:${8 + i * 14}%;--t:${13 + i * 1.3}s;--delay:${-i * 3.7}s`;
-        petals.append(petal);
-      }
-      page.append(petals);
-    }
   });
 
   /* ---------- Isi teks dari config ---------- */
@@ -222,7 +197,7 @@
     const page = el.closest('.page');
     const index = pageDelays.get(page) || 0;
     el.classList.add('text-reveal');
-    el.style.setProperty('--text-delay', Math.min(index * 55, 650) + 'ms');
+    el.style.setProperty('--text-delay', Math.min(index * 100, 1400) + 'ms');
     pageDelays.set(page, index + 1);
   });
   const io = new IntersectionObserver(entries => {
