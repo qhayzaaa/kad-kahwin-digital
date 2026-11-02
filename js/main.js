@@ -197,7 +197,7 @@
     const page = el.closest('.page');
     const index = pageDelays.get(page) || 0;
     el.classList.add('text-reveal');
-    el.style.setProperty('--text-delay', Math.min(index * 100, 1400) + 'ms');
+    el.style.setProperty('--text-delay', (el.dataset.videoDelay ?? Math.min(index * 125, 1900)) + 'ms');
     pageDelays.set(page, index + 1);
   });
   const io = new IntersectionObserver(entries => {
@@ -212,9 +212,11 @@
   const sceneryObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       e.target.classList.toggle('in-view', e.isIntersecting);
-      if (e.isIntersecting) e.target.classList.add('text-entered');
+      const readyToRead = e.target.id !== 'thanks' || reducedMotion.matches ||
+        e.intersectionRatio == null || e.intersectionRatio >= .45;
+      if (e.isIntersecting && readyToRead) e.target.classList.add('text-entered');
     });
-  }, { threshold: 0.08 });
+  }, { threshold: [0.08, 0.45] });
   $$('.page').forEach(page => sceneryObserver.observe(page));
 
   /* ---------- Zarah bercahaya (page 2) ---------- */

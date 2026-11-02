@@ -106,7 +106,8 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
     assert.equal(nodes.invitation.classList.contains('in-view'), false);
     assert.equal(nodes.envelope, undefined);
     assert.equal(nodes.cover, undefined);
-    assert(dataNodes.some(n => n.textContent === context.window.WEDDING.groom));
+    assert(document.title.includes(context.window.WEDDING.groom));
+    assert(dataNodes.some(n => n.dataset.k === 'dateLong' && n.textContent));
     assert(nodes.names.children.some(n => n.className === 'floral-scene'));
     assert.equal(body.classList.contains('locked'), false);
     assert.equal(timers.length, 0);
@@ -122,7 +123,7 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
   });
 }
 
-test('save the date starts the card directly, followed by family welcome', () => {
+test('video reference first page starts directly, followed by family welcome', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks']);
@@ -134,7 +135,26 @@ test('save the date starts the card directly, followed by family welcome', () =>
   assert(html.indexOf('class="visual-filters"') > html.indexOf('<body'));
   assert(!html.includes('$1'));
   assert(html.includes('id="familyInvitationTitle"'));
-  assert(html.includes('For the wedding of'));
-  assert(html.includes('formal invitation to follow'));
+  assert(html.includes('THE WEDDING OF'));
+  assert(html.includes('video-cover-alia'));
+  assert(html.includes('video-cover-nasser'));
+  assert(html.includes('video-cover-date'));
+
+
+
+
+  assert(html.includes('css/video-cover-fonts.css'));
+  assert(html.includes('css/video-family-fonts.css'));
+  assert(html.includes(">Rabia'tul Adawiyah</h1>"));
+  assert(html.includes('>Mohamad Azim</p>'));
+  assert(html.includes('Khairul Azwan Mokhthar<br>&amp;<br>Rawiyah Rettuwey'));
+  assert(!html.includes('video-family-venue'));
+  assert(!html.includes('video-family-qr'));
+  assert(html.includes('css/family-clear-fonts.css'));
+  assert(html.includes('css/video-prayer-fonts.css'));
+  assert(html.includes('dan zuriat yang soleh dan solehah.'));
+  assert(html.includes('Ya Rabbal ‘Alamin'));
+  assert(!html.includes('CONTACT (XXXXXXX)'));
+
   assert(fs.existsSync(path.join(root, 'assets/letter-enter.jpg')));
 });

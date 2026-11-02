@@ -1,6 +1,10 @@
 const {chromium} = require(process.argv[2] || 'playwright');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
+const fs = require('node:fs');
+const outputDir=path.join(__dirname,'previews','responsive-'+Date.now());
+fs.mkdirSync(outputDir,{recursive:true});
+console.log('Preview folder: '+outputDir);
 (async () => {
   const browser = await chromium.launch({channel:'msedge', headless:true});
   const results=[];
@@ -15,6 +19,14 @@ const {pathToFileURL} = require('node:url');
         const pages=[...document.querySelectorAll('section.page')];
         return {
           overflow:document.documentElement.scrollWidth > innerWidth + 1,
+          familyCentered: (()=>{
+            const poster=document.querySelector('#names .video-reference-family').getBoundingClientRect();
+            return [...document.querySelectorAll('#names .family-copy .video-family-line')].every(el=>{
+              const r=el.getBoundingClientRect();
+              return Math.abs((r.left+r.right)/2-(poster.left+poster.right)/2)<1 && r.top>=poster.top-1 && r.bottom<=poster.bottom+1;
+            });
+          })(),
+          familyFontsSharp: document.fonts.check('500 16px "Family Cormorant"') && [...document.querySelectorAll('#names .family-copy .video-family-line:not(.video-family-salam)')].every(el=>parseFloat(getComputedStyle(el).fontSize)>0 && getComputedStyle(el,'::before').content==='none'),
           pages:pages.map(page=>{
             const bounds=page.getBoundingClientRect();
             const content=page.querySelector('.page-content').getBoundingClientRect();
@@ -26,21 +38,21 @@ const {pathToFileURL} = require('node:url');
       if(width===390 || width===320){
         await page.locator('#rsvp').scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);
-        await page.screenshot({path:path.join(__dirname,`responsive-${width}.png`)});
+        await page.screenshot({path:path.join(outputDir,`family-responsive-${width}.png`)});
       }
       if(width===390) {
         await page.locator('#names').scrollIntoViewIfNeeded();
         await page.waitForTimeout(350);
-        await page.screenshot({path:path.join(__dirname,'coastal-family.png')});
+        await page.screenshot({path:path.join(outputDir,'family-ref-preview.png')});
         await page.evaluate(()=>scrollTo(0,innerHeight * .6));
         await page.waitForTimeout(350);
-        await page.screenshot({path:path.join(__dirname,'coastal-transition.png')});
+        await page.screenshot({path:path.join(outputDir,'family-ref-transition.png')});
       }
       if(width===390) {
         for(const id of ['invitation','names','details','rsvp','wishes','thanks']) {
           await page.locator('#'+id).scrollIntoViewIfNeeded();
           await page.waitForTimeout(250);
-          await page.screenshot({path:path.join(__dirname,'ivory-'+id+'-390.png')});
+          await page.screenshot({path:path.join(outputDir,'family-match-'+id+'-390.png')});
         }
       }
       await page.locator('#rsvp input[name="nama"]').focus();
@@ -48,7 +60,7 @@ const {pathToFileURL} = require('node:url');
       results.push({width,height,...metrics,inputReadable});
       await page.close();
     }
-    results.forEach(r=>console.log(r.width+'x'+r.height+': '+r.pages.filter(p=>p.fits).length+'/6 pages fit; horizontal overflow: '+r.overflow+'; input 16px: '+r.inputReadable));
-    if(results.some(r=>r.overflow || !r.inputReadable || r.pages.some(p=>!p.fits)))process.exitCode=1;
+    results.forEach(r=>console.log(r.width+'x'+r.height+': '+r.pages.filter(p=>p.fits).length+'/6 pages fit; horizontal overflow: '+r.overflow+'; input 16px: '+r.inputReadable+'; family centered: '+r.familyCentered+'; sharp type: '+r.familyFontsSharp));
+    if(results.some(r=>r.overflow || !r.inputReadable || !r.familyCentered || !r.familyFontsSharp || r.pages.some(p=>!p.fits)))process.exitCode=1;
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

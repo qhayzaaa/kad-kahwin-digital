@@ -1,0 +1,14 @@
+[
+  {
+    "weight": "400",
+    "path": "assets/fonts/video-cover-italic-400.ttf"
+  },
+  {
+    "weight": "500",
+    "path": "assets/fonts/video-cover-italic-500.ttf"
+  },
+  {
+    "weight": "600",
+    "path": "assets/fonts/video-cover-italic-600.ttf"
+  }
+]

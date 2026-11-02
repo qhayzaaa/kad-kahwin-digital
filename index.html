@@ -13,6 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Allura&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/ivory-embossed.css">
+  <link rel="stylesheet" href="css/video-cover-fonts.css">
+  <link rel="stylesheet" href="css/video-family-fonts.css">
+  <link rel="stylesheet" href="css/family-clear-fonts.css">
+  <link rel="stylesheet" href="css/video-prayer-fonts.css">
+  <link rel="stylesheet" href="css/video-cover-name-font.css">
+  <link rel="stylesheet" href="css/video-cover-details.css">
 </head>
 <body class="ivory-invitation">
   <svg class="visual-filters" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -24,43 +30,33 @@
 
 <!-- ===================== PAGE 1 · SAVE THE DATE ===================== -->
   <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
-    <div class="page-content">
-    <div class="family-stationery">
-      <article class="family-invitation">
-        <div class="embossed-monogram" aria-hidden="true">
-          <svg viewBox="0 0 30 28" width="19" height="18" fill="none" stroke="currentColor"><path d="M15 26V14M15 18l-5-3m5 6 5-4"/><path d="M15 14C2 12 9 1 15 7 21 1 28 12 15 14Z"/><path d="M15 12C9 10 13 5 15 8c2-3 6 2 0 4Z"/></svg>
-          <span><span data-k="brideInitial"></span><i>·</i><span data-k="groomInitial"></span></span>
-        </div>
-        <span class="save-date-layout">
-          <span class="save-date-shell" aria-hidden="true"></span>
-          <span class="save-date-heading" id="familyInvitationTitle" tabindex="-1" role="heading" aria-level="2"><span>Save</span><i>the</i><span>Date</span></span>
-          <span class="save-date-kicker">For the wedding of</span>
-          <span class="save-date-names"><span data-k="bride"></span><i>and</i><span data-k="groom"></span></span>
-          <span class="save-date-calendar"><span class="save-date-city" data-k="venueName"></span><span class="save-date-stamp"><span data-k="coastMonth"></span><b data-k="coastDay"></b><span data-k="coastYear"></span></span><span class="save-date-region" data-k="venueAddress"></span></span>
-          <span class="save-date-footer">formal invitation to follow</span>
-        </span>
+    <div class="page-content video-first-content">
+      <article class="video-reference-cover">
+        <div class="video-reference-monogram" role="img" aria-label="A | A"></div>
+        <p class="video-reference-line video-cover-caption" id="familyInvitationTitle" tabindex="-1" role="heading" aria-level="1">THE WEDDING OF</p>
+        <p class="video-reference-line video-cover-alia" data-cover-name="Azim">Azim</p>
+        <p class="video-reference-line video-cover-and">and</p>
+        <p class="video-reference-line video-cover-nasser" data-cover-name="Adawiyah">Adawiyah</p>
+        <p class="video-reference-line video-cover-weekday">SABTU</p>
+        <p class="video-reference-line video-cover-date" data-cover-value="23 Januari 2027">23 Januari 2027</p>
+        <p class="video-reference-line video-cover-hashtag" data-cover-value="#AdawiyahAzimsBestChapter">#AdawiyahAzimsBestChapter</p>
       </article>
     </div>
-      </div>
   </section>
 
   <!-- ===================== PAGE 3 · JEMPUTAN KELUARGA ===================== -->
   <section class="page page-names" id="names" aria-labelledby="invitationTitle">
-    <div class="page-content">
+    <div class="page-content video-second-content">
       <div class="particles" aria-hidden="true"></div>
-      <article class="family-welcome">
-        <p class="welcome-salam welcome-bismillah reveal" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <div class="welcome-parents reveal" style="--d:.15s">
-          <p data-k="fatherName"></p>
-          <span class="welcome-and" aria-hidden="true">&amp;</span><span class="sr-only">dan</span>
-          <p data-k="motherName"></p>
+      <article class="video-reference-family">
+        <div class="family-copy">
+          <p class="video-family-line video-family-salam" lang="ar" dir="rtl" data-video-delay="0">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+          <p class="video-family-line video-family-parents" data-video-delay="350">Khairul Azwan Mokhthar<br>&amp;<br>Rawiyah Rettuwey</p>
+          <p class="video-family-line video-family-message" data-video-delay="700">Dengan penuh rasa syukur ke hadrat Allah SWT, kami menjemput untuk menghadiri majlis perkahwinan anak kami yang tercinta:</p>
+          <h1 class="video-family-line video-family-groom" id="invitationTitle" tabindex="-1" data-video-delay="1050">Rabia'tul Adawiyah</h1>
+          <p class="video-family-line video-family-connector" data-video-delay="1250">bersama pilihan hatinya</p>
+          <p class="video-family-line video-family-bride" data-video-delay="1450">Mohamad Azim</p>
         </div>
-        <p class="welcome-message reveal" style="--d:.3s">Dengan penuh kesyukuran, kami ingin menjemput tuan/puan ke majlis perkahwinan puteri kami yang di kasihi</p>
-        <h1 class="welcome-couple reveal" id="invitationTitle" tabindex="-1" style="--d:.45s">
-          <span data-k="bride"></span>
-          <span class="welcome-connector">dengan pilihan hatinya</span>
-          <span data-k="groom"></span>
-        </h1>
       </article>
     </div>
   </section>
@@ -198,26 +194,16 @@
   </section>
 
   <!-- ===================== PAGE 4 · PENGHARGAAN ===================== -->
-  <section class="page page-thanks" id="thanks">
-    <div class="page-content">
-    <div class="leaf-shadow leaf-shadow-left" aria-hidden="true"></div>
-    <img class="deco wc wc-tr" src="assets/watercolor.svg" alt="">
-    <img class="deco wc wc-bl" src="assets/watercolor.svg" alt="">
-
-    <div class="thanks reveal">
-      <p class="alhamdulillah gold-text" lang="ar">الحمد لله</p>
-      <div class="divider" aria-hidden="true"><i class="diamond"></i></div>
-      <h2 class="thanks-title">Jazakallah<br>Khair</h2>
-      <div class="divider" aria-hidden="true"><i class="diamond"></i></div>
-      <p class="thanks-text">Thank you for celebrating<br>this beautiful day with us</p>
-      <div class="divider divider-plain" aria-hidden="true"></div>
-      <p class="thanks-text">May Allah bless our<br>marriage<br>with endless love &amp; barakah</p>
-      <div class="divider divider-bare" aria-hidden="true">
-        <svg viewBox="0 0 24 22" width="11" height="10"><path fill="currentColor" d="M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .1 6.6.1c2 0 4 .9 5.4 2.4C13.4 1 15.4.1 17.4.1c3.6 0 6.4 2.8 6.4 6.4 0 4.4-4 8-10.1 13.5Z"/></svg>
-      </div>
-      <p class="couple"><span data-k="groom"></span><br>&amp;<br><span data-k="bride"></span></p>
+  <section class="page page-thanks" id="thanks" aria-label="Doa buat mempelai">
+    <div class="page-content video-prayer-content">
+      <article class="video-reference-prayer">
+        <p class="video-prayer-line video-prayer-basmala" lang="ar" dir="rtl" data-video-delay="0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="video-prayer-line video-prayer-opening" data-video-delay="500">Ya Allah,<br>satukanlah hati mereka dalam<br>cinta yang diredai-Mu.</p>
+        <p class="video-prayer-line video-prayer-marriage" data-video-delay="1200">Limpahkanlah rumah tangga<br>mereka dengan sakinah,<br>mawaddah wa rahmah,<br>luaskanlah rezeki,<br>kurniakanlah kesihatan<br>dan zuriat yang soleh dan solehah.</p>
+        <p class="video-prayer-line video-prayer-hope" data-video-delay="2300">Semoga cinta mereka mekar<br>hingga ke syurga-Mu.</p>
+        <p class="video-prayer-line video-prayer-ending" data-video-delay="3000">Aamiin<br>Ya Rabbal ‘Alamin</p>
+      </article>
     </div>
-      </div>
   </section>
 
   <nav class="bottom-nav" aria-label="Menu kad jemputan">
@@ -249,6 +235,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
+<script src="js/prayer-lines.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

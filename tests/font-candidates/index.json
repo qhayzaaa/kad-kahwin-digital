@@ -1,0 +1,80 @@
+[
+  {
+    "name": "Bodoni Moda 400",
+    "family": "Bodoni Moda",
+    "weight": "400",
+    "path": "tests/font-candidates/type-0.ttf"
+  },
+  {
+    "name": "Bodoni Moda 500",
+    "family": "Bodoni Moda",
+    "weight": "500",
+    "path": "tests/font-candidates/type-1.ttf"
+  },
+  {
+    "name": "Bodoni Moda 600",
+    "family": "Bodoni Moda",
+    "weight": "600",
+    "path": "tests/font-candidates/type-2.ttf"
+  },
+  {
+    "name": "Cinzel 400",
+    "family": "Cinzel",
+    "weight": "400",
+    "path": "tests/font-candidates/type-3.ttf"
+  },
+  {
+    "name": "Cinzel 500",
+    "family": "Cinzel",
+    "weight": "500",
+    "path": "tests/font-candidates/type-4.ttf"
+  },
+  {
+    "name": "Cinzel 600",
+    "family": "Cinzel",
+    "weight": "600",
+    "path": "tests/font-candidates/type-5.ttf"
+  },
+  {
+    "name": "Cormorant SC 400",
+    "family": "Cormorant SC",
+    "weight": "400",
+    "path": "tests/font-candidates/type-6.ttf"
+  },
+  {
+    "name": "Cormorant SC 500",
+    "family": "Cormorant SC",
+    "weight": "500",
+    "path": "tests/font-candidates/type-7.ttf"
+  },
+  {
+    "name": "Cormorant SC 600",
+    "family": "Cormorant SC",
+    "weight": "600",
+    "path": "tests/font-candidates/type-8.ttf"
+  },
+  {
+    "name": "EB Garamond 400",
+    "family": "EB Garamond",
+    "weight": "400",
+    "path": "tests/font-candidates/type-9.ttf"
+  },
+  {
+    "name": "EB Garamond 500",
+    "family": "EB Garamond",
+    "weight": "500",
+    "path": "tests/font-candidates/type-10.ttf"
+  },
+  {
+    "name": "EB Garamond 600",
+    "family": "EB Garamond",
+    "weight": "600",
+    "path": "tests/font-candidates/type-11.ttf"
+  },
+  {
+    "name": "Libre Baskerville 400",
+    "family": "Libre Baskerville",
+    "weight": "400",
+    "path": "tests/font-candidates/type-12.ttf"
+  }
+]
