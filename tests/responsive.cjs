@@ -26,7 +26,9 @@ console.log('Preview folder: '+outputDir);
               return Math.abs((r.left+r.right)/2-(poster.left+poster.right)/2)<1 && r.top>=poster.top-1 && r.bottom<=poster.bottom+1;
             });
           })(),
-          familyFontsSharp: document.fonts.check('500 16px "Family Cormorant"') && [...document.querySelectorAll('#names .family-copy .video-family-line:not(.video-family-salam)')].every(el=>parseFloat(getComputedStyle(el).fontSize)>0 && getComputedStyle(el,'::before').content==='none'),
+          familyFontsSharp: document.fonts.check('400 16px "Video Cover Original Serif"') &&
+            [...document.querySelectorAll('#names .family-copy .video-family-line:not(.video-family-salam):not(.video-family-connector)')].every(el=>parseFloat(getComputedStyle(el).fontSize)>0 && getComputedStyle(el,'::before').content==='none') &&
+            (()=>{const style=getComputedStyle(document.querySelector('#names .video-family-connector'),'::before');return style.content.includes('\ue214') && parseFloat(style.fontSize)>0 && document.fonts.check('400 16px "VideoFamily connector"');})(),
           pages:pages.map(page=>{
             const bounds=page.getBoundingClientRect();
             const content=page.querySelector('.page-content').getBoundingClientRect();

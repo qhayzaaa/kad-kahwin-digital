@@ -172,3 +172,39 @@ The first page now visibly shows 23 Januari 2027, #AdawiyahAzimsBestChapter and 
 
 ### Hashtag original bold italic restored
 The hashtag retains #AdawiyahAzimsBestChapter and its original position, but now uses the reference's Times-style bold italic rather than the thinner EB Garamond italic. Original ink height and baseline were measured from the video. Times New Roman Bold Italic is used where installed, with bundled Tinos Bold Italic as the compatible phone fallback (license: assets/fonts/tinos-OFL.txt). Name, date and monogram typography remain unchanged by this repair.
+
+### Audio on opening the e-card
+The audio element now declares the local song source immediately with autoplay and inline playback. Playback is retried when media becomes ready and when a pending tab is restored. Sound is enabled at normal volume. Browsers that block audible autoplay still require the first user interaction; manual pause is respected. Startup tests cover both permitted and blocked autoplay, media-ready recovery and successful playback without repeated restarts.
+
+### Slow first-page text popup
+Page 1 text now fades and gently grows from 92% to its original size over 1.9 seconds per line. Seven explicit delays stagger the heading, names, connector, weekday, date and hashtag across 5.8 seconds. Font families, final sizes, positions and content remain unchanged. The existing first-view trigger and reduced-motion override are retained.
+
+### Cover wording
+First-page heading now reads IJAB & QABUL and its script connector reads dan. Both visible pseudo-elements use editable data attributes instead of the previous fixed English phrase glyphs. The heading uses the bundled cover serif and the connector uses bundled Pinyon Script. Original placement and slow popup timing remain unchanged.
+
+### Cover lettering correction
+The dan connector now reuses the actual d and an letter outlines from the original video, reordered into a vector phrase font; Pinyon is no longer used on page 1. IJAB & QABUL uses the reference's bold Times-style serif with a bundled Tinos Bold phone fallback under the existing Tinos license. Text placement and popup animation remain unchanged.
+
+### Cover display repair, 6 November
+Fixed two unclosed data-font URL quotes that prevented the cover details stylesheet from parsing. Verified the rendered phone preview now shows A | A, IJAB & QABUL, dan, 23 Januari 2027 and #RabiatulAzimsBestChapter. Local stylesheet URLs have a version suffix to refresh stale cached styles.
+
+### Original serif heading restored
+Removed the bold Times substitution from IJAB & QABUL. The heading now uses the same bundled Video Cover Original Serif as the original cover typography at regular weight, with original 14-pixel reference cap height. Source-derived dan letter outlines, names, hashtag and animation stay as they were.
+
+### First-page video animation matched
+Replaced the slow staggered scale popup with the reference video's stationary blur-to-focus fades. Measured 41 video frames at 0.2-second intervals (tests/cover-motion-measured.json). Monogram and heading start at 0.3 seconds, both names and dan together at 0.75 seconds, weekday/date together at 1.3 seconds, hashtag at 1.9 seconds; all are clear by 3.05 seconds. The first-page frame stays still as in the video. Fonts, content and final text geometry are unchanged. tests/cover-video-motion.cjs verified group synchronization, no translation/scale, final clarity and reduced-motion behavior on a phone viewport.
+
+### Page 2 video typography restored
+Matched uppercase name letter silhouettes against the second video frame: EB Garamond Regular (the existing Video Cover Original Serif) matches the names better than the former Cormorant. Parents use the reference's bold Times-style serif; the invitation paragraph uses its bold italic style, both with bundled Tinos fallbacks. The unchanged connector phrase now renders with the actual vector letterforms sampled from the video (VideoFamily connector U+E214), replacing Pinyon. The original Arabic outline is retained. Current personalized names, invitation wording, centered flow and reveal animation remain intact. Checked at six viewport sizes.
+
+### Family parent and message type corrected
+Replaced the mistaken Times substitutions with EB Garamond Semibold 600 in upright and italic styles. Compared BAPA PENGANTIN letter silhouettes across ten serif candidates and multiple EB weights; 600 matched best. Compared the invitation's first line against four EB italic weights and system alternatives; EB 600 italic matched best. Both fonts are embedded in css/video-family-original-type.css with the existing EB Garamond OFL license. Personalized content and sizes are retained. Browser check confirms both styles load and fit on the phone preview.
+
+### Details closing handwriting
+Changed only With love & duas to an embedded Mr De Haviland handwriting font, chosen as a closer flowing handwritten style to the reference connector. It is a stylistic match, not the original unidentified video typeface. The text remains live and retains its position and color. The font is bundled with its OFL license. The phone browser check confirms the font loads and the phrase fits its container.
+
+### Page 3 Bahasa Melayu
+Translated only the event details page labels, invitation line, date/day/time display and closing phrases into Bahasa Melayu. Arabic calligraphy, venue/contact data, map brand names, CSS, font families and layout remain unchanged. The details page now shows 23 Januari 2027, Sabtu and 11:00 pagi. Startup tests pass and the phone preview confirms the Malay handwriting phrase fits using the same embedded font.
+
+### Greeting and invitation wording
+Page 3 now says Anda dijemput ke majlis perkahwinan anak kami. Page 2 adds Assalamualaikum wbt dan Salam Sejahtera immediately under the existing Arabic calligraphy, using the embedded EB Garamond Semibold 600 upright font. Existing typography and design are retained; the new line participates in the text reveal. All six responsive viewport checks pass and both pages were visually checked.

@@ -199,7 +199,8 @@ body.ivory-invitation #invitation .video-first-content {
 }
 body.ivory-invitation #invitation .floral-scene {
   background-size: contain;
-  animation-name: video-frame-breathe;
+  animation: none;
+  transform: none;
 }
 @keyframes video-frame-breathe {
   0%, 100% { transform: scale(1); }
@@ -220,14 +221,25 @@ body.ivory-invitation #invitation .floral-scene {
   display: block; color: inherit; letter-spacing: 0; font-synthesis: none;
 }
 body.ivory-invitation #invitation.text-entered .video-reference-line.text-reveal {
-  animation: video-cover-type 1.4s ease var(--text-delay, 0ms) both;
+  animation: video-cover-reference-focus var(--cover-duration, 1.35s) linear var(--text-delay, 0ms) both;
 }
+body.ivory-invitation #invitation .video-cover-caption { --cover-duration: 1.2s; }
+body.ivory-invitation #invitation .video-cover-hashtag { --cover-duration: 1.15s; }
 body.ivory-invitation #invitation.text-entered .video-reference-monogram {
-  animation: video-cover-type 1.1s ease both;
+  animation: video-cover-reference-focus 1.2s linear .3s both;
 }
 @keyframes video-cover-type {
   from { opacity: 0; transform: translateY(6px); filter: blur(1px); }
   to { opacity: 1; transform: translateY(0); filter: none; }
+}
+/* Measured from the first video scene: stationary letters fade into focus. */
+@keyframes video-cover-reference-focus {
+  0% { opacity: 0; filter: blur(1.041667cqw); }
+  20% { opacity: .35; filter: blur(.868056cqw); }
+  40% { opacity: .64; filter: blur(.520833cqw); }
+  60% { opacity: .84; filter: blur(.260417cqw); }
+  80% { opacity: .97; filter: blur(.052083cqw); }
+  100% { opacity: 1; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.ivory-invitation #invitation.text-entered .video-reference-line.text-reveal,
@@ -451,4 +463,26 @@ body.ivory-invitation #names .family-copy :is(.video-family-groom, .video-family
 }
 body.ivory-invitation #names .family-copy .video-family-connector {
   font-size: 7.2cqw; width: 92%; align-self: center;
+}
+
+/* Page 2: match each typography style in the actual second video scene. */
+body.ivory-invitation #names .family-copy .video-family-parents {
+  font-family: 'Times New Roman', 'Cover Caption Times', Times, serif;
+  font-weight: 700; font-style: normal; font-synthesis: none;
+}
+body.ivory-invitation #names .family-copy .video-family-message {
+  font-family: 'Times New Roman', 'Cover Hashtag Tinos', Times, serif;
+  font-weight: 700; font-style: italic; font-synthesis: none;
+}
+body.ivory-invitation #names .family-copy :is(.video-family-groom, .video-family-bride) {
+  font-family: 'Video Cover Original Serif'; font-weight: 400;
+  font-style: normal; font-synthesis: none;
+}
+body.ivory-invitation #names .family-copy .video-family-connector {
+  font-size: 0; line-height: 1;
+}
+body.ivory-invitation #names .family-copy .video-family-connector::before {
+  content: '\e214'; display: block;
+  font: 400 7.2cqw/1.15 'VideoFamily connector';
+  color: inherit; font-synthesis: none;
 }

@@ -45,9 +45,10 @@
     coastDay: dd.replace(/^0/, ""),
     coastYear: yy,
     coverDate: fmt({ weekday: "long", day: "numeric", month: "long" }),
-    dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }),
-    dayName: fmt({ weekday: 'long' }),
-    time: fmt({ hour: 'numeric', minute: '2-digit', hour12: true }),
+    dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }, start, 'ms-MY'),
+    dayName: fmt({ weekday: 'long' }, start, 'ms-MY'),
+    time: fmt({ hour: 'numeric', minute: '2-digit', hour12: true }, start, 'ms-MY')
+      .replace(/PG/gi, 'pagi').replace(/PTG/gi, 'petang').replace(/MLM/gi, 'malam').replace(/TGH/gi, 'tengah hari'),
     eventTitle: C.eventTitle,
     eventSubtitle: C.eventSubtitle,
     venueName: C.venueName,
@@ -150,6 +151,16 @@
     audio.src = C.music;
     audio.autoplay = true;
     audio.preload = 'auto';
+    audio.muted = false;
+    audio.volume = 1;
+    // Retry once the media is ready, including slow mobile connections.
+    audio.addEventListener('loadeddata', () => {
+      if (musicPending && audio.paused) requestMusic();
+    });
+    // A restored tab may have had its pending playback suspended.
+    window.addEventListener('pageshow', event => {
+      if (event.persisted && musicPending && audio.paused) requestMusic();
+    });
     audio.addEventListener('error', () => {
       if (musicPending) {
         musicPrompt.textContent = 'Lagu tidak dapat dimuatkan. Cuba semula';

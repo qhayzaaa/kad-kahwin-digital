@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Mr De Haviland",
+    "path": "tests/font-candidates/handwriting-0.ttf"
+  },
+  {
+    "name": "Mrs Saint Delafield",
+    "path": "tests/font-candidates/handwriting-1.ttf"
+  },
+  {
+    "name": "WindSong",
+    "path": "tests/font-candidates/handwriting-2.ttf"
+  }
+]

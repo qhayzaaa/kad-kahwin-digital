@@ -78,15 +78,21 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
     assert.equal(playCalls, 1);
     assert.equal(nodes.bgm.autoplay, true);
     assert.equal(nodes.bgm.preload, "auto");
+    assert.equal(nodes.bgm.muted, false);
+    assert.equal(nodes.bgm.volume, 1);
+    assert.match(html, /<audio[^>]+src="assets\/music\.mp3"[^>]+autoplay/);
     assert.equal(nodes.musicPrompt.hidden, !blocked);
     if (blocked) {
-      nodes.musicPrompt.listeners.click();
+      nodes.bgm.paused = true;
+      nodes.bgm.listeners.loadeddata();
       await Promise.resolve();
       await Promise.resolve();
       assert.equal(playCalls, 2);
       assert.equal(nodes.musicPrompt.hidden, true);
       assert.equal(nodes.musicBtn.attributes['aria-pressed'], 'true');
       windowEvents.click({});
+      windowEvents.pageshow({persisted: true});
+      nodes.bgm.listeners.loadeddata();
       assert.equal(playCalls, 2);
     }
     fitFrames.at(-1)();
@@ -135,7 +141,8 @@ test('video reference first page starts directly, followed by family welcome', (
   assert(html.indexOf('class="visual-filters"') > html.indexOf('<body'));
   assert(!html.includes('$1'));
   assert(html.includes('id="familyInvitationTitle"'));
-  assert(html.includes('THE WEDDING OF'));
+  assert(html.includes('>IJAB &amp; QABUL</p>'));
+  assert(html.includes('data-cover-value="dan">dan</p>'));
   assert(html.includes('video-cover-alia'));
   assert(html.includes('video-cover-nasser'));
   assert(html.includes('video-cover-date'));

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "EB Garamond",
+    "weight": "700",
+    "style": "italic",
+    "path": "tests/font-candidates/family-0.ttf"
+  },
+  {
+    "name": "EB Garamond",
+    "weight": "500",
+    "style": "normal",
+    "path": "tests/font-candidates/family-1.ttf"
+  },
+  {
+    "name": "EB Garamond",
+    "weight": "600",
+    "style": "normal",
+    "path": "tests/font-candidates/family-2.ttf"
+  },
+  {
+    "name": "EB Garamond",
+    "weight": "700",
+    "style": "normal",
+    "path": "tests/font-candidates/family-3.ttf"
+  },
+  {
+    "name": "EB Garamond",
+    "weight": "800",
+    "style": "normal",
+    "path": "tests/font-candidates/family-4.ttf"
+  },
+  {
+    "name": "Libre Baskerville",
+    "weight": "700",
+    "style": "normal",
+    "path": "tests/font-candidates/family-5.ttf"
+  }
+]
