@@ -208,3 +208,6 @@ Translated only the event details page labels, invitation line, date/day/time di
 
 ### Greeting and invitation wording
 Page 3 now says Anda dijemput ke majlis perkahwinan anak kami. Page 2 adds Assalamualaikum wbt dan Salam Sejahtera immediately under the existing Arabic calligraphy, using the embedded EB Garamond Semibold 600 upright font. Existing typography and design are retained; the new line participates in the text reveal. All six responsive viewport checks pass and both pages were visually checked.
+
+### Smaller family invitation paragraph, 28 November
+Reduced only the page 2 invitation paragraph from 4.8cqw to 4.2cqw (12.5%). Its existing EB Garamond Semibold italic family, weight, color and wording are unchanged.
