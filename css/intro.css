@@ -56,3 +56,9 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
 @media (prefers-reduced-motion: reduce) {
   .intro-panel, .intro-seal { transition: none; }
 }
+/* Page-one title receives focus for screen readers after opening; it is not interactive, so no ring. */
+#familyInvitationTitle:focus, #familyInvitationTitle:focus-visible { outline: none; box-shadow: none; }
+/* Once each cover line has faded in, remove the filter animation so Safari repaints it sharp. */
+body.ivory-invitation #invitation.text-entered :is(.video-reference-line, .video-reference-monogram).text-settled {
+  animation: none; opacity: 1; filter: none;
+}

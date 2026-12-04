@@ -238,6 +238,10 @@
     el.style.setProperty('--text-delay', (el.dataset.videoDelay ?? Math.min(index * 125, 1900)) + 'ms');
     pageDelays.set(page, index + 1);
   });
+  // iOS Safari can keep a blurred layer after a filter animation; drop the animation once it ends.
+  $$('#invitation :is(.video-reference-line, .video-reference-monogram)').forEach(el => {
+    el.addEventListener('animationend', () => el.classList.add('text-settled'));
+  });
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (reducedMotion.matches || e.isIntersecting) {
