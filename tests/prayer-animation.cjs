@@ -8,7 +8,7 @@ const fs=require('node:fs');const path=require('node:path');const {pathToFileURL
    const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion});
    await page.route('https://**/*',r=>r.abort());
    await page.goto(pathToFileURL(path.join(__dirname,'../index.html')).href,{waitUntil:'load'});
-   await page.evaluate(()=>document.fonts.ready);
+   await page.evaluate(()=>document.fonts.ready);if(await page.locator('#introOpen').count()){await page.locator('#introOpen').click();await page.waitForFunction(()=>document.querySelector('#intro').hidden);}
    await page.locator('#thanks').scrollIntoViewIfNeeded();
    await page.waitForFunction(()=>document.querySelector('#thanks').classList.contains('text-entered'));
    const count=await page.locator('.prayer-reveal-line').count();

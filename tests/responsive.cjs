@@ -13,7 +13,7 @@ console.log('Preview folder: '+outputDir);
       const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
       await page.route('https://**/*', route=>route.abort());
       await page.goto(pathToFileURL(path.join(__dirname,'../index.html')).href, {waitUntil:'load'});
-      await page.evaluate(()=>document.fonts.ready);
+      await page.evaluate(()=>document.fonts.ready);if(await page.locator('#introOpen').count()){await page.locator('#introOpen').click();await page.waitForFunction(()=>document.querySelector('#intro').hidden);}
       await page.waitForTimeout(250);
       const metrics=await page.evaluate(()=>{
         const pages=[...document.querySelectorAll('section.page')];

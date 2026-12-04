@@ -211,3 +211,6 @@ Page 3 now says Anda dijemput ke majlis perkahwinan anak kami. Page 2 adds Assal
 
 ### Smaller family invitation paragraph, 28 November
 Reduced only the page 2 invitation paragraph from 4.8cqw to 4.2cqw (12.5%). Its existing EB Garamond Semibold italic family, weight, color and wording are unchanged.
+
+### White floral intro, 29 November
+Added a white gatefold intro with a round Azim / dan / Adawiyah BUKA button, matching the supplied composition while reusing the original embossed white floral background. The two panels slide apart over 1.2 seconds. Existing six content pages, their type and copy remain intact. The main card is inert until opening completes; its first-page text reveal starts afterwards to avoid a flash. The song is requested directly inside the BUKA click for mobile playback. The intro works with touch, keyboard, reduced motion and phone/desktop widths. tests/intro.cjs checks fit, actual click opening, audio gesture timing, delayed page-one text and inert-state release. Existing startup/music tests pass.

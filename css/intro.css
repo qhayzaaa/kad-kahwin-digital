@@ -1,0 +1,53 @@
+/* White floral gatefold intro, using the invitation's original embossed artwork. */
+body.ivory-invitation.intro-pending { overflow: hidden; }
+body.ivory-invitation.intro-pending .bottom-nav,
+body.ivory-invitation.intro-pending #musicPrompt { visibility: hidden; pointer-events: none; }
+body.ivory-invitation.intro-pending:not(.intro-opening) #cardContent { visibility: hidden; }
+body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibility: hidden; }
+.card-intro {
+  position: fixed; z-index: 1000; top: 0; left: 50%; translate: -50% 0;
+  width: var(--w); max-width: 100vw; height: 100svh;
+  color: #7d7063; background: transparent; overflow: hidden;
+}
+.card-intro[hidden] { display: none; }
+.intro-open {
+  appearance: none; position: absolute; inset: 0; display: block;
+  width: 100%; height: 100%; border: 0; margin: 0; padding: 0;
+  background: transparent; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  container-type: inline-size;
+}
+.intro-panel {
+  position: absolute; top: 0; width: 50%; height: 100%;
+  background-color: #f6f6f4;
+  background-image: url('../assets/ivory-embossed-frame.png');
+  background-repeat: no-repeat; background-size: 200% auto;
+  transition: transform 1.2s cubic-bezier(.65, 0, .25, 1);
+  will-change: transform;
+}
+.intro-panel-left { left: 0; background-position: left center; box-shadow: inset -1px 0 #a48e722b; }
+.intro-panel-right { right: 0; background-position: right center; box-shadow: inset 1px 0 #fff; }
+.intro-seal {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 52cqw; height: 52cqw; max-width: 225px; max-height: 225px;
+  border-radius: 50%; border: 1px solid #d9d1c5;
+  background: radial-gradient(circle at 35% 25%, #fff 0%, #faf9f5 65%, #eeeae3 100%);
+  box-shadow: 0 8px 28px #5d51451c, inset 0 0 0 5px #ffffff90, inset 0 0 0 6px #cfc5b34d;
+  transition: opacity .45s ease, transform .65s ease, box-shadow .4s ease;
+}
+.intro-names { display: block; font: 400 10cqw/.92 'Family Pinyon', cursive; }
+.intro-and { display: block; font: 400 3cqw/1.8 'Video Cover Original Serif', serif; font-style: italic; }
+.intro-open-label {
+  margin-top: 6cqw; font: 400 2.8cqw/1 'Video Cover Original Serif', serif;
+  letter-spacing: .22em; padding-left: .22em;
+}
+.intro-open:hover .intro-seal { box-shadow: 0 10px 32px #5d514526, inset 0 0 0 5px #fff, inset 0 0 0 6px #cfc5b377; }
+.intro-open:focus-visible { outline: none; }
+.intro-open:focus-visible .intro-seal { outline: 2px solid #a48e72; outline-offset: 7px; }
+.intro-opening .intro-panel-left { transform: translateX(-101%); }
+.intro-opening .intro-panel-right { transform: translateX(101%); }
+.intro-opening .intro-seal { opacity: 0; transform: scale(.92); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-panel, .intro-seal { transition: none; }
+}

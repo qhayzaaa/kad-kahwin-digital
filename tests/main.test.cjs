@@ -72,6 +72,12 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
         : Promise.resolve();
     };
     vm.runInContext(fs.readFileSync(path.join(root, 'js/main.js'), 'utf8'), context);
+    assert.equal(playCalls, 0, 'Wait for BUKA before playing the song');
+    assert.equal(nodes.bgm.autoplay, false);
+    nodes.introOpen.listeners.click();
+    timers.find(timer => timer.delay === (reduced ? 0 : 1200)).fn();
+    assert.equal(nodes.intro.hidden, true);
+    assert.equal(nodes.cardContent.inert, false);
     await Promise.resolve();
     await Promise.resolve();
     assert.equal(errors.length, 0);
@@ -80,7 +86,7 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
     assert.equal(nodes.bgm.preload, "auto");
     assert.equal(nodes.bgm.muted, false);
     assert.equal(nodes.bgm.volume, 1);
-    assert.match(html, /<audio[^>]+src="assets\/music\.mp3"[^>]+autoplay/);
+    assert.match(html, /<audio[^>]+src="assets\/music\.mp3"/);
     assert.equal(nodes.musicPrompt.hidden, !blocked);
     if (blocked) {
       nodes.bgm.paused = true;
@@ -116,7 +122,7 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
     assert(dataNodes.some(n => n.dataset.k === 'dateLong' && n.textContent));
     assert(nodes.names.children.some(n => n.className === 'floral-scene'));
     assert.equal(body.classList.contains('locked'), false);
-    assert.equal(timers.length, 0);
+    assert.equal(timers.length, 1, 'Only the intro completion timer is scheduled');
     assert.equal(body.classList.contains('navigation-visible'), false);
     windowEvents.scroll();
     assert.equal(body.classList.contains('navigation-visible'), true);
@@ -129,12 +135,14 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
   });
 }
 
-test('video reference first page starts directly, followed by family welcome', () => {
+test('white floral intro opens the existing invitation and family welcome', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks']);
   assert(!html.includes('class="letter-peek"'));
-  assert(html.includes('<body class="ivory-invitation">'));
+  assert(html.includes('<body class="ivory-invitation intro-pending">'));
+  assert(html.includes('id="introOpen"'));
+  assert(html.includes('css/intro.css'));
   assert(html.includes('css/ivory-embossed.css'));
   assert(!html.includes('id="cover"'));
   assert(!html.includes('id="envelope"'));

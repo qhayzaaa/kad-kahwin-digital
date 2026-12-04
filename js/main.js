@@ -5,6 +5,9 @@
   const TZ = 'Asia/Kuala_Lumpur';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const intro = $('#intro');
+  const introOpen = $('#introOpen');
+  let introPending = Boolean(intro && introOpen);
 
   /* Bingkai bunga timbul; teks dan borang kekal sebagai kandungan sebenar. */
   $$('.page').forEach(page => {
@@ -123,7 +126,7 @@
     });
   };
   function retryMusic(event) {
-    if (!musicPending) return;
+    if (!musicPending || introPending) return;
     if (event.target && event.target.closest && event.target.closest('#musicBtn, #musicPrompt')) return;
     requestMusic();
   }
@@ -149,17 +152,17 @@
   });
   if (C.music) {
     audio.src = C.music;
-    audio.autoplay = true;
+    audio.autoplay = !introPending;
     audio.preload = 'auto';
     audio.muted = false;
     audio.volume = 1;
     // Retry once the media is ready, including slow mobile connections.
     audio.addEventListener('loadeddata', () => {
-      if (musicPending && audio.paused) requestMusic();
+      if (!introPending && musicPending && audio.paused) requestMusic();
     });
     // A restored tab may have had its pending playback suspended.
     window.addEventListener('pageshow', event => {
-      if (event.persisted && musicPending && audio.paused) requestMusic();
+      if (!introPending && event.persisted && musicPending && audio.paused) requestMusic();
     });
     audio.addEventListener('error', () => {
       if (musicPending) {
@@ -168,18 +171,42 @@
       }
     });
     startEvents.forEach(type => window.addEventListener(type, retryMusic, {capture: true, passive: true}));
-    requestMusic();
+    if (!introPending) requestMusic();
   } else {
     musicBtn.hidden = true;
     musicPrompt.hidden = true;
   }
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (introPending) {
+    introOpen.addEventListener('click', () => {
+      if (introOpen.disabled) return;
+      introOpen.disabled = true;
+      // Start sound in the actual BUKA click so mobile playback is permitted.
+      if (C.music) {
+        audio.autoplay = true;
+        musicPending = true;
+        requestMusic();
+      }
+      $('#invitation').scrollIntoView({ block: 'start', behavior: 'instant' });
+      document.body.classList.add('intro-opening');
+      setTimeout(() => {
+        introPending = false;
+        intro.hidden = true;
+        document.body.classList.remove('intro-pending');
+        document.body.classList.remove('intro-opening');
+        $('#cardContent').inert = false;
+        $('#invitation').classList.add('text-entered');
+        $('#invitation').classList.add('in-view');
+        $('#familyInvitationTitle').focus({ preventScroll: true });
+      }, reducedMotion.matches ? 0 : 1200);
+    });
+  }
 
   /* Menu muncul semasa scroll dan hilang selepas pengguna berhenti. */
   let navigationTimer;
   const showNavigation = () => {
-    if (document.body.classList.contains('locked') || document.body.classList.contains('opening')) return;
+    if (introPending || document.body.classList.contains('locked') || document.body.classList.contains('opening')) return;
     document.body.classList.add('navigation-visible');
     clearTimeout(navigationTimer);
     navigationTimer = setTimeout(() => {
@@ -222,6 +249,7 @@
   $$('.reveal').forEach(el => io.observe(el));
   const sceneryObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
+      if (introPending) return;
       e.target.classList.toggle('in-view', e.isIntersecting);
       const readyToRead = e.target.id !== 'thanks' || reducedMotion.matches ||
         e.intersectionRatio == null || e.intersectionRatio >= .45;

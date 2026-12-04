@@ -21,14 +21,25 @@
   <link rel="stylesheet" href="css/video-cover-details.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-family-original-type.css?v=20261129-greeting-italic">
   <link rel="stylesheet" href="css/details-handwriting.css?v=20261106-handwriting">
+  <link rel="stylesheet" href="css/intro.css?v=20261129-white">
 </head>
-<body class="ivory-invitation">
+<body class="ivory-invitation intro-pending">
+  <aside id="intro" class="card-intro" aria-label="Pembuka kad perkahwinan">
+    <button id="introOpen" class="intro-open" type="button" aria-label="Buka kad perkahwinan Azim dan Adawiyah">
+      <span class="intro-panel intro-panel-left" aria-hidden="true"></span>
+      <span class="intro-panel intro-panel-right" aria-hidden="true"></span>
+      <span class="intro-seal">
+        <span class="intro-names">Azim<span class="intro-and">dan</span>Adawiyah</span>
+        <span class="intro-open-label">BUKA</span>
+      </span>
+    </button>
+  </aside>
   <svg class="visual-filters" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs><filter id="sea-sharpen" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
       <feConvolveMatrix order="3" kernelMatrix="0 -.22 0 -.22 1.88 -.22 0 -.22 0" preserveAlpha="true" edgeMode="duplicate"/>
     </filter></defs>
   </svg>
-<main class="phone">
+<main class="phone" id="cardContent" inert>
 
 <!-- ===================== PAGE 1 · SAVE THE DATE ===================== -->
   <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
@@ -231,7 +242,7 @@
     </a>
   </nav>
   <button id="musicPrompt" class="music-prompt" type="button" hidden aria-label="Mainkan lagu kad jemputan">♫ Mainkan lagu</button>
-  <audio id="bgm" src="assets/music.mp3" loop autoplay preload="auto" playsinline></audio>
+  <audio id="bgm" src="assets/music.mp3" loop preload="auto" playsinline></audio>
 </main>
 
 <noscript><p style="text-align:center;padding:24px">Sila aktifkan JavaScript untuk melihat kad jemputan ini.</p></noscript>
@@ -239,6 +250,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/prayer-lines.js"></script>
-<script src="js/main.js?v=20261106-bm"></script>
+<script src="js/main.js?v=20261129-intro"></script>
 </body>
 </html>
