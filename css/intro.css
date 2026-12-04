@@ -19,14 +19,19 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
 }
 .intro-panel {
   position: absolute; top: 0; width: 50%; height: 100%;
-  background-color: #f6f6f4;
-  background-image: url('../assets/ivory-embossed-frame.png');
-  background-repeat: no-repeat; background-size: 200% auto;
+  background-color: #f6f6f4; overflow: hidden;
   transition: transform 1.2s cubic-bezier(.65, 0, .25, 1);
   will-change: transform;
 }
-.intro-panel-left { left: 0; background-position: left center; box-shadow: inset -1px 0 #a48e722b; }
-.intro-panel-right { right: 0; background-position: right center; box-shadow: inset 1px 0 #fff; }
+/* Each half shows its side of a full-width frame sized exactly like page 1 (contain, centred). */
+.intro-panel::before {
+  content: ''; position: absolute; top: 0; width: 200%; height: 100%;
+  background: url('../assets/ivory-embossed-frame.png') center / contain no-repeat;
+}
+.intro-panel-left::before { left: 0; }
+.intro-panel-right::before { right: 0; }
+.intro-panel-left { left: 0; box-shadow: inset -1px 0 #a48e722b; }
+.intro-panel-right { right: 0; box-shadow: inset 1px 0 #fff; }
 .intro-seal {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
