@@ -359,6 +359,41 @@
   };
 
   /* ---------- Borang RSVP ---------- */
+  /* ---------- Popup terima kasih selepas RSVP ---------- */
+  const rsvpPopup = $('#rsvpPopup');
+  const rsvpPopupClose = $('#rsvpPopupClose');
+  let popupReturnFocus = null;
+  const closeRsvpPopup = () => {
+    if (rsvpPopup.hidden) return;
+    rsvpPopup.classList.remove('is-open');
+    const finish = () => {
+      rsvpPopup.hidden = true;
+      popupReturnFocus?.focus({ preventScroll: true });
+    };
+    reducedMotion.matches ? finish() : setTimeout(finish, 350);
+  };
+  const openRsvpPopup = ({ nama, hadir, bilangan, wishFailed }) => {
+    $('#rsvpPopupName').textContent = nama;
+    $('#rsvpPopupMsg').textContent = hadir
+      ? `Kehadiran anda${bilangan > 1 ? ` bersama ${bilangan} orang` : ''} telah kami terima. Kami nantikan kedatangan anda pada ${text.dateLong}.`
+      : 'Makluman anda telah kami terima. Doa dan ingatan anda amat kami hargai.';
+    const note = $('#rsvpPopupNote');
+    note.hidden = !wishFailed;
+    note.textContent = wishFailed ? 'Namun ucapan anda gagal dihantar. Sila cuba sekali lagi.' : '';
+    popupReturnFocus = document.activeElement;
+    rsvpPopup.hidden = false;
+    requestAnimationFrame(() => {
+      rsvpPopup.classList.add('is-open');
+      rsvpPopupClose.focus({ preventScroll: true });
+    });
+  };
+  rsvpPopupClose.addEventListener('click', closeRsvpPopup);
+  rsvpPopup.addEventListener('click', e => { if (e.target === rsvpPopup) closeRsvpPopup(); });
+  rsvpPopup.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeRsvpPopup();
+    if (e.key === 'Tab') { e.preventDefault(); rsvpPopupClose.focus(); }
+  });
+
   const rsvpForm = $('#rsvpForm');
   const paxField = $('#paxField');
   const togglePax = () => { paxField.hidden = rsvpForm.hadir.value !== '1'; };
@@ -388,17 +423,18 @@
       await store.addRsvp(row);
       rsvpForm.reset();
       togglePax();
-      const thanks = hadir ? 'Terima kasih! Kami nantikan kehadiran anda.' : 'Terima kasih atas makluman anda.';
-      say(msg, thanks);
+      say(msg, '');
       // Ucapan disimpan dalam jadual 'ucapan' (lihat di Supabase dashboard).
+      let wishFailed = false;
       if (ucapan) {
         try {
           await store.addWish({ nama: nama.slice(0, 60), mesej: ucapan });
         } catch (wishErr) {
           console.error(wishErr);
-          say(msg, `${thanks} Namun ucapan anda gagal dihantar.`, true);
+          wishFailed = true;
         }
       }
+      openRsvpPopup({ nama, hadir, bilangan: row.bilangan, wishFailed });
     } catch (err) {
       console.error(err);
       say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);

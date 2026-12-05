@@ -35,16 +35,19 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
 .intro-seal {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  width: 52cqw; height: 52cqw; max-width: 225px; max-height: 225px;
+  /* 46% of the floral frame width (frame = contain, 9:16), so the circle never reaches the flowers. */
+  width: calc(min(100cqw, 100svh * 9 / 16) * .46); height: calc(min(100cqw, 100svh * 9 / 16) * .46);
+  container-type: size;
   border-radius: 50%; border: 1px solid #d9d1c5;
   background: radial-gradient(circle at 35% 25%, #fff 0%, #faf9f5 65%, #eeeae3 100%);
   box-shadow: 0 8px 28px #5d51451c, inset 0 0 0 5px #ffffff90, inset 0 0 0 6px #cfc5b34d;
   transition: opacity .45s ease, transform .65s ease, box-shadow .4s ease;
 }
-.intro-names { display: block; font: 400 10cqw/.92 'Family Pinyon', cursive; }
-.intro-and { display: block; font: 400 3cqw/1.8 'Video Cover Original Serif', serif; font-style: italic; }
+/* Text sized relative to the circle (same proportions as the original 52cqw circle with 10cqw names). */
+.intro-names { display: block; font: 400 19.2308cqw/.92 'Family Pinyon', cursive; }
+.intro-and { display: block; font: 400 5.7692cqw/1.8 'Video Cover Original Serif', serif; font-style: italic; }
 .intro-open-label {
-  margin-top: 6cqw; font: 400 2.8cqw/1 'Video Cover Original Serif', serif;
+  margin-top: 11.5385cqw; font: 400 5.3846cqw/1 'Video Cover Original Serif', serif;
   letter-spacing: .22em; padding-left: .22em;
 }
 .intro-open:hover .intro-seal { box-shadow: 0 10px 32px #5d514526, inset 0 0 0 5px #fff, inset 0 0 0 6px #cfc5b377; }

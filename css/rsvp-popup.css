@@ -1,0 +1,72 @@
+/* Popup terima kasih selepas RSVP: kad ivory bertekstur timbul, sepadan dengan tema jemputan. */
+.rsvp-popup {
+  position: fixed; inset: 0; z-index: 1200;
+  display: grid; place-items: center; padding: 24px;
+  background: #4a3f3540;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; transition: opacity .35s ease;
+}
+.rsvp-popup[hidden] { display: none; }
+.rsvp-popup.is-open { opacity: 1; }
+
+.rsvp-popup-card {
+  position: relative; overflow: hidden;
+  width: min(calc(var(--w, 390px) - 48px), 340px);
+  padding: 34px 26px 26px;
+  text-align: center; color: #7d7063;
+  background: #f6f6f4 url('../assets/ivory-embossed-frame.png') center / cover no-repeat;
+  border: 1px solid #ddd5c9; border-radius: 3px;
+  box-shadow: 0 18px 50px #3e342b33, inset 0 0 0 6px #ffffffb3, inset 0 0 0 7px #cfc5b366;
+  transform: translateY(10px) scale(.97);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+/* Lapisan lembut supaya teks jelas di atas corak bunga. */
+.rsvp-popup-card::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 72% 64% at 50% 50%, #f8f7f4f2 0%, #f8f7f4d9 58%, #f8f7f400 100%);
+}
+.rsvp-popup-card > * { position: relative; z-index: 1; }
+.rsvp-popup.is-open .rsvp-popup-card { transform: none; }
+
+.rsvp-popup-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 62%; margin: 0 auto 14px; color: #8f7d6c;
+}
+.rsvp-popup-ornament::before,
+.rsvp-popup-ornament::after { content: ''; flex: 1; height: 1px; }
+.rsvp-popup-ornament::before { background: linear-gradient(90deg, transparent, #c2b3a2); }
+.rsvp-popup-ornament::after { background: linear-gradient(90deg, #c2b3a2, transparent); }
+.rsvp-popup-ornament svg { width: 11px; height: auto; fill: currentColor; }
+
+.rsvp-popup-title {
+  margin: 0; color: #7d7063;
+  font: 400 40px/1.1 'Family Pinyon', 'Pinyon Script', cursive;
+}
+.rsvp-popup-name {
+  margin: 12px 0 0; color: #7d7063;
+  font: 700 13px/1.4 'Cormorant Garamond', Garamond, Georgia, serif;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.rsvp-popup-msg {
+  margin: 10px auto 0; max-width: 260px; color: #7d7063;
+  font: italic 600 16px/1.5 'Cormorant Garamond', Garamond, Georgia, serif;
+  text-wrap: balance;
+}
+.rsvp-popup-note {
+  margin: 8px auto 0; max-width: 260px; color: #9a6b5b;
+  font: 600 13px/1.45 'Cormorant Garamond', Garamond, Georgia, serif;
+}
+.rsvp-popup-note[hidden] { display: none; }
+.rsvp-popup-close {
+  appearance: none; margin-top: 20px; padding: 10px 34px;
+  color: #fffdf8; background: #8c7964; border: 0; border-radius: 2px; cursor: pointer;
+  font: 700 12px/1.4 'Cormorant Garamond', Garamond, Georgia, serif;
+  letter-spacing: .2em; text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
+}
+.rsvp-popup-close:hover { background: #7d6a56; }
+.rsvp-popup-close:focus-visible { outline: 2px solid #a48e72; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-popup, .rsvp-popup-card { transition: none; }
+}

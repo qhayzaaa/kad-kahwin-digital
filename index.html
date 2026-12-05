@@ -11,17 +11,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Allura&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261205-kicker">
+  <link rel="stylesheet" href="css/style.css?v=20261205-nav">
   <link rel="stylesheet" href="css/ivory-embossed.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-cover-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-family-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/family-clear-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-prayer-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-cover-name-font.css?v=20261106-family-type">
-  <link rel="stylesheet" href="css/video-cover-details.css?v=20261205-sabtu">
+  <link rel="stylesheet" href="css/video-cover-details.css?v=20261205-sabtu4">
   <link rel="stylesheet" href="css/video-family-original-type.css?v=20261204-divider">
   <link rel="stylesheet" href="css/details-handwriting.css?v=20261205-detailsbig">
-  <link rel="stylesheet" href="css/intro.css?v=20261204-sharp">
+  <link rel="stylesheet" href="css/intro.css?v=20261205-seal2">
+  <link rel="stylesheet" href="css/rsvp-popup.css?v=20261205-popup">
 </head>
 <body class="ivory-invitation intro-pending">
   <aside id="intro" class="card-intro" aria-label="Pembuka kad perkahwinan">
@@ -195,13 +196,13 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg>
       <span>Muzik</span><i class="music-dot" aria-hidden="true"></i>
     </button>
-    <a class="nav-item" href="#calLink">
+    <a class="nav-item" href="#rsvp">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Kalendar</span>
     </a>
-    <a class="nav-item" href="#venueInfo">
+    <a class="nav-item" href="#details">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lokasi</span>
     </a>
-    <a class="nav-item" href="#contactInfo">
+    <a class="nav-item" href="#details">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3Z"/></svg><span>Hubungi</span>
     </a>
     <a class="nav-item" href="#rsvp">
@@ -212,11 +213,22 @@
   <audio id="bgm" src="assets/music.mp3" loop preload="auto" playsinline></audio>
 </main>
 
+<div class="rsvp-popup" id="rsvpPopup" hidden>
+  <div class="rsvp-popup-card" role="dialog" aria-modal="true" aria-labelledby="rsvpPopupTitle" aria-describedby="rsvpPopupMsg">
+    <div class="rsvp-popup-ornament" aria-hidden="true"><svg viewBox="0 0 24 22" focusable="false"><path d="M12 21.2 10.3 19.6C4.2 14.1 0 10.4 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 6 3 2.2-2.1 4.1-3 6-3 3.4 0 6 2.6 6 6 0 4.4-4.2 8.1-10.3 13.6Z"/></svg></div>
+    <h2 class="rsvp-popup-title" id="rsvpPopupTitle">Terima Kasih</h2>
+    <p class="rsvp-popup-name" id="rsvpPopupName"></p>
+    <p class="rsvp-popup-msg" id="rsvpPopupMsg"></p>
+    <p class="rsvp-popup-note" id="rsvpPopupNote" hidden></p>
+    <button class="rsvp-popup-close" id="rsvpPopupClose" type="button">Tutup</button>
+  </div>
+</div>
+
 <noscript><p style="text-align:center;padding:24px">Sila aktifkan JavaScript untuk melihat kad jemputan ini.</p></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="js/config.js?v=20261204-deadline"></script>
+<script src="js/config.js?v=20261205-hubungi3"></script>
 <script src="js/prayer-lines.js"></script>
-<script src="js/main.js?v=20261205-masa"></script>
+<script src="js/main.js?v=20261205-popup"></script>
 </body>
 </html>

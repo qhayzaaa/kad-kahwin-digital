@@ -33,8 +33,8 @@ window.WEDDING = {
 
   // Nombor untuk dihubungi (dibuka melalui WhatsApp)
   contacts: [
-    { name: "Khairul Azwan", phone: "+60 12-345 6789" },
-    { name: "Nur Diyana", phone: "+60 13-654 0987" },
+    { name: "En. Khairul Azwan", phone: "+60 19-9717276" },
+    { name: "Nur Diyana", phone: "+60 11-33012600" },
   ],
 
   // Tarikh akhir RSVP
