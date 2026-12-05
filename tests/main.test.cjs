@@ -26,7 +26,7 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
     }
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const nodes = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], element(m[1])]));
-    const pages = ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks'].map(id => nodes[id]);
+    const pages = ['invitation', 'names', 'details', 'rsvp', 'thanks'].map(id => nodes[id]);
     const dataNodes = [...html.matchAll(/data-k="([^"]+)"/g)].map(m => Object.assign(element(), {dataset: {k: m[1]}}));
     const countdown = ['d','h','m','s'].map(cd => Object.assign(element(), {dataset: {cd}}));
     const particles = element();
@@ -138,7 +138,7 @@ for (const reduced of [false, true]) for (const blocked of [false, true]) {
 test('white floral intro opens the existing invitation and family welcome', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const pageIds = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'wishes', 'thanks']);
+  assert.deepEqual(pageIds, ['invitation', 'names', 'details', 'rsvp', 'thanks']);
   assert(!html.includes('class="letter-peek"'));
   assert(html.includes('<body class="ivory-invitation intro-pending">'));
   assert(html.includes('id="introOpen"'));

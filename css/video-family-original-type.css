@@ -14,3 +14,35 @@ body.ivory-invitation #names .family-copy .video-family-greeting {
   font-size: 3.6cqw; line-height: 1.35; letter-spacing: 0;
   text-transform: none; font-synthesis: none;
 }
+
+/* Turunkan sedikit ayat jemputan dan nama pengantin (3% tinggi kad). */
+body.ivory-invitation #names .family-copy :is(.video-family-message, .video-family-groom, .video-family-connector, .video-family-bride) {
+  top: 3cqh;
+}
+
+/* Kecilkan sedikit nama pengantin; gaya font kekal. */
+body.ivory-invitation #names .family-copy :is(.video-family-groom, .video-family-bride) {
+  font-size: 5.2cqw;
+}
+
+/* Garis dan hati kecil antara nama ibu bapa dan ayat jemputan. */
+body.ivory-invitation #names .family-copy .family-copy-divider {
+  position: relative; top: calc(1.5cqh - 1.1cqw); height: 0; overflow: visible;
+  width: 46%; margin-block: -1.35cqw; gap: 3cqw; color: #8f7d6c;
+}
+body.ivory-invitation #names .family-copy .family-copy-divider::before,
+body.ivory-invitation #names .family-copy .family-copy-divider::after {
+  height: 1px; background: linear-gradient(90deg, transparent, #c2b3a2);
+}
+body.ivory-invitation #names .family-copy .family-copy-divider::after {
+  background: linear-gradient(90deg, #c2b3a2, transparent);
+}
+body.ivory-invitation #names .family-copy .family-copy-divider svg {
+  width: 2.6cqw; height: auto; flex: 0 0 auto; fill: currentColor;
+}
+body.ivory-invitation #names.text-entered .family-copy .family-copy-divider {
+  animation: family-clear-arrival 1.15s ease 525ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ivory-invitation #names.text-entered .family-copy .family-copy-divider { animation: none; opacity: 1; }
+}

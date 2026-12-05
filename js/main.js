@@ -32,6 +32,12 @@
   };
   const start = new Date(C.date + 'T' + normalizeTime(C.startTime) + ':00+08:00');
   const end = new Date(C.date + 'T' + normalizeTime(C.endTime) + ':00+08:00');
+  // "11:00am" -> "11.00 pagi", "02:00pm" -> "2.00 petang".
+  const malayTime = value => {
+    const [h, m] = normalizeTime(value).split(':').map(Number);
+    const period = h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam';
+    return `${h % 12 || 12}.${String(m).padStart(2, '0')} ${period}`;
+  };
   const [yy, mm, dd] = C.date.split('-');
   const fmt = (opts, d = start, locale = C.locale) =>
     new Intl.DateTimeFormat(locale, { timeZone: TZ, ...opts }).format(d);
@@ -50,8 +56,8 @@
     coverDate: fmt({ weekday: "long", day: "numeric", month: "long" }),
     dateLong: fmt({ day: 'numeric', month: 'long', year: 'numeric' }, start, 'ms-MY'),
     dayName: fmt({ weekday: 'long' }, start, 'ms-MY'),
-    time: fmt({ hour: 'numeric', minute: '2-digit', hour12: true }, start, 'ms-MY')
-      .replace(/PG/gi, 'pagi').replace(/PTG/gi, 'petang').replace(/MLM/gi, 'malam').replace(/TGH/gi, 'tengah hari'),
+    time: malayTime(C.startTime),
+    timeEnd: `sehingga ${malayTime(C.endTime)}`,
     eventTitle: C.eventTitle,
     eventSubtitle: C.eventSubtitle,
     venueName: C.venueName,
@@ -334,11 +340,6 @@
       return {
         addRsvp: row => sb.from('rsvp').insert(row).then(check),
         addWish: row => sb.from('ucapan').insert(row).then(check),
-        listWishes: () => sb.from('ucapan')
-          .select('nama, mesej, created_at')
-          .order('created_at', { ascending: false })
-          .limit(100)
-          .then(check),
       };
     }
 
@@ -349,7 +350,6 @@
     return {
       addRsvp: async row => add('demo_rsvp', row),
       addWish: async row => add('demo_ucapan', row),
-      listWishes: async () => read('demo_ucapan'),
     };
   })();
 
@@ -373,9 +373,10 @@
     if (!nama) return say(msg, 'Sila isi nama anda.', true);
 
     const hadir = data.get('hadir') === '1';
+    if (hadir && Number(data.get('bilangan')) < 1) return say(msg, 'Sila pilih bilangan orang.', true);
+    const ucapan = (data.get('ucapan') || '').trim();
     const row = {
       nama,
-      telefon: data.get('telefon').trim() || null,
       hadir,
       bilangan: hadir ? Number(data.get('bilangan')) : 0,
     };
@@ -387,59 +388,17 @@
       await store.addRsvp(row);
       rsvpForm.reset();
       togglePax();
-      say(msg, hadir ? 'Terima kasih! Kami nantikan kehadiran anda.' : 'Terima kasih atas makluman anda.');
-    } catch (err) {
-      console.error(err);
-      say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  /* ---------- Ucapan ---------- */
-  const wishList = $('#wishList');
-  const renderWish = ({ nama, mesej, created_at }) => {
-    const li = document.createElement('li');
-    li.className = 'wish';
-    const p = document.createElement('p');
-    p.textContent = mesej;
-    const footer = document.createElement('footer');
-    const time = document.createElement('time');
-    time.dateTime = created_at;
-    time.textContent = new Date(created_at).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short', year: 'numeric' });
-    footer.append(`— ${nama} · `, time);
-    li.append(p, footer);
-    return li;
-  };
-  const loadWishes = async () => {
-    try {
-      const rows = await store.listWishes();
-      wishList.replaceChildren(...rows.map(renderWish));
-      queueFit();
-      $('#wishEmpty').hidden = rows.length > 0;
-    } catch (err) {
-      console.error(err);
-    }
-  };
-  loadWishes();
-
-  const wishForm = $('#wishForm');
-  wishForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = $('.form-msg', wishForm);
-    const btn = $('button', wishForm);
-    const data = new FormData(wishForm);
-    const nama = data.get('nama').trim();
-    const mesej = data.get('mesej').trim();
-    if (!nama || !mesej) return say(msg, 'Sila isi nama dan ucapan.', true);
-
-    btn.disabled = true;
-    say(msg, 'Menghantar…');
-    try {
-      await store.addWish({ nama, mesej });
-      wishForm.reset();
-      say(msg, 'Terima kasih atas doa dan ucapan anda.');
-      await loadWishes();
+      const thanks = hadir ? 'Terima kasih! Kami nantikan kehadiran anda.' : 'Terima kasih atas makluman anda.';
+      say(msg, thanks);
+      // Ucapan disimpan dalam jadual 'ucapan' (lihat di Supabase dashboard).
+      if (ucapan) {
+        try {
+          await store.addWish({ nama: nama.slice(0, 60), mesej: ucapan });
+        } catch (wishErr) {
+          console.error(wishErr);
+          say(msg, `${thanks} Namun ucapan anda gagal dihantar.`, true);
+        }
+      }
     } catch (err) {
       console.error(err);
       say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);

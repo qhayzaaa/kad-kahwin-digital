@@ -51,7 +51,7 @@ console.log('Preview folder: '+outputDir);
         await page.screenshot({path:path.join(outputDir,'family-ref-transition.png')});
       }
       if(width===390) {
-        for(const id of ['invitation','names','details','rsvp','wishes','thanks']) {
+        for(const id of ['invitation','names','details','rsvp','thanks']) {
           await page.locator('#'+id).scrollIntoViewIfNeeded();
           await page.waitForTimeout(250);
           await page.screenshot({path:path.join(outputDir,'family-match-'+id+'-390.png')});
@@ -62,7 +62,7 @@ console.log('Preview folder: '+outputDir);
       results.push({width,height,...metrics,inputReadable});
       await page.close();
     }
-    results.forEach(r=>console.log(r.width+'x'+r.height+': '+r.pages.filter(p=>p.fits).length+'/6 pages fit; horizontal overflow: '+r.overflow+'; input 16px: '+r.inputReadable+'; family centered: '+r.familyCentered+'; sharp type: '+r.familyFontsSharp));
+    results.forEach(r=>console.log(r.width+'x'+r.height+': '+r.pages.filter(p=>p.fits).length+'/'+r.pages.length+' pages fit; horizontal overflow: '+r.overflow+'; input 16px: '+r.inputReadable+'; family centered: '+r.familyCentered+'; sharp type: '+r.familyFontsSharp));
     if(results.some(r=>r.overflow || !r.inputReadable || !r.familyCentered || !r.familyFontsSharp || r.pages.some(p=>!p.fits)))process.exitCode=1;
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

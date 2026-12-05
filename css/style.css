@@ -1458,7 +1458,7 @@ body.opening #cover.page-ribbon { background: #e9e3d8; animation: cover-crossfad
 .note { margin-top: 11px; font-size: 13px; }
 #rsvpForm { grid-template-columns: 1fr 1fr; }
 #rsvpForm .choice, #rsvpForm .btn-gold, #rsvpForm .form-msg { grid-column: 1 / -1; }
-#paxField { grid-column: 1 / -1; }
+#paxField, #rsvpForm .field { grid-column: 1 / -1; }
 #wishes .wishes { max-height: min(150px, 20svh); margin-top: 15px; }
 .wish { padding: 9px 12px; }
 .wish p { font-size: 15px; }
@@ -2254,3 +2254,4 @@ html, body { width: 100%; min-width: 0; }
   #wishes .wish { padding-inline: 19%; min-height: 90px; }
   #wishes .wish p { font-size: 15px; }
 }
+

@@ -38,7 +38,7 @@ window.WEDDING = {
   ],
 
   // Tarikh akhir RSVP
-  rsvpDeadline: "2026-12-31",
+  rsvpDeadline: "2027-01-10",
 
   // Muzik latar — letak fail mp3 dalam folder assets. Kosongkan ("") untuk matikan.
   music: "assets/music.mp3",
