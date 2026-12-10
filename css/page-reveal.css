@@ -1,0 +1,26 @@
+/* Muka 2-4: kandungan muncul satu per satu (kabur ke jelas, tanpa bergerak) seperti muka 1,
+   bermula apabila halaman di-scroll ke dalam pandangan. Item dan kelewatan ditetapkan dalam js/main.js. */
+html body.ivory-invitation .page.seq-page:is(#names, #details, #rsvp) .seq-item {
+  opacity: 0;
+}
+html body.ivory-invitation .page.seq-page.seq-entered:is(#names, #details, #rsvp) .seq-item {
+  animation: page-seq-focus 1.2s linear var(--seq-delay, 0ms) both;
+}
+/* Selepas selesai, buang animasi supaya Safari melukis semula teks dengan tajam. */
+html body.ivory-invitation .page.seq-page.seq-entered:is(#names, #details, #rsvp) .seq-item.seq-done,
+html body.ivory-invitation .page.seq-page:is(#names, #details, #rsvp) .seq-item:focus-within {
+  animation: none; opacity: 1; filter: none;
+}
+@keyframes page-seq-focus {
+  0% { opacity: 0; filter: blur(4px); }
+  20% { opacity: .35; filter: blur(3.3px); }
+  40% { opacity: .64; filter: blur(2px); }
+  60% { opacity: .84; filter: blur(1px); }
+  80% { opacity: .97; filter: blur(.2px); }
+  100% { opacity: 1; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.ivory-invitation .page.seq-page:is(#names, #details, #rsvp) .seq-item {
+    animation: none; opacity: 1; filter: none;
+  }
+}

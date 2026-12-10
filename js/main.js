@@ -268,6 +268,46 @@
   }, { threshold: [0.08, 0.45] });
   $$('.page').forEach(page => sceneryObserver.observe(page));
 
+  /* Muka 2-4: setiap bahagian muncul satu per satu (kabur ke jelas) seperti muka 1, selepas di-scroll. */
+  const seqItems = {
+    names: page => $$('.family-copy > *', page),
+    details: page => {
+      const card = $('.paper-card', page);
+      return [...card.children].flatMap(el => el.matches('.timeline') ? [el, ...el.children] : [el]);
+    },
+    rsvp: page => {
+      const card = $('.paper-card', page);
+      return [...card.children].flatMap(el => el.matches('form') ? [...el.children] : [el])
+        .filter(el => !el.matches('.form-msg'));
+    },
+  };
+  const seqObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (introPending || !(reducedMotion.matches || e.intersectionRatio >= .45)) return;
+      e.target.classList.add('seq-entered');
+      seqObserver.unobserve(e.target);
+    });
+  }, { threshold: [0, .45] });
+  Object.entries(seqItems).forEach(([id, pick]) => {
+    const page = document.getElementById(id);
+    if (!page || typeof page.querySelectorAll !== 'function') return;
+    // Matikan kesan lama (seluruh kad / teks naik) supaya tidak bertindih dengan kesan baru.
+    $$('.reveal', page).forEach(el => el.classList.remove('reveal'));
+    $$('.text-reveal', page).forEach(el => el.classList.remove('text-reveal'));
+    let step = 0;
+    pick(page).forEach(el => {
+      if (getComputedStyle(el).display === 'none' || el.hidden) return;
+      // Garis tegak timeline muncul bersama butiran pertama.
+      const sameAsNext = el.matches('.timeline');
+      el.classList.add('seq-item');
+      el.style.setProperty('--seq-delay', `${150 + step * 220}ms`);
+      el.addEventListener('animationend', ev => { if (ev.target === el) el.classList.add('seq-done'); });
+      if (!sameAsNext) step += 1;
+    });
+    page.classList.add('seq-page');
+    seqObserver.observe(page);
+  });
+
   /* ---------- Zarah bercahaya (page 2) ---------- */
   const particles = $('#names .particles');
   for (let i = 0; i < 18; i++) {
