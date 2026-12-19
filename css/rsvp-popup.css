@@ -1,72 +1,95 @@
-/* Popup terima kasih selepas RSVP: kad ivory bertekstur timbul, sepadan dengan tema jemputan. */
+/* RSVP feedback: a white floral keepsake card with clear delivery states. */
+body.rsvp-popup-open { overflow: hidden; }
 .rsvp-popup {
+  --popup-accent: #7d856d;
   position: fixed; inset: 0; z-index: 1200;
-  display: grid; place-items: center; padding: 24px;
-  background: #4a3f3540;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  display: grid; place-items: center; padding: 20px;
+  background: #36362e69;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
   opacity: 0; transition: opacity .35s ease;
 }
 .rsvp-popup[hidden] { display: none; }
+.rsvp-popup[data-state="error"] { --popup-accent: #9d705f; }
+.rsvp-popup[data-state="partial"] { --popup-accent: #9b835d; }
 .rsvp-popup.is-open { opacity: 1; }
-
 .rsvp-popup-card {
-  position: relative; overflow: hidden;
-  width: min(calc(var(--w, 390px) - 48px), 340px);
-  padding: 34px 26px 26px;
+  position: relative; isolation: isolate; overflow: auto;
+  width: min(360px, 100%); max-height: calc(100svh - 40px);
+  box-sizing: border-box; padding: 38px 28px 28px;
   text-align: center; color: #7d7063;
-  background: #f6f6f4 url('../assets/ivory-embossed-frame.png') center / cover no-repeat;
-  border: 1px solid #ddd5c9; border-radius: 3px;
-  box-shadow: 0 18px 50px #3e342b33, inset 0 0 0 6px #ffffffb3, inset 0 0 0 7px #cfc5b366;
-  transform: translateY(10px) scale(.97);
+  background: #fafaf7 url('../assets/ivory-embossed-frame.png') center / cover no-repeat;
+  border: 1px solid #e4dfd4; border-radius: 150px 150px 14px 14px;
+  box-shadow: 0 24px 70px #25251d38, 0 2px 10px #ffffff3b;
+  transform: translateY(16px) scale(.96);
   transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+  overscroll-behavior: contain;
 }
-/* Lapisan lembut supaya teks jelas di atas corak bunga. */
 .rsvp-popup-card::before {
-  content: ''; position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(ellipse 72% 64% at 50% 50%, #f8f7f4f2 0%, #f8f7f4d9 58%, #f8f7f400 100%);
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 85% 83% at 50% 50%, #fafaf8fa 15%, #fafaf8e8 65%, #fafaf87a 100%);
 }
-.rsvp-popup-card > * { position: relative; z-index: 1; }
+.rsvp-popup-card::after {
+  content: ''; position: absolute; inset: 9px; z-index: -1;
+  border: 1px solid #b9ae9870; border-radius: 142px 142px 7px 7px; pointer-events: none;
+}
 .rsvp-popup.is-open .rsvp-popup-card { transform: none; }
-
-.rsvp-popup-ornament {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 62%; margin: 0 auto 14px; color: #8f7d6c;
+.rsvp-popup-emblem {
+  display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 18px;
+  border: 1px solid color-mix(in srgb, var(--popup-accent) 35%, white);
+  border-radius: 50%; color: var(--popup-accent); background: #fffffff0;
+  box-shadow: 0 0 0 6px #ffffff85, 0 0 0 7px #d9d4c74d;
 }
-.rsvp-popup-ornament::before,
-.rsvp-popup-ornament::after { content: ''; flex: 1; height: 1px; }
-.rsvp-popup-ornament::before { background: linear-gradient(90deg, transparent, #c2b3a2); }
-.rsvp-popup-ornament::after { background: linear-gradient(90deg, #c2b3a2, transparent); }
-.rsvp-popup-ornament svg { width: 11px; height: auto; fill: currentColor; }
-
-.rsvp-popup-title {
-  margin: 0; color: #7d7063;
-  font: 400 40px/1.1 'Family Pinyon', 'Pinyon Script', cursive;
+.rsvp-popup-emblem svg { width: 32px; height: 32px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rsvp-popup .popup-icon-error, .rsvp-popup .popup-icon-partial { display: none; }
+.rsvp-popup[data-state="error"] .popup-icon-success,
+.rsvp-popup[data-state="partial"] .popup-icon-success { display: none; }
+.rsvp-popup[data-state="error"] .popup-icon-error,
+.rsvp-popup[data-state="partial"] .popup-icon-partial { display: block; }
+.rsvp-popup-status {
+  max-width: 260px; margin: 0 auto 12px; color: var(--popup-accent);
+  font: 600 10px/1.6 'Video Family Original', 'Cormorant Garamond', serif;
+  letter-spacing: .14em; text-transform: uppercase; text-wrap: balance;
 }
+.rsvp-popup-title { margin: 0; color: #7d7063; font: 400 44px/1.15 'Family Pinyon', 'Pinyon Script', cursive; }
 .rsvp-popup-name {
-  margin: 12px 0 0; color: #7d7063;
-  font: 700 13px/1.4 'Cormorant Garamond', Garamond, Georgia, serif;
-  letter-spacing: .16em; text-transform: uppercase;
+  margin: 14px auto 0; max-width: 270px; color: #7d7063;
+  font: 600 14px/1.5 'Video Family Original', 'Cormorant Garamond', serif;
+  letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere;
 }
+.rsvp-popup-divider { display: flex; align-items: center; gap: 10px; width: 44%; margin: 16px auto; color: #ad9b80; }
+.rsvp-popup-divider::before, .rsvp-popup-divider::after { content: ''; height: 1px; flex: 1; background: #b4a58c66; }
+.rsvp-popup-divider span { font-size: 15px; line-height: 1; }
 .rsvp-popup-msg {
-  margin: 10px auto 0; max-width: 260px; color: #7d7063;
-  font: italic 600 16px/1.5 'Cormorant Garamond', Garamond, Georgia, serif;
-  text-wrap: balance;
+  margin: 0 auto; max-width: 270px; color: #7d7063;
+  font: 600 16px/1.6 'Video Family Original', 'Cormorant Garamond', serif;
+  text-wrap: pretty;
 }
 .rsvp-popup-note {
-  margin: 8px auto 0; max-width: 260px; color: #9a6b5b;
-  font: 600 13px/1.45 'Cormorant Garamond', Garamond, Georgia, serif;
+  margin: 14px auto 0; padding: 10px 12px; max-width: 270px;
+  color: var(--popup-accent); background: #f1eee7d9; border: 1px solid #ddd5c580; border-radius: 5px;
+  font: 600 13px/1.5 'Video Family Original', 'Cormorant Garamond', serif;
 }
-.rsvp-popup-note[hidden] { display: none; }
-.rsvp-popup-close {
-  appearance: none; margin-top: 20px; padding: 10px 34px;
-  color: #fffdf8; background: #8c7964; border: 0; border-radius: 2px; cursor: pointer;
-  font: 700 12px/1.4 'Cormorant Garamond', Garamond, Georgia, serif;
-  letter-spacing: .2em; text-transform: uppercase;
-  -webkit-tap-highlight-color: transparent;
+.rsvp-popup-note[hidden], .rsvp-popup-retry[hidden] { display: none; }
+.rsvp-popup-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+.rsvp-popup-actions button {
+  appearance: none; width: 100%; min-height: 44px; margin: 0; padding: 12px 14px;
+  color: #fffdf8; background: #8c7964; border: 1px solid #8c7964; border-radius: 5px; cursor: pointer;
+  font: 600 12px/1.4 'Video Family Original', 'Cormorant Garamond', serif;
+  letter-spacing: .12em; text-transform: uppercase; -webkit-tap-highlight-color: transparent;
 }
-.rsvp-popup-close:hover { background: #7d6a56; }
-.rsvp-popup-close:focus-visible { outline: 2px solid #a48e72; outline-offset: 3px; }
-
+.rsvp-popup-actions button:hover { background: #796652; }
+.rsvp-popup-actions button:focus-visible { outline: 2px solid #a48e72; outline-offset: 3px; }
+.rsvp-popup-actions button:disabled { opacity: .65; cursor: wait; }
+.rsvp-popup[data-state="error"] .rsvp-popup-close,
+.rsvp-popup[data-state="partial"] .rsvp-popup-close { color: #7d7063; background: #ffffffa6; border-color: #d0c6b7; }
+@media (max-width: 350px), (max-height: 650px) {
+  .rsvp-popup { padding: 14px; }
+  .rsvp-popup-card { max-height: calc(100svh - 28px); padding: 28px 24px 22px; }
+  .rsvp-popup-emblem { width: 52px; height: 52px; margin-bottom: 14px; }
+  .rsvp-popup-title { font-size: 39px; }
+  .rsvp-popup-msg { font-size: 15px; line-height: 1.5; }
+  .rsvp-popup-actions { margin-top: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .rsvp-popup, .rsvp-popup-card { transition: none; }
 }

@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Italianno&family=Allura&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;500&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261205-nav">
-  <link rel="stylesheet" href="css/ivory-embossed.css?v=20261106-family-type">
+  <link rel="stylesheet" href="css/style.css?v=rsvp-attendance-fix">
+  <link rel="stylesheet" href="css/ivory-embossed.css?v=rsvp-attendance-fix">
   <link rel="stylesheet" href="css/video-cover-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/video-family-fonts.css?v=20261106-family-type">
   <link rel="stylesheet" href="css/family-clear-fonts.css?v=20261106-family-type">
@@ -22,10 +22,13 @@
   <link rel="stylesheet" href="css/video-family-original-type.css?v=20261204-divider">
   <link rel="stylesheet" href="css/details-handwriting.css?v=20261205-detailsbig">
   <link rel="stylesheet" href="css/intro.css?v=20261205-seal2">
-  <link rel="stylesheet" href="css/rsvp-popup.css?v=20261205-popup">
+  <link rel="stylesheet" href="css/rsvp-popup.css?v=status-design-2">
   <link rel="stylesheet" href="css/page-reveal.css?v=20261210-seq">
+  <link rel="stylesheet" href="css/rsvp-bold.css?v=rsvp-bold-1">
+  <link rel="stylesheet" href="css/desktop-layout.css?v=compact-cards-1">
+  <link rel="stylesheet" href="css/continuous-card.css?v=white-flow-1">
 </head>
-<body class="ivory-invitation intro-pending">
+<body class="ivory-invitation long-card intro-pending">
   <aside id="intro" class="card-intro" aria-label="Pembuka kad perkahwinan">
     <button id="introOpen" class="intro-open" type="button" aria-label="Buka kad perkahwinan Azim dan Adawiyah">
       <span class="intro-panel intro-panel-left" aria-hidden="true"></span>
@@ -42,6 +45,14 @@
     </filter></defs>
   </svg>
 <main class="phone" id="cardContent" inert>
+  <div class="long-card-art" aria-hidden="true">
+    <span class="long-card-art-top"></span>
+    <span class="long-card-art-side long-card-art-left long-card-art-one"></span>
+    <span class="long-card-art-side long-card-art-right long-card-art-two"></span>
+    <span class="long-card-art-side long-card-art-left long-card-art-three"></span>
+    <span class="long-card-art-side long-card-art-right long-card-art-four"></span>
+    <span class="long-card-art-bottom"></span>
+  </div>
 
 <!-- ===================== PAGE 1 · SAVE THE DATE ===================== -->
   <section class="page page-invitation" id="invitation" aria-labelledby="familyInvitationTitle">
@@ -215,13 +226,22 @@
 </main>
 
 <div class="rsvp-popup" id="rsvpPopup" hidden>
-  <div class="rsvp-popup-card" role="dialog" aria-modal="true" aria-labelledby="rsvpPopupTitle" aria-describedby="rsvpPopupMsg">
-    <div class="rsvp-popup-ornament" aria-hidden="true"><svg viewBox="0 0 24 22" focusable="false"><path d="M12 21.2 10.3 19.6C4.2 14.1 0 10.4 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 6 3 2.2-2.1 4.1-3 6-3 3.4 0 6 2.6 6 6 0 4.4-4.2 8.1-10.3 13.6Z"/></svg></div>
+  <div class="rsvp-popup-card" role="dialog" aria-modal="true" aria-labelledby="rsvpPopupTitle" aria-describedby="rsvpPopupMsg rsvpPopupNote">
+    <div class="rsvp-popup-emblem" aria-hidden="true">
+      <svg class="popup-icon-success" viewBox="0 0 32 32" fill="none"><path d="m8 16 5 5 11-11"/></svg>
+      <svg class="popup-icon-error" viewBox="0 0 32 32" fill="none"><path d="M16 8v10m0 6v.1"/></svg>
+      <svg class="popup-icon-partial" viewBox="0 0 32 32" fill="none"><path d="M6 10h20v15H6zM6 10l10 8 10-8M11 6h10"/></svg>
+    </div>
+    <p class="rsvp-popup-status" id="rsvpPopupStatus">RSVP diterima</p>
     <h2 class="rsvp-popup-title" id="rsvpPopupTitle">Terima Kasih</h2>
     <p class="rsvp-popup-name" id="rsvpPopupName"></p>
+    <div class="rsvp-popup-divider" aria-hidden="true"><span>✧</span></div>
     <p class="rsvp-popup-msg" id="rsvpPopupMsg"></p>
     <p class="rsvp-popup-note" id="rsvpPopupNote" hidden></p>
-    <button class="rsvp-popup-close" id="rsvpPopupClose" type="button">Tutup</button>
+    <div class="rsvp-popup-actions">
+      <button class="rsvp-popup-retry" id="rsvpPopupRetry" type="button" hidden>Cuba lagi</button>
+      <button class="rsvp-popup-close" id="rsvpPopupClose" type="button">Kembali ke kad</button>
+    </div>
   </div>
 </div>
 
@@ -230,6 +250,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="js/config.js?v=20261205-hubungi3"></script>
 <script src="js/prayer-lines.js"></script>
-<script src="js/main.js?v=20261210-seq"></script>
+<script src="js/main.js?v=flow-original-text-effects"></script>
 </body>
 </html>

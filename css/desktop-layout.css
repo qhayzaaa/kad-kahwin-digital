@@ -1,0 +1,23 @@
+/* Desktop: keep consecutive portrait cards flush when browser zoom changes. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  body.ivory-invitation {
+    --desktop-card-height: min(100svh, calc(var(--w) * 16 / 9));
+  }
+  body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks) {
+    height: var(--desktop-card-height);
+    max-height: var(--desktop-card-height);
+    --suite-card-height: var(--desktop-card-height);
+    --boho-card-height: var(--desktop-card-height);
+  }
+  body.ivory-invitation #details {
+    padding-top: calc(var(--desktop-card-height) * .15);
+    padding-bottom: calc(var(--desktop-card-height) * .18);
+  }
+  body.ivory-invitation :is(#rsvp, #wishes) {
+    padding-top: calc(var(--desktop-card-height) * .12);
+    padding-bottom: calc(var(--desktop-card-height) * .13);
+  }
+  body.ivory-invitation .card-intro {
+    height: var(--desktop-card-height);
+  }
+}

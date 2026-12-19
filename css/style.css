@@ -2101,12 +2101,12 @@ html, body { width: 100%; min-width: 0; }
 }
 
 /* Semasa menaip, kekalkan teks input 16px dan benarkan scroll ke semua medan. */
-.page:has(:is(input, textarea, select):focus) {
+.page:is(.is-editing, :has(.field :is(input, textarea, select):focus)) {
   overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain;
   scroll-padding-block: 24px 100px;
 }
-.page:has(:is(input, textarea, select):focus) .page-content { zoom: 1 !important; width: 100% !important; }
-.page:has(:is(input, textarea, select):focus) :is(input, textarea, select) { font-size: 16px; }
+.page:is(.is-editing, :has(.field :is(input, textarea, select):focus)) .page-content { zoom: 1 !important; width: 100% !important; }
+.page:is(.is-editing, :has(.field :is(input, textarea, select):focus)) :is(input, textarea, select) { font-size: 16px; }
 
 
 

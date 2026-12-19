@@ -8,6 +8,13 @@
   const intro = $('#intro');
   const introOpen = $('#introOpen');
   let introPending = Boolean(intro && introOpen);
+  // Compact sections may already intersect behind the intro. Observe them only
+  // after opening so their original entrance animation is not skipped.
+  const deferredTextReveals = [];
+  const observeTextWhenOpen = (observer, target) => {
+    if (introPending) deferredTextReveals.push({ observer, target });
+    else observer.observe(target);
+  };
 
   /* Bingkai bunga timbul; teks dan borang kekal sebagai kandungan sebenar. */
   $$('.page').forEach(page => {
@@ -204,6 +211,7 @@
         $('#cardContent').inert = false;
         $('#invitation').classList.add('text-entered');
         $('#invitation').classList.add('in-view');
+        deferredTextReveals.splice(0).forEach(({ observer, target }) => observer.observe(target));
         $('#familyInvitationTitle').focus({ preventScroll: true });
       }, reducedMotion.matches ? 0 : 1200);
     });
@@ -256,7 +264,7 @@
       }
     });
   }, { threshold: [0, 0.12], rootMargin: '0px 0px -24px 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
+  $$('.reveal').forEach(el => observeTextWhenOpen(io, el));
   const sceneryObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (introPending) return;
@@ -266,7 +274,7 @@
       if (e.isIntersecting && readyToRead) e.target.classList.add('text-entered');
     });
   }, { threshold: [0.08, 0.45] });
-  $$('.page').forEach(page => sceneryObserver.observe(page));
+  $$('.page').forEach(page => observeTextWhenOpen(sceneryObserver, page));
 
   /* Muka 2-4: setiap bahagian muncul satu per satu (kabur ke jelas) seperti muka 1, selepas di-scroll. */
   const seqItems = {
@@ -305,7 +313,7 @@
       if (!sameAsNext) step += 1;
     });
     page.classList.add('seq-page');
-    seqObserver.observe(page);
+    observeTextWhenOpen(seqObserver, page);
   });
 
   /* ---------- Zarah bercahaya (page 2) ---------- */
@@ -374,7 +382,12 @@
 
   /* ---------- Simpanan data: Supabase, atau localStorage (mod demo) ---------- */
   const store = (() => {
-    if (C.supabaseUrl && C.supabaseAnonKey && window.supabase) {
+    if (C.supabaseUrl && C.supabaseAnonKey) {
+      // A configured live card must not report a local demo save as delivered.
+      if (!window.supabase) {
+        const unavailable = async () => { throw new Error('Sambungan Supabase belum tersedia.'); };
+        return { addRsvp: unavailable, addWish: unavailable };
+      }
       const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey);
       const check = ({ data, error }) => { if (error) throw error; return data; };
       return {
@@ -399,48 +412,133 @@
   };
 
   /* ---------- Borang RSVP ---------- */
-  /* ---------- Popup terima kasih selepas RSVP ---------- */
+  /* ---------- Popup keputusan RSVP: berjaya, gagal atau ucapan tertangguh ---------- */
   const rsvpPopup = $('#rsvpPopup');
   const rsvpPopupClose = $('#rsvpPopupClose');
+  const rsvpPopupRetry = $('#rsvpPopupRetry');
+  const cardContent = $('#cardContent');
   let popupReturnFocus = null;
-  const closeRsvpPopup = () => {
+  let popupWasInert = false;
+  let popupCloseTimer;
+  let pendingWish = null;
+  let popupRetryMode = null;
+  const closeRsvpPopup = (immediate = false) => {
     if (rsvpPopup.hidden) return;
+    clearTimeout(popupCloseTimer);
     rsvpPopup.classList.remove('is-open');
     const finish = () => {
       rsvpPopup.hidden = true;
+      cardContent.inert = popupWasInert;
+      document.body.classList.remove('rsvp-popup-open');
       popupReturnFocus?.focus({ preventScroll: true });
     };
-    reducedMotion.matches ? finish() : setTimeout(finish, 350);
+    if (immediate || reducedMotion.matches) finish();
+    else popupCloseTimer = setTimeout(finish, 350);
   };
-  const openRsvpPopup = ({ nama, hadir, bilangan, wishFailed }) => {
+  const openRsvpPopup = ({ nama, hadir, bilangan, wishFailed = false, status = 'success', message }) => {
+    clearTimeout(popupCloseTimer);
+    const state = status === 'error' ? 'error' : wishFailed ? 'partial' : 'success';
+    rsvpPopup.dataset.state = state;
+    popupRetryMode = state === 'error' ? 'rsvp' : state === 'partial' ? 'wish' : null;
+    $('#rsvpPopupStatus').textContent = state === 'error' ? 'Penghantaran belum disahkan'
+      : state === 'partial' ? 'RSVP diterima · Ucapan tertangguh' : 'RSVP diterima';
+    $('#rsvpPopupTitle').textContent = state === 'error' ? 'Belum Berjaya' : 'Terima Kasih';
     $('#rsvpPopupName').textContent = nama;
-    $('#rsvpPopupMsg').textContent = hadir
-      ? `Kehadiran anda${bilangan > 1 ? ` bersama ${bilangan} orang` : ''} telah kami terima. Kami nantikan kedatangan anda pada ${text.dateLong}.`
-      : 'Makluman anda telah kami terima. Doa dan ingatan anda amat kami hargai.';
+    $('#rsvpPopupMsg').textContent = message || (state === 'error'
+      ? 'Kami belum dapat mengesahkan penghantaran RSVP anda. Sila semak sambungan internet dan cuba sekali lagi.'
+      : hadir
+        ? `${bilangan > 1 ? `Kehadiran untuk ${bilangan} orang` : 'Kehadiran anda'} telah kami terima. Kami nantikan kedatangan anda pada ${text.dateLong}.`
+        : 'Makluman anda telah kami terima. Doa dan ingatan anda amat kami hargai.');
     const note = $('#rsvpPopupNote');
-    note.hidden = !wishFailed;
-    note.textContent = wishFailed ? 'Namun ucapan anda gagal dihantar. Sila cuba sekali lagi.' : '';
-    popupReturnFocus = document.activeElement;
+    note.hidden = state === 'success';
+    note.textContent = state === 'error' ? 'Maklumat anda masih ada dalam borang.'
+      : state === 'partial' ? 'Ucapan anda belum berjaya dihantar. Cuba lagi untuk menghantar ucapan sahaja; RSVP anda sudah disimpan.' : '';
+    rsvpPopupRetry.hidden = state === 'success';
+    rsvpPopupRetry.disabled = false;
+    rsvpPopupRetry.textContent = state === 'partial' ? 'Hantar semula ucapan' : 'Cuba lagi';
+    rsvpPopupClose.textContent = state === 'success' ? 'Kembali ke kad' : 'Tutup';
+    if (rsvpPopup.hidden) {
+      popupReturnFocus = document.activeElement;
+      popupWasInert = cardContent.inert;
+    }
+    cardContent.inert = true;
+    document.body.classList.add('rsvp-popup-open');
     rsvpPopup.hidden = false;
     requestAnimationFrame(() => {
+      if (rsvpPopup.hidden) return;
       rsvpPopup.classList.add('is-open');
-      rsvpPopupClose.focus({ preventScroll: true });
+      (rsvpPopupRetry.hidden ? rsvpPopupClose : rsvpPopupRetry).focus({ preventScroll: true });
     });
   };
-  rsvpPopupClose.addEventListener('click', closeRsvpPopup);
+  rsvpPopupClose.addEventListener('click', () => closeRsvpPopup());
   rsvpPopup.addEventListener('click', e => { if (e.target === rsvpPopup) closeRsvpPopup(); });
   rsvpPopup.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeRsvpPopup();
-    if (e.key === 'Tab') { e.preventDefault(); rsvpPopupClose.focus(); }
+    if (e.key === 'Tab') {
+      const buttons = [...rsvpPopup.querySelectorAll('button')].filter(button => !button.hidden && !button.disabled);
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (!first) { e.preventDefault(); return; }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  rsvpPopupRetry.addEventListener('click', async () => {
+    if (rsvpPopupRetry.disabled) return;
+    if (popupRetryMode === 'rsvp') {
+      closeRsvpPopup(true);
+      rsvpForm.requestSubmit();
+      return;
+    }
+    if (popupRetryMode !== 'wish' || !pendingWish) return;
+    rsvpPopupRetry.disabled = true;
+    rsvpPopupRetry.textContent = 'Menghantar…';
+    try {
+      await store.addWish(pendingWish);
+      const nama = pendingWish.nama;
+      pendingWish = null;
+      openRsvpPopup({ nama, message: 'Ucapan anda telah berjaya dihantar. Terima kasih atas doa dan ingatan anda.' });
+      $('#rsvpPopupStatus').textContent = 'Ucapan diterima';
+    } catch (err) {
+      console.error(err);
+      openRsvpPopup({ nama: pendingWish.nama, wishFailed: true,
+        message: 'RSVP anda sudah disimpan. Ucapan masih belum dapat dihantar; sila semak sambungan internet dan cuba lagi.' });
+    }
   });
 
   const rsvpForm = $('#rsvpForm');
   const paxField = $('#paxField');
-  const togglePax = () => { paxField.hidden = rsvpForm.hadir.value !== '1'; };
+  const paxSelect = paxField.querySelector('select');
+  const rsvpPage = $('#rsvp');
+  // Keep the keyboard layout steady while moving between fields and attendance.
+  rsvpForm.addEventListener('focusin', event => {
+    if (event.target.matches('.field input, .field textarea, .field select')) {
+      rsvpPage.classList.add('is-editing');
+    }
+  });
+  rsvpForm.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!rsvpForm.contains(document.activeElement)) {
+        rsvpPage.classList.remove('is-editing');
+        queueFit();
+      }
+    }, 0);
+  });
+  const togglePax = () => {
+    const attending = rsvpForm.hadir.value === '1';
+    paxField.hidden = !attending;
+    paxSelect.disabled = !attending;
+    // Showing this field again must not restart its entrance animation.
+    paxField.classList.add('seq-done');
+    queueFit();
+  };
   rsvpForm.addEventListener('change', togglePax);
+  togglePax();
 
+  let rsvpSubmitting = false;
   rsvpForm.addEventListener('submit', async e => {
     e.preventDefault();
+    if (rsvpSubmitting) return;
     const msg = $('.form-msg', rsvpForm);
     const btn = $('button', rsvpForm);
     const data = new FormData(rsvpForm);
@@ -456,6 +554,7 @@
       bilangan: hadir ? Number(data.get('bilangan')) : 0,
     };
 
+    rsvpSubmitting = true;
     btn.disabled = true;
     say(msg, 'Menghantar…');
     queueFit();
@@ -466,19 +565,23 @@
       say(msg, '');
       // Ucapan disimpan dalam jadual 'ucapan' (lihat di Supabase dashboard).
       let wishFailed = false;
+      pendingWish = null;
       if (ucapan) {
         try {
           await store.addWish({ nama: nama.slice(0, 60), mesej: ucapan });
         } catch (wishErr) {
           console.error(wishErr);
           wishFailed = true;
+          pendingWish = { nama: nama.slice(0, 60), mesej: ucapan };
         }
       }
       openRsvpPopup({ nama, hadir, bilangan: row.bilangan, wishFailed });
     } catch (err) {
       console.error(err);
-      say(msg, 'Maaf, gagal dihantar. Sila cuba lagi.', true);
+      say(msg, 'Penghantaran belum dapat disahkan. Sila cuba lagi.', true);
+      openRsvpPopup({ nama, status: 'error' });
     } finally {
+      rsvpSubmitting = false;
       btn.disabled = false;
     }
   });

@@ -1,0 +1,4 @@
+/* RSVP only: retain the existing typefaces, sizes and layout; strengthen the text. */
+body.ivory-invitation #rsvp .page-content :is(h1, h2, h3, p, label, legend, span, b, strong, small, button, input, textarea, select, option, a) {
+  font-weight: 700;
+}

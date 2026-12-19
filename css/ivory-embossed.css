@@ -148,7 +148,7 @@ body.ivory-invitation :is(#invitation, #names, #details, #rsvp, #wishes, #thanks
   .ivory-invitation .page.text-entered .text-reveal { animation: none; }
 }
 /* Kekalkan akses kepada semua medan apabila papan kekunci telefon dibuka. */
-body.ivory-invitation :is(#rsvp, #wishes):has(:is(input, textarea, select):focus) {
+body.ivory-invitation :is(#rsvp, #wishes):is(.is-editing, :has(.field :is(input, textarea, select):focus)) {
   overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain;
   scroll-padding-block: 24px 100px;
 }

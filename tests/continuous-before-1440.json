@@ -1,0 +1,1397 @@
+[
+  {
+    "key": "P#familyInvitationTitle.video-reference-line video-cover-caption text-reveal",
+    "text": "IJAB & QABUL",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"IJAB & QABUL\"",
+      "family": "\"Video Cover Original Serif\"",
+      "size": "14.9573px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-alia text-reveal",
+    "text": "Azim",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"Azim\"",
+      "family": "\"Video Cover Original Serif\"",
+      "size": "44.2193px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-and text-reveal",
+    "text": "dan",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"Video Cover Dan\"",
+      "size": "36.8464px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-nasser text-reveal",
+    "text": "Adawiyah",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"Adawiyah\"",
+      "family": "\"Video Cover Original Serif\"",
+      "size": "44.2991px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-weekday text-reveal",
+    "text": "SABTU",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoCover weekday\"",
+      "size": "12.5817px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-date text-reveal",
+    "text": "23 Januari 2027",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"23 Januari 2027\"",
+      "family": "\"Video Cover Original Serif\"",
+      "size": "14.657px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-reference-line video-cover-hashtag text-reveal",
+    "text": "#AdawiyahAzimsBestChapter",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"#AdawiyahAzimsBestChapter\"",
+      "family": "\"Times New Roman\", \"Cover Hashtag Tinos\", Times, serif",
+      "size": "13.6714px",
+      "weight": "700",
+      "style": "italic"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.particle",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-salam seq-item",
+    "text": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+    "family": "\"Family Cormorant\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "500",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoFamily salam\"",
+      "size": "46.2px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-greeting seq-item",
+    "text": "Assalamualaikum wbt dan Salam Sejahtera",
+    "family": "\"Video Family Original\"",
+    "size": "15.84px",
+    "weight": "600",
+    "style": "italic",
+    "before": {
+      "content": "none",
+      "family": "\"Video Family Original\"",
+      "size": "15.84px",
+      "weight": "600",
+      "style": "italic"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-parents seq-item",
+    "text": "Khairul Azwan Mokhthar&Rawiyah Rettuwey",
+    "family": "\"Video Family Original\"",
+    "size": "22px",
+    "weight": "600",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"VideoFamily parents\"",
+      "size": "54.8203px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-message seq-item",
+    "text": "Dengan penuh kesyukuran ke hadrat Ilahi, kami menjemput Dato' / Datin / Tuan / Puan / Encik / Cik seisi keluarga ke majlis perkahwinan puteri kesayangan kami",
+    "family": "\"Video Family Original\"",
+    "size": "15.84px",
+    "weight": "600",
+    "style": "italic",
+    "before": {
+      "content": "none",
+      "family": "\"VideoFamily message\"",
+      "size": "62.0098px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H1#invitationTitle.video-family-line video-family-groom seq-item",
+    "text": "Rabia'tul Adawiyah",
+    "family": "\"Video Cover Original Serif\"",
+    "size": "22.88px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"VideoFamily groom\"",
+      "size": "16.1765px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-connector seq-item",
+    "text": "bersama pilihan hatinya",
+    "family": "\"Family Pinyon\", \"Monotype Corsiva\", cursive",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoFamily connector\"",
+      "size": "31.68px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-family-line video-family-bride seq-item",
+    "text": "Mohamad Azim",
+    "family": "\"Video Cover Original Serif\"",
+    "size": "22.88px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"VideoFamily bride\"",
+      "size": "17.0752px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.kicker seq-item",
+    "text": "Seikhlas Hati Kami Menjemput Anda",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H2#.title-big gold-text arabic-event-title seq-item",
+    "text": "إِنْ شَاءَ اللَّهُ",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"InshaAllah Reference\"",
+      "size": "50px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H3#.",
+    "text": "Tarikh",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "14px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "14px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "23 Januari 2027",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "Sabtu",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H3#.",
+    "text": "Masa",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "14px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "14px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "11.00 pagi",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "sehingga 2.00 petang",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H3#.",
+    "text": "Tempat",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "14px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "14px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "Rumah Abang Jamil",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.",
+    "text": "Pantai Balok, Kuantan",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.mini-links",
+    "text": "\n            Google Maps\n            Waze\n          ",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "15px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "15px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "A#mapsLink.",
+    "text": "Google Maps",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "13px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "13px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "A#wazeLink.",
+    "text": "Waze",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "13px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "13px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H3#.",
+    "text": "Hubungi",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "14px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "14px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "A#.",
+    "text": "+60 19-9717276",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "A#.",
+    "text": "+60 11-33012600",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "18px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "18px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.love gold-text seq-item",
+    "text": "Dengan kasih & doa",
+    "family": "\"Details Reference Handwriting\", cursive",
+    "size": "34px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Details Reference Handwriting\", cursive",
+      "size": "34px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.small-caps seq-item",
+    "text": "Kami menantikan kehadiran andauntuk meraikan hari istimewa ini",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "9px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "9px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "H2#.title-mid gold-text seq-item",
+    "text": "RSVP",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "34px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "34px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "B#.",
+    "text": "[countdown]",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "24px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "24px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Hari",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "9px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "9px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "B#.",
+    "text": "[countdown]",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "24px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "24px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Jam",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "9px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "9px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "B#.",
+    "text": "[countdown]",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "24px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "24px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Minit",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "9px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "9px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "B#.",
+    "text": "[countdown]",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "24px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "24px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Saat",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "9px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "9px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#countdownDone.small-caps",
+    "text": "Alhamdulillah, majlis telah berlangsung",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10.5px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10.5px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "A#calLink.btn-line seq-item",
+    "text": "Simpan dalam kalendar",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "11px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "11px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Nama",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "INPUT#.",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Bilangan Orang",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SELECT#.",
+    "text": "\n            012345\n            678910\n          ",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "LEGEND#.",
+    "text": "Kehadiran",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "INPUT#.",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Hadir",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "15px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "15px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "INPUT#.",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Tidak Hadir",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "15px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "15px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.",
+    "text": "Ucapan",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "10px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "10px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "TEXTAREA#.",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "16px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "16px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "BUTTON#.btn-gold seq-item",
+    "text": "Hantar",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "12px",
+    "weight": "700",
+    "style": "normal",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "12px",
+      "weight": "700",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.form-msg",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "14px",
+    "weight": "700",
+    "style": "italic",
+    "before": {
+      "content": "none",
+      "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+      "size": "14px",
+      "weight": "700",
+      "style": "italic"
+    }
+  },
+  {
+    "key": "P#.video-prayer-line video-prayer-basmala text-reveal",
+    "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer basmala\"",
+      "size": "51.2255px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-prayer-line video-prayer-opening text-reveal",
+    "text": "Ya Allah,satukanlah hati mereka dalamcinta yang diredai-Mu.",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer opening\"",
+      "size": "72.7941px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer opening\"",
+      "size": "72.7941px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer opening\"",
+      "size": "72.7941px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer opening\"",
+      "size": "72.7941px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-prayer-line video-prayer-marriage text-reveal",
+    "text": "Limpahkanlah rumah tanggamereka dengan sakinah,mawaddah wa rahmah,luaskanlah rezeki,kurniakanlah kesihatandan zuriat yang soleh dan solehah.",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer marriage\"",
+      "size": "150.98px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-prayer-line video-prayer-hope text-reveal",
+    "text": "Semoga cinta mereka mekarhingga ke syurga-Mu.",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer hope\"",
+      "size": "46.732px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer hope\"",
+      "size": "46.732px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer hope\"",
+      "size": "46.732px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "P#.video-prayer-line video-prayer-ending text-reveal",
+    "text": "AamiinYa Rabbal ‘Alamin",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer ending\"",
+      "size": "40.4412px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer ending\"",
+      "size": "40.4412px",
+      "weight": "400",
+      "style": "normal"
+    }
+  },
+  {
+    "key": "SPAN#.prayer-reveal-line",
+    "text": "",
+    "family": "\"Cormorant Garamond\", Garamond, Georgia, serif",
+    "size": "0px",
+    "weight": "400",
+    "style": "normal",
+    "before": {
+      "content": "\"\"",
+      "family": "\"VideoPrayer ending\"",
+      "size": "40.4412px",
+      "weight": "400",
+      "style": "normal"
+    }
+  }
+]

@@ -1,0 +1,87 @@
+/* A single continuous white floral invitation. Typography stays in the original stylesheets. */
+body.ivory-invitation.long-card {
+  --flow-art-width: min(var(--w), calc(100svh * 9 / 16));
+  --flow-art-height: min(100svh, calc(var(--w) * 16 / 9));
+  --flow-paper: #f6f6f4;
+}
+body.ivory-invitation.long-card .phone {
+  position: relative; isolation: isolate; display: block;
+  background: var(--flow-paper); overflow: clip;
+}
+body.ivory-invitation.long-card :is(#invitation, #names, #details, #rsvp, #thanks) {
+  position: relative; z-index: 1; display: block;
+  height: auto; min-height: 0; max-height: none;
+  margin: 0; background: transparent; border: 0; border-radius: 0;
+  box-shadow: none; overflow: visible;
+}
+body.ivory-invitation.long-card .page .floral-scene { display: none !important; }
+body.ivory-invitation.long-card .page .page-content { zoom: 1 !important; }
+body.ivory-invitation.long-card #invitation {
+  height: calc(var(--flow-art-height) * .88); padding: 0; overflow: hidden;
+}
+body.ivory-invitation.long-card #invitation .video-reference-cover {
+  top: 0; left: 50%; translate: -50% 0;
+  width: var(--flow-art-width); height: var(--flow-art-height);
+}
+/* Let family copy determine this section's height, while retaining its original type size. */
+body.ivory-invitation.long-card #names { padding: calc(var(--w) * .08) 0 calc(var(--w) * .1); }
+body.ivory-invitation.long-card #names .video-second-content {
+  position: relative; inset: auto; height: auto;
+}
+body.ivory-invitation.long-card #names .video-reference-family {
+  position: relative; inset: auto; translate: none; margin: 0 auto;
+  width: var(--flow-art-width); height: auto; container-type: inline-size;
+}
+body.ivory-invitation.long-card #names .family-copy {
+  position: relative; inset: auto; width: 86%; margin: 0 auto;
+}
+body.ivory-invitation.long-card #names .family-copy :is(.video-family-message, .video-family-groom, .video-family-connector, .video-family-bride) { top: auto; }
+body.ivory-invitation.long-card #names .family-copy .family-copy-divider {
+  top: auto; height: auto; margin-block: 3cqw;
+}
+body.ivory-invitation.long-card #details { padding: calc(var(--w) * .09) 18% calc(var(--w) * .12); }
+body.ivory-invitation.long-card #rsvp { padding: calc(var(--w) * .1) 18% calc(var(--w) * .15); }
+/* The calligraphy outline fonts keep their existing portrait coordinate system. */
+body.ivory-invitation.long-card #thanks {
+  height: calc(var(--flow-art-height) * .88); padding: 0; overflow: hidden;
+}
+body.ivory-invitation.long-card #thanks .video-reference-prayer {
+  top: calc(var(--flow-art-height) * -.1); left: 50%; translate: -50% 0;
+  width: var(--flow-art-width); height: var(--flow-art-height);
+}
+/* One art layer belongs to the whole card, crossing section boundaries. */
+.long-card-art {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none; user-select: none;
+}
+.long-card-art > span {
+  position: absolute; left: 0; width: 100%; display: block;
+  background-image: url('../assets/ivory-embossed-frame.png');
+  background-repeat: no-repeat; background-size: 100% auto;
+}
+.long-card-art-top {
+  top: 0; height: calc(var(--w) * .72); background-position: center top;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 100%);
+  mask-image: linear-gradient(#000 55%, transparent 100%);
+}
+.long-card-art-bottom {
+  bottom: 0; height: calc(var(--w) * .8); background-position: center bottom;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+.long-card-art .long-card-art-side {
+  height: calc(var(--w) * 1.35); background-position: center center;
+  opacity: .85;
+}
+.long-card-art-left {
+  -webkit-mask-image: radial-gradient(ellipse 23% 48% at 0 50%, #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 23% 48% at 0 50%, #000 15%, transparent 100%);
+}
+.long-card-art-right {
+  -webkit-mask-image: radial-gradient(ellipse 23% 48% at 100% 50%, #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse 23% 48% at 100% 50%, #000 15%, transparent 100%);
+}
+.long-card-art-one { top: 13%; }
+.long-card-art-two { top: 34%; }
+.long-card-art-three { top: 53%; }
+.long-card-art-four { top: 72%; }
