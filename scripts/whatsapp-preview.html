@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1200, initial-scale=1">
-  <title>Gambar preview WhatsApp — Azim dan Adawiyah</title>
-  <link rel="stylesheet" href="../css/family-clear-fonts.css">
+  <title>Logo A | A — preview WhatsApp</title>
   <link rel="stylesheet" href="../css/video-cover-name-font.css">
   <style>
     * { box-sizing: border-box; }
     html, body { width: 1200px; height: 1200px; margin: 0; overflow: hidden; }
-    body { background: #faf9f5; color: #7d7063; }
+    body { background: #faf9f5; color: #514336; }
     .preview {
       position: relative; width: 1200px; height: 1200px; overflow: hidden;
       background: url('../assets/whatsapp-preview-background-v4.png') center / cover no-repeat;
@@ -17,17 +16,19 @@
     .copy {
       position: absolute; inset: 140px 210px;
       display: flex; align-items: center; justify-content: center;
-      text-align: center;
     }
-    .names { margin: 0; display: flex; flex-direction: column; align-items: center; }
-    .name { font: 400 190px/.92 'Family Pinyon', cursive; }
-    .and { margin: 0; font: italic 400 57px/1.8 'Video Cover Original Serif', Georgia, serif; }
+    .monogram {
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+      margin: 0; font: 700 360px/1 'Video Cover Original Serif', Georgia, serif;
+    }
+    .initial { display: block; }
+    .separator { display: block; flex: none; width: 18px; height: 240px; background: currentColor; }
   </style>
 </head>
 <body>
   <main class="preview">
     <div class="copy">
-      <h1 class="names"><span class="name">Azim</span><span class="and">dan</span><span class="name">Adawiyah</span></h1>
+      <h1 class="monogram" aria-label="A | A"><span class="initial">A</span><span class="separator" aria-hidden="true"></span><span class="initial">A</span></h1>
     </div>
   </main>
 </body>

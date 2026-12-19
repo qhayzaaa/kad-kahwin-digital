@@ -1,5 +1,5 @@
-// Render the selected seal preview with its floral background and original card fonts.
-// Keep names inside the central crop used by narrow mobile link thumbnails.
+// Render the compact A | A preview mark over the existing subtle white floral background.
+// Keep both initials inside the central crop used by narrow mobile link thumbnails.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
@@ -17,19 +17,20 @@ const assert = require('node:assert/strict');
       image.src = '../assets/whatsapp-preview-background-v4.png';
       await image.decode();
       const loaded = [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replace(/['"]/g, ''));
-      if (!['Family Pinyon', 'Video Cover Original Serif'].every(name => loaded.includes(name))) {
+      if (!['Video Cover Original Serif'].every(name => loaded.includes(name))) {
         throw new Error('The original preview fonts could not be loaded.');
       }
       const context = document.createElement('canvas').getContext('2d');
-      return [...document.querySelectorAll('.name')].map(el => {
+      return [...document.querySelectorAll('.initial')].map(el => {
         const style = getComputedStyle(el), rect = el.getBoundingClientRect();
         context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
         const text = context.measureText(el.textContent), stroke = parseFloat(style.webkitTextStrokeWidth) / 2;
         return { text: el.textContent, left: rect.left - text.actualBoundingBoxLeft - stroke, right: rect.left + text.actualBoundingBoxRight + stroke };
       });
     });
-    assert(ink.every(name => name.left >= 210 && name.right <= 990), JSON.stringify({ cropSafetyFailed: ink }));
-    const output = path.join(__dirname, '../assets/whatsapp-preview-azim-adawiyah-v4.jpg');
+    assert.equal(ink.length, 2, 'Both logo initials must be present');
+    assert(ink.every(initial => initial.left >= 210 && initial.right <= 990), JSON.stringify({ cropSafetyFailed: ink }));
+    const output = path.join(__dirname, '../assets/whatsapp-preview-aa-v5.jpg');
     let bytes, quality;
     for (quality of [96, 94, 92]) {
       await page.screenshot({ path: output, type: 'jpeg', quality });
@@ -37,7 +38,7 @@ const assert = require('node:assert/strict');
       if (bytes < 250000) break;
     }
     if (bytes >= 300000) throw new Error('The lightweight preview must stay below 300 KB.');
-    console.log(JSON.stringify({ output, width: 1200, height: 1200, bytes, quality, safeNameBounds: ink }));
+    console.log(JSON.stringify({ output, width: 1200, height: 1200, bytes, quality, safeLogoBounds: ink }));
   } finally {
     await browser.close();
   }
