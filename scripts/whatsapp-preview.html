@@ -2,19 +2,19 @@
 <html lang="ms">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=900, initial-scale=1">
+  <meta name="viewport" content="width=1200, initial-scale=1">
   <title>Gambar preview WhatsApp — Azim dan Adawiyah</title>
   <link rel="stylesheet" href="../css/family-clear-fonts.css">
   <link rel="stylesheet" href="../css/video-cover-name-font.css">
   <style>
     * { box-sizing: border-box; }
-    html, body { width: 900px; height: 900px; margin: 0; overflow: hidden; }
-    body { background: #f6f6f4; color: #6c5d50; }
-    .preview { position: relative; width: 900px; height: 900px; overflow: hidden; }
+    html, body { width: 1200px; height: 1200px; margin: 0; overflow: hidden; }
+    body { background: #f6f6f4; color: #514336; }
+    .preview { position: relative; width: 1200px; height: 1200px; overflow: hidden; }
     .flowers {
-      position: absolute; top: 0; bottom: 0; width: 273px;
+      position: absolute; top: 0; bottom: 0; width: 350px;
       background-image: url('../assets/ivory-embossed-frame-hd.png');
-      background-repeat: no-repeat; background-size: 545px auto;
+      background-repeat: no-repeat; background-size: 720px auto;
     }
     .flowers-left {
       left: 0; background-position: left center;
@@ -25,13 +25,18 @@
       mask-image: linear-gradient(to left, #000 60%, transparent 100%);
     }
     .copy {
-      position: absolute; inset: 70px;
+      position: absolute; inset: 140px 210px;
       display: flex; align-items: center; justify-content: center;
       text-align: center;
     }
     .names { margin: 0; display: flex; flex-direction: column; align-items: center; }
-    .name { font: 400 180px/1.08 'Family Pinyon', cursive; }
-    .and { margin: 18px 0 19px; font: italic 400 40px/1.25 'Video Cover Original Serif', Georgia, serif; }
+    .name {
+      font: 400 180px/1.15 'Family Pinyon', cursive;
+      -webkit-text-stroke: 3px currentColor;
+      paint-order: stroke fill;
+    }
+    .name:first-child { font-size: 210px; }
+    .and { margin: 22px 0 26px; font: italic 400 60px/1.25 'Video Cover Original Serif', Georgia, serif; }
   </style>
 </head>
 <body>
