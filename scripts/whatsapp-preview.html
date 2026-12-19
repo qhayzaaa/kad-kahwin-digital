@@ -9,20 +9,10 @@
   <style>
     * { box-sizing: border-box; }
     html, body { width: 1200px; height: 1200px; margin: 0; overflow: hidden; }
-    body { background: #f6f6f4; color: #514336; }
-    .preview { position: relative; width: 1200px; height: 1200px; overflow: hidden; }
-    .flowers {
-      position: absolute; top: 0; bottom: 0; width: 350px;
-      background-image: url('../assets/ivory-embossed-frame-hd.png');
-      background-repeat: no-repeat; background-size: 720px auto;
-    }
-    .flowers-left {
-      left: 0; background-position: left center;
-      mask-image: linear-gradient(to right, #000 60%, transparent 100%);
-    }
-    .flowers-right {
-      right: 0; background-position: right center;
-      mask-image: linear-gradient(to left, #000 60%, transparent 100%);
+    body { background: #faf9f5; color: #7d7063; }
+    .preview {
+      position: relative; width: 1200px; height: 1200px; overflow: hidden;
+      background: url('../assets/whatsapp-preview-background-v4.png') center / cover no-repeat;
     }
     .copy {
       position: absolute; inset: 140px 210px;
@@ -30,19 +20,12 @@
       text-align: center;
     }
     .names { margin: 0; display: flex; flex-direction: column; align-items: center; }
-    .name {
-      font: 400 180px/1.15 'Family Pinyon', cursive;
-      -webkit-text-stroke: 3px currentColor;
-      paint-order: stroke fill;
-    }
-    .name:first-child { font-size: 210px; }
-    .and { margin: 22px 0 26px; font: italic 400 60px/1.25 'Video Cover Original Serif', Georgia, serif; }
+    .name { font: 400 190px/.92 'Family Pinyon', cursive; }
+    .and { margin: 0; font: italic 400 57px/1.8 'Video Cover Original Serif', Georgia, serif; }
   </style>
 </head>
 <body>
   <main class="preview">
-    <div class="flowers flowers-left" aria-hidden="true"></div>
-    <div class="flowers flowers-right" aria-hidden="true"></div>
     <div class="copy">
       <h1 class="names"><span class="name">Azim</span><span class="and">dan</span><span class="name">Adawiyah</span></h1>
     </div>

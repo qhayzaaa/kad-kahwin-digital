@@ -1,4 +1,4 @@
-// Render a lightweight sharing image from the unchanged card artwork and fonts.
+// Render the selected seal preview with its floral background and original card fonts.
 // Keep names inside the central crop used by narrow mobile link thumbnails.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 const { pathToFileURL } = require('node:url');
@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
     const ink = await page.evaluate(async () => {
       await document.fonts.ready;
       const image = new Image();
-      image.src = '../assets/ivory-embossed-frame-hd.png';
+      image.src = '../assets/whatsapp-preview-background-v4.png';
       await image.decode();
       const loaded = [...document.fonts].filter(face => face.status === 'loaded').map(face => face.family.replace(/['"]/g, ''));
       if (!['Family Pinyon', 'Video Cover Original Serif'].every(name => loaded.includes(name))) {
@@ -29,7 +29,7 @@ const assert = require('node:assert/strict');
       });
     });
     assert(ink.every(name => name.left >= 210 && name.right <= 990), JSON.stringify({ cropSafetyFailed: ink }));
-    const output = path.join(__dirname, '../assets/whatsapp-preview-azim-adawiyah-v3.jpg');
+    const output = path.join(__dirname, '../assets/whatsapp-preview-azim-adawiyah-v4.jpg');
     let bytes, quality;
     for (quality of [96, 94, 92]) {
       await page.screenshot({ path: output, type: 'jpeg', quality });
