@@ -17,7 +17,7 @@ body.rsvp-popup-open { overflow: hidden; }
   width: min(360px, 100%); max-height: calc(100svh - 40px);
   box-sizing: border-box; padding: 38px 28px 28px;
   text-align: center; color: #7d7063;
-  background: #fafaf7 url('../assets/ivory-embossed-frame.png') center / cover no-repeat;
+  background: #fafaf7 url('../assets/ivory-embossed-frame-hd.png') center / cover no-repeat;
   border: 1px solid #e4dfd4; border-radius: 150px 150px 14px 14px;
   box-shadow: 0 24px 70px #25251d38, 0 2px 10px #ffffff3b;
   transform: translateY(16px) scale(.96);
