@@ -525,11 +525,12 @@
     }, 0);
   });
   const togglePax = () => {
+    const wasHidden = paxField.hidden;
     const attending = rsvpForm.hadir.value === '1';
     paxField.hidden = !attending;
     paxSelect.disabled = !attending;
-    // Showing this field again must not restart its entrance animation.
-    paxField.classList.add('seq-done');
+    // Keep the first scroll reveal; skip replay only when attendance restores the field.
+    if (wasHidden && attending) paxField.classList.add('seq-done');
     queueFit();
   };
   rsvpForm.addEventListener('change', togglePax);
