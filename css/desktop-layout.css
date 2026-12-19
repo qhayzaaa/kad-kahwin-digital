@@ -17,7 +17,4 @@
     padding-top: calc(var(--desktop-card-height) * .12);
     padding-bottom: calc(var(--desktop-card-height) * .13);
   }
-  body.ivory-invitation .card-intro {
-    height: var(--desktop-card-height);
-  }
 }

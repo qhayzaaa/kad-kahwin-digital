@@ -6,7 +6,10 @@ body.ivory-invitation.intro-pending:not(.intro-opening) #cardContent { visibilit
 body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibility: hidden; }
 .card-intro {
   position: fixed; z-index: 1000; top: 0; left: 50%; translate: -50% 0;
-  width: var(--w); max-width: 100vw; height: 100svh;
+  /* Fit the viewport independently of the inner card's fixed reading width. */
+  width: min(100vw, calc(100svh * 941 / 1672)); height: 100svh;
+  width: min(100vw, calc(100dvh * 941 / 1672)); height: 100dvh;
+  max-width: 100vw;
   color: #7d7063; background: transparent; overflow: hidden;
 }
 .card-intro[hidden] { display: none; }
@@ -23,7 +26,7 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
   transition: transform 1.2s cubic-bezier(.65, 0, .25, 1);
   will-change: transform;
 }
-/* Each half shows its side of a full-width frame sized exactly like page 1 (contain, centred). */
+/* Both panels share the complete, centred frame without stretching its artwork. */
 .intro-panel::before {
   content: ''; position: absolute; top: 0; width: 200%; height: 100%;
   background: url('../assets/ivory-embossed-frame-hd.png') center / contain no-repeat;
@@ -35,8 +38,8 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
 .intro-seal {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  /* 46% of the floral frame width (frame = contain, 9:16), so the circle never reaches the flowers. */
-  width: calc(min(100cqw, 100svh * 9 / 16) * .46); height: calc(min(100cqw, 100svh * 9 / 16) * .46);
+  /* Keep the original seal and lettering proportions at every viewport size. */
+  width: 46cqw; height: 46cqw;
   container-type: size;
   border-radius: 50%; border: 1px solid #d9d1c5;
   background: radial-gradient(circle at 35% 25%, #fff 0%, #faf9f5 65%, #eeeae3 100%);
