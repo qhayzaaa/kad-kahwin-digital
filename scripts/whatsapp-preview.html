@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1200, initial-scale=1">
+  <title>Gambar preview WhatsApp — Azim dan Adawiyah</title>
+  <link rel="stylesheet" href="../css/family-clear-fonts.css">
+  <link rel="stylesheet" href="../css/video-cover-name-font.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+    body { background: #f6f6f4; color: #7d7063; }
+    .preview { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+    .flowers {
+      position: absolute; top: 0; bottom: 0; width: 420px;
+      background-image: url('../assets/ivory-embossed-frame-hd.png');
+      background-repeat: no-repeat; background-size: 500px auto;
+    }
+    .flowers-left {
+      left: 0; background-position: left center;
+      mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+    }
+    .flowers-right {
+      right: 0; background-position: right center;
+      mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+    }
+    .copy {
+      position: absolute; inset: 60px 210px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .heading {
+      margin: 0 0 28px; padding-left: .25em;
+      font: 400 22px/1.2 'Video Cover Original Serif', Georgia, serif;
+      letter-spacing: .25em;
+    }
+    .names { margin: 0; display: flex; flex-direction: column; align-items: center; }
+    .name { font: 400 108px/1.02 'Family Pinyon', cursive; }
+    .and { margin: 3px 0 8px; font: italic 400 24px/1.4 'Video Cover Original Serif', Georgia, serif; }
+    .date {
+      margin: 32px 0 0; padding-left: .18em;
+      font: 400 22px/1.3 'Video Cover Original Serif', Georgia, serif;
+      letter-spacing: .18em;
+    }
+  </style>
+</head>
+<body>
+  <main class="preview">
+    <div class="flowers flowers-left" aria-hidden="true"></div>
+    <div class="flowers flowers-right" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="heading">WALIMATUL URUS</p>
+      <h1 class="names"><span class="name">Azim</span><span class="and">dan</span><span class="name">Adawiyah</span></h1>
+      <p class="date">SABTU · 23 JANUARI 2027</p>
+    </div>
+  </main>
+</body>
+</html>
