@@ -16,7 +16,7 @@ window.WEDDING = {
 
   // Tarikh & masa majlis (format: YYYY-MM-DD dan HH:MM, waktu Malaysia)
   date: "2027-01-23",
-  startTime: "11:00am",
+  startTime: "10:00am",
   endTime: "02:00pm",
 
   // Bahasa format tarikh: "en-GB" (20 December 2027) atau "ms-MY" (20 Disember 2027)
