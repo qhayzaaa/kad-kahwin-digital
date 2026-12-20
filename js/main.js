@@ -239,6 +239,7 @@
         $('#invitation').classList.add('in-view');
         deferredTextReveals.splice(0).forEach(({ observer, target }) => observer.observe(target));
         $('#familyInvitationTitle').focus({ preventScroll: true });
+        autoScroll?.start();
       }, reducedMotion.matches ? 0 : 1200);
     });
   }
@@ -259,6 +260,13 @@
     bottomNav.addEventListener('pointerdown', showNavigation);
     bottomNav.addEventListener('focusin', showNavigation);
   }
+
+  const autoScroll = window.createWeddingAutoScroll?.({
+    pages: $$('#cardContent > section.page'),
+    onMove: showNavigation,
+    reducedMotion,
+    disabled: new URLSearchParams(location.search).has('p'),
+  });
 
   /* Teks muncul berperingkat sekali sahaja pada lawatan pertama setiap halaman. */
   const textCandidates = $$('.page .page-content :is(h1,h2,h3,p,span,i,b,small,a,button,legend,label)');
@@ -620,4 +628,5 @@
     $$('.page').forEach(s => { s.hidden = s.id !== only; });
     $$('.reveal').forEach(el => el.classList.add('in'));
   }
+  if (!introPending) autoScroll?.start();
 })();
