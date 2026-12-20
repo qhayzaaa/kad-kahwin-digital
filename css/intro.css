@@ -10,9 +10,11 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
   width: min(100vw, calc(100svh * 941 / 1672)); height: 100svh;
   width: min(100vw, calc(100dvh * 941 / 1672)); height: 100dvh;
   max-width: 100vw;
-  color: #7d7063; background: transparent; overflow: hidden;
+  color: #7d7063; background: #f6f6f4; overflow: hidden;
 }
 .card-intro[hidden] { display: none; }
+/* Never paint a split panel or seal over an incompletely decoded image. */
+html.intro-art-pending .intro-open { visibility: hidden; }
 .intro-open {
   appearance: none; position: absolute; inset: 0; display: block;
   width: 100%; height: 100%; border: 0; margin: 0; padding: 0;
@@ -29,12 +31,12 @@ body.ivory-invitation.intro-pending #invitation .video-reference-cover { visibil
 /* Both panels share the complete, centred frame without stretching its artwork. */
 .intro-panel::before {
   content: ''; position: absolute; top: 0; width: 200%; height: 100%;
-  background: url('../assets/ivory-embossed-frame-hd.png') center / contain no-repeat;
+  background: var(--intro-art-image, none) center / contain no-repeat;
 }
 .intro-panel-left::before { left: 0; }
 .intro-panel-right::before { right: 0; }
-.intro-panel-left { left: 0; box-shadow: inset -1px 0 #a48e722b; }
-.intro-panel-right { right: 0; box-shadow: inset 1px 0 #fff; }
+.intro-panel-left { left: 0; }
+.intro-panel-right { right: 0; }
 .intro-seal {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center;

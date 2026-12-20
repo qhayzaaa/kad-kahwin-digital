@@ -8,6 +8,32 @@
   const intro = $('#intro');
   const introOpen = $('#introOpen');
   let introPending = Boolean(intro && introOpen);
+  // Preloaded artwork is shown only after decoding, so Safari cannot paint half a frame.
+  if (introPending) {
+    const showIntroArtwork = source => {
+      clearTimeout(artworkTimeout);
+      if (source) intro.style.setProperty('--intro-art-image', `url("${source}")`);
+      document.documentElement.classList.remove('intro-art-pending');
+    };
+    // Keep the card usable if an image request stalls; a late image still appears in full.
+    const artworkTimeout = setTimeout(() => showIntroArtwork(), 8000);
+    const decodeArtwork = source => new Promise((resolve, reject) => {
+      const image = new Image();
+      image.fetchPriority = 'high';
+      image.decoding = 'async';
+      image.onload = () => {
+        const decoded = image.decode ? image.decode() : Promise.resolve();
+        decoded.then(() => resolve(image.src), reject);
+      };
+      image.onerror = reject;
+      image.src = source;
+    });
+    decodeArtwork('assets/ivory-embossed-intro.webp')
+      .catch(() => decodeArtwork('assets/ivory-embossed-frame-hd.png'))
+      .then(showIntroArtwork, () => showIntroArtwork());
+  } else {
+    document.documentElement.classList.remove('intro-art-pending');
+  }
   // Compact sections may already intersect behind the intro. Observe them only
   // after opening so their original entrance animation is not skipped.
   const deferredTextReveals = [];
