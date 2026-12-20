@@ -3,7 +3,7 @@
   // One guided pass; any guest interaction takes over immediately.
   window.createWeddingAutoScroll = ({ pages, onMove = () => {}, reducedMotion, disabled = false }) => {
     const sections = Array.from(pages).filter(page => !page.hidden);
-    const readingTime = { invitation: 10000, names: 18000, details: 20000, rsvp: 30000 };
+    const readingTime = 5000;
     let started = false, running = false, paused = false, phase = 'idle';
     let sectionIndex = 0, sectionOffset = 0, timer = 0, frame = 0, deadline = 0, remaining = 0, anchorY = 0;
     const now = () => performance.now();
@@ -15,7 +15,7 @@
       page().getBoundingClientRect().top + window.scrollY + Math.min(sectionOffset, maximumOffset(page()))));
     const readingDelay = () => {
       const parts = 1 + Math.ceil(maximumOffset(page()) / (usableHeight() * .8));
-      return Math.max(6000, (readingTime[page().id] || 12000) / parts);
+      return readingTime / parts;
     };
     const clearWork = () => { clearTimeout(timer); cancelAnimationFrame(frame); timer = frame = 0; };
     const stop = () => { running = false; paused = false; phase = 'idle'; clearWork(); };
@@ -69,7 +69,7 @@
       if (!running || !paused || document.hidden) return;
       paused = false;
       if (phase === 'moving') move();
-      else if (phase === 'waiting') wait(Math.max(3000, remaining));
+      else if (phase === 'waiting') wait(remaining);
     };
     const start = () => {
       if (started || disabled || reducedMotion.matches || sections.length < 2 || maximumScroll() < 1) return;

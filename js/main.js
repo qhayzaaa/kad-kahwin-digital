@@ -239,20 +239,16 @@
         $('#invitation').classList.add('in-view');
         deferredTextReveals.splice(0).forEach(({ observer, target }) => observer.observe(target));
         $('#familyInvitationTitle').focus({ preventScroll: true });
+        showNavigation();
         autoScroll?.start();
       }, reducedMotion.matches ? 0 : 1200);
     });
   }
 
-  /* Menu muncul semasa scroll dan hilang selepas pengguna berhenti. */
-  let navigationTimer;
+  /* Menu kekal kelihatan selepas kad dibuka. */
   const showNavigation = () => {
     if (introPending || document.body.classList.contains('locked') || document.body.classList.contains('opening')) return;
     document.body.classList.add('navigation-visible');
-    clearTimeout(navigationTimer);
-    navigationTimer = setTimeout(() => {
-      document.body.classList.remove('navigation-visible');
-    }, 2200);
   };
   window.addEventListener('scroll', showNavigation, { passive: true, capture: true });
   const bottomNav = document.querySelector('.bottom-nav');
@@ -628,5 +624,8 @@
     $$('.page').forEach(s => { s.hidden = s.id !== only; });
     $$('.reveal').forEach(el => el.classList.add('in'));
   }
-  if (!introPending) autoScroll?.start();
+  if (!introPending) {
+    showNavigation();
+    autoScroll?.start();
+  }
 })();
