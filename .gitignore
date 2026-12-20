@@ -1,3 +1,15 @@
 .vercel
 .DS_Store
 Thumbs.db
+
+# Generated test screenshots and dated preview folders
+/tests/previews/
+/tests/*.png
+/tests/*.jpg
+/tests/*.jpeg
+!/tests/dan-source-letters.png
+!/tests/hashtag-reference-closeup.png
+!/tests/and-letter-analysis.png
+
+# Exported copies of the whole project
+/kad-kahwin-digital-*.zip
